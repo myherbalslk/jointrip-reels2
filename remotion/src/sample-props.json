@@ -1,0 +1,247 @@
+{
+  "story": {
+    "date": "2026-12-01",
+    "pillar": "series",
+    "series_episode": 1,
+    "title_si": "Seat එකක් විතරක් book කරලා Ella ගියා 😂 | ට්‍රිප් එකේ අමුත්තෝ EP 1",
+    "title_en": "Booked just one seat to Ella with strangers | Strangers on the Trip EP 1",
+    "hook_text": "නොදන්න 4 දෙනෙක් එක van එකක 😳",
+    "hook_type": "curiosity",
+    "description": "කසුන්, නෙත්මි, දිලිනී සහ සමන් අයියා – එකිනෙකා දන්නේ නෑ. හැබැයි එක trip එකක් 🚐 Part 2 බලන්න follow කරන්න!",
+    "hashtags": [
+      "#SriLanka",
+      "#Ella",
+      "#travel",
+      "#සිංහල",
+      "#JoinTrip",
+      "#shorts"
+    ],
+    "scenes": [
+      {
+        "set": "road_van",
+        "time_of_day": "day",
+        "camera": "auto",
+        "emoji": "😳",
+        "actors": [
+          {
+            "id": "kasun",
+            "action": "run",
+            "pos": "left"
+          },
+          {
+            "id": "nethmi",
+            "action": "selfie",
+            "pos": "center"
+          },
+          {
+            "id": "saman",
+            "action": "idle",
+            "pos": "right"
+          }
+        ],
+        "lines": [
+          {
+            "speaker": "narrator",
+            "text": "උදේ හයට van එක එනවා කිව්වා. කසුන් ආවේ හයයි තිහට."
+          },
+          {
+            "speaker": "kasun",
+            "text": "සොරි සොරි! Alarm එක ඇහුනේ නෑ!"
+          },
+          {
+            "speaker": "saman",
+            "text": "මල්ලි, ඔයාට seat එක තියාගත්තේ මම."
+          }
+        ]
+      },
+      {
+        "set": "mountain_view",
+        "time_of_day": "sunset",
+        "camera": "auto",
+        "emoji": "😍",
+        "actors": [
+          {
+            "id": "nethmi",
+            "action": "selfie",
+            "pos": "left"
+          },
+          {
+            "id": "dilini",
+            "action": "talk",
+            "pos": "right"
+          }
+        ],
+        "lines": [
+          {
+            "speaker": "nethmi",
+            "text": "මේ view එක! Photo දාහක් ගන්න ඕනේ!"
+          },
+          {
+            "speaker": "dilini",
+            "text": "හැබැයි මට මේ trip එක ගියේ රුපියල් හය දාහයි. Van එකම ගත්තා නම් දහ අට දාහක්."
+          }
+        ]
+      },
+      {
+        "set": "phone_app",
+        "time_of_day": "day",
+        "camera": "auto",
+        "emoji": "🤯",
+        "actors": [
+          {
+            "id": "dilini",
+            "action": "talk",
+            "pos": "far_left"
+          }
+        ],
+        "phone": {
+          "screen": "driver_bids",
+          "from": "Colombo",
+          "to": "Ella"
+        },
+        "lines": [
+          {
+            "speaker": "dilini",
+            "text": "Trip එක දැම්මම drivers ලා තුන් දෙනෙක් offers එව්වා. අඩුම එක මම තෝරගත්තා."
+          }
+        ]
+      },
+      {
+        "set": "campfire_night",
+        "time_of_day": "night",
+        "camera": "auto",
+        "emoji": "🔥",
+        "actors": [
+          {
+            "id": "kasun",
+            "action": "laugh",
+            "pos": "far_left"
+          },
+          {
+            "id": "nethmi",
+            "action": "idle",
+            "pos": "left"
+          },
+          {
+            "id": "dilini",
+            "action": "idle",
+            "pos": "right"
+          },
+          {
+            "id": "saman",
+            "action": "dance",
+            "pos": "far_right"
+          }
+        ],
+        "lines": [
+          {
+            "speaker": "narrator",
+            "text": "උදේ නොදන්න අය, රෑ වෙද්දී යාළුවෝ."
+          },
+          {
+            "speaker": "kasun",
+            "text": "ඊළඟ trip එක කොහෙද? මම පරක්කු වෙන්නේ නෑ, promise!"
+          }
+        ]
+      }
+    ],
+    "end_card": {
+      "line1": "තනියම ගියත් තනි නෑ 🚐",
+      "line2": "Part 2 ඉක්මනින්!"
+    }
+  },
+  "timeline": {
+    "audio": "run/voice.mp3",
+    "music": null,
+    "duration": 33.252,
+    "end_card_start": 30.452,
+    "lines": [
+      {
+        "scene": 0,
+        "line": 0,
+        "speaker": "narrator",
+        "text": "උදේ හයට van එක එනවා කිව්වා. කසුන් ආවේ හයයි තිහට.",
+        "start": 0.35,
+        "end": 3.948
+      },
+      {
+        "scene": 0,
+        "line": 1,
+        "speaker": "kasun",
+        "text": "සොරි සොරි! Alarm එක ඇහුනේ නෑ!",
+        "start": 4.128,
+        "end": 6.302
+      },
+      {
+        "scene": 0,
+        "line": 2,
+        "speaker": "saman",
+        "text": "මල්ලි, ඔයාට seat එක තියාගත්තේ මම.",
+        "start": 6.482,
+        "end": 8.955
+      },
+      {
+        "scene": 1,
+        "line": 0,
+        "speaker": "nethmi",
+        "text": "මේ view එක! Photo දාහක් ගන්න ඕනේ!",
+        "start": 9.385,
+        "end": 11.858
+      },
+      {
+        "scene": 1,
+        "line": 1,
+        "speaker": "dilini",
+        "text": "හැබැයි මට මේ trip එක ගියේ රුපියල් හය දාහයි. Van එකම ගත්තා නම් දහ අට දාහක්.",
+        "start": 12.038,
+        "end": 17.587
+      },
+      {
+        "scene": 2,
+        "line": 0,
+        "speaker": "dilini",
+        "text": "Trip එක දැම්මම drivers ලා තුන් දෙනෙක් offers එව්වා. අඩුම එක මම තෝරගත්තා.",
+        "start": 18.017,
+        "end": 23.415
+      },
+      {
+        "scene": 3,
+        "line": 0,
+        "speaker": "narrator",
+        "text": "උදේ නොදන්න අය, රෑ වෙද්දී යාළුවෝ.",
+        "start": 23.845,
+        "end": 26.243
+      },
+      {
+        "scene": 3,
+        "line": 1,
+        "speaker": "kasun",
+        "text": "ඊළඟ trip එක කොහෙද? මම පරක්කු වෙන්නේ නෑ, promise!",
+        "start": 26.423,
+        "end": 30.022
+      }
+    ],
+    "scenes": [
+      {
+        "index": 0,
+        "start": 0.0,
+        "end": 9.385
+      },
+      {
+        "index": 1,
+        "start": 9.385,
+        "end": 18.017
+      },
+      {
+        "index": 2,
+        "start": 18.017,
+        "end": 23.845
+      },
+      {
+        "index": 3,
+        "start": 23.845,
+        "end": 30.452
+      }
+    ]
+  }
+}

@@ -1,0 +1,158 @@
+name: Daily reel
+
+on:
+  schedule:
+    # 12:30 UTC = 6:00 PM Sri Lanka. Video is posted ~30-45 min later (evening peak).
+    - cron: "30 12 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only render + send to Telegram (no uploads)"
+        type: boolean
+        default: false
+      skip_claude:
+        description: "Use content/_example/story.json instead of asking Claude (test)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-reel
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+      TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+      TIKTOK_MODE: ${{ vars.TIKTOK_MODE || 'inbox' }}
+      TTS_ENGINE: ${{ vars.TTS_ENGINE || 'edge' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+
+      - name: Install system packages (ffmpeg, emoji + Sinhala fonts)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji fonts-noto-core > /dev/null
+
+      - name: Install Python + Node deps
+        run: |
+          pip install -q -r requirements.txt
+          cd remotion && npm ci --no-audit --no-fund
+
+      - name: Telegram inbox (ideas, /pause, /dryrun)
+        run: python pipeline/telegram_inbox.py
+
+      - name: Check paused
+        id: state
+        run: |
+          echo "date=$(TZ=Asia/Colombo date +%F)" >> "$GITHUB_OUTPUT"
+          if [ -f content/PAUSED ]; then echo "paused=true" >> "$GITHUB_OUTPUT"; else echo "paused=false" >> "$GITHUB_OUTPUT"; fi
+          if [ -f content/DRYRUN ] || [ "${{ inputs.dry_run }}" = "true" ]; then echo "dry=true" >> "$GITHUB_OUTPUT"; else echo "dry=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Analytics (learn from previous videos)
+        if: steps.state.outputs.paused == 'false'
+        continue-on-error: true
+        run: python pipeline/analytics.py --no-telegram
+
+      - name: Claude writes today's story
+        if: steps.state.outputs.paused == 'false' && inputs.skip_claude != true
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          D=${{ steps.state.outputs.date }}
+          mkdir -p content/$D
+          npm install -g @anthropic-ai/claude-code --silent
+          python pipeline/make_prompt.py $D > /tmp/prompt.md
+          claude -p "$(cat /tmp/prompt.md)" \
+            --allowedTools "Read,Write,Edit,Glob,Grep" \
+            --permission-mode acceptEdits \
+            --max-turns 30 > /tmp/claude.log 2>&1 || (cat /tmp/claude.log; exit 1)
+          tail -20 /tmp/claude.log
+          test -s content/$D/story.json
+
+      - name: Use example story (test mode)
+        if: steps.state.outputs.paused == 'false' && inputs.skip_claude == true
+        run: |
+          D=${{ steps.state.outputs.date }}
+          mkdir -p content/$D
+          sed "s/\"date\": \"[0-9-]*\"/\"date\": \"$D\"/" content/_example/story.json > content/$D/story.json
+
+      - name: Validate story
+        if: steps.state.outputs.paused == 'false'
+        run: python pipeline/validate_story.py content/${{ steps.state.outputs.date }}/story.json
+
+      - name: Sinhala voice-over
+        if: steps.state.outputs.paused == 'false'
+        run: python pipeline/tts.py content/${{ steps.state.outputs.date }}/story.json
+
+      - name: Render 3D video
+        if: steps.state.outputs.paused == 'false'
+        run: |
+          cd remotion
+          npx remotion render src/index.ts Reel out/reel.mp4 --props=out/props.json --gl=swangle --concurrency=4 --log=info
+          cp out/reel.mp4 ../content/${{ steps.state.outputs.date }}/reel.mp4
+
+      - name: Upload video as workflow artifact
+        if: steps.state.outputs.paused == 'false'
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ steps.state.outputs.date }}
+          path: content/${{ steps.state.outputs.date }}/reel.mp4
+          retention-days: 30
+
+      - name: Publish to YouTube / Facebook / TikTok
+        if: steps.state.outputs.paused == 'false'
+        env:
+          DRY_RUN: ${{ steps.state.outputs.dry }}
+        run: python pipeline/publish.py content/${{ steps.state.outputs.date }}
+
+      - name: Update rotated TikTok refresh token
+        if: always() && hashFiles('tiktok_refresh_token.txt') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -n "$GH_TOKEN" ]; then gh secret set TIKTOK_REFRESH_TOKEN < tiktok_refresh_token.txt && echo "updated"; else echo "::warning::TikTok rotated its refresh token but GH_PAT is not set"; fi
+          rm -f tiktok_refresh_token.txt
+
+      - name: Send to Telegram
+        if: steps.state.outputs.paused == 'false'
+        run: python pipeline/notify.py content/${{ steps.state.outputs.date }}
+
+      - name: Commit story, posts and learnings
+        if: always()
+        run: |
+          git config user.name "jointrip-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add content analytics
+          git reset -q -- 'content/*/reel.mp4' || true
+          git diff --cached --quiet || git commit -qm "reel ${{ steps.state.outputs.date }}"
+          git pull -q --rebase && git push -q
+
+      - name: Tell Telegram if something broke
+        if: failure()
+        run: python -c "import sys; sys.path.insert(0,'pipeline'); from common import tg_message; tg_message('❌ Daily reel FAILED. Open: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}')"

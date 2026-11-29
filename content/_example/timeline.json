@@ -1,0 +1,94 @@
+{
+  "audio": "run/voice.mp3",
+  "music": null,
+  "duration": 33.252,
+  "end_card_start": 30.452,
+  "lines": [
+    {
+      "scene": 0,
+      "line": 0,
+      "speaker": "narrator",
+      "text": "උදේ හයට van එක එනවා කිව්වා. කසුන් ආවේ හයයි තිහට.",
+      "start": 0.35,
+      "end": 3.948
+    },
+    {
+      "scene": 0,
+      "line": 1,
+      "speaker": "kasun",
+      "text": "සොරි සොරි! Alarm එක ඇහුනේ නෑ!",
+      "start": 4.128,
+      "end": 6.302
+    },
+    {
+      "scene": 0,
+      "line": 2,
+      "speaker": "saman",
+      "text": "මල්ලි, ඔයාට seat එක තියාගත්තේ මම.",
+      "start": 6.482,
+      "end": 8.955
+    },
+    {
+      "scene": 1,
+      "line": 0,
+      "speaker": "nethmi",
+      "text": "මේ view එක! Photo දාහක් ගන්න ඕනේ!",
+      "start": 9.385,
+      "end": 11.858
+    },
+    {
+      "scene": 1,
+      "line": 1,
+      "speaker": "dilini",
+      "text": "හැබැයි මට මේ trip එක ගියේ රුපියල් හය දාහයි. Van එකම ගත්තා නම් දහ අට දාහක්.",
+      "start": 12.038,
+      "end": 17.587
+    },
+    {
+      "scene": 2,
+      "line": 0,
+      "speaker": "dilini",
+      "text": "Trip එක දැම්මම drivers ලා තුන් දෙනෙක් offers එව්වා. අඩුම එක මම තෝරගත්තා.",
+      "start": 18.017,
+      "end": 23.415
+    },
+    {
+      "scene": 3,
+      "line": 0,
+      "speaker": "narrator",
+      "text": "උදේ නොදන්න අය, රෑ වෙද්දී යාළුවෝ.",
+      "start": 23.845,
+      "end": 26.243
+    },
+    {
+      "scene": 3,
+      "line": 1,
+      "speaker": "kasun",
+      "text": "ඊළඟ trip එක කොහෙද? මම පරක්කු වෙන්නේ නෑ, promise!",
+      "start": 26.423,
+      "end": 30.022
+    }
+  ],
+  "scenes": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "end": 9.385
+    },
+    {
+      "index": 1,
+      "start": 9.385,
+      "end": 18.017
+    },
+    {
+      "index": 2,
+      "start": 18.017,
+      "end": 23.845
+    },
+    {
+      "index": 3,
+      "start": 23.845,
+      "end": 30.452
+    }
+  ]
+}

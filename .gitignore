@@ -1,0 +1,8 @@
+node_modules/
+remotion/out/
+remotion/public/run/
+content/*/reel.mp4
+.cache/
+__pycache__/
+client_secret.json
+tiktok_refresh_token.txt
