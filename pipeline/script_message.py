@@ -18,8 +18,6 @@ def format_script(story: dict, version: int, note: str = "") -> str:
     cast = story.get("cast", {})
     chars = sum(len(l["text"]) for b in story["beats"] for l in b["lines"])
     out = [f"📝 SCRIPT FOR APPROVAL – {story.get('date')} (version {version})", f"🎬 {story.get('title_si', '')}"]
-    if story.get("series"):
-        out.append(f"📺 {story['series']} · EP {story.get('episode', '')}")
     out.append(f"⏱️ ~{round(chars / 11)} s · {len(story['beats'])} scenes · hook: {story.get('hook_type', '')}")
     if note:
         out.append(f"🛠️ {note}")

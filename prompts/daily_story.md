@@ -69,20 +69,14 @@ Anything else (e.g. payoff in the middle, conflict before rising, missing comeba
 **Never reuse a THEME** listed under "Themes already used" at the end of this prompt (e.g. if "GPS / navigation"
 was used, no story may revolve around GPS, maps, directions or getting lost). Same for hooks and twists.
 
-## Continuity rules (the audience follows characters, not random videos)
-- **Reuse the cast.** Most episodes star 1–3 existing characters from `characters.json`. Keep their personality and catchphrase.
-  Characters who performed well in analytics should appear more often.
-- For an existing character write only its id with an empty object in `cast` (e.g. `"sunil": {}`) – the saved design and voice
-  are filled in automatically, so they look and sound identical every time. Never redesign them.
-- A **new character** is allowed when the story needs one (max 1 new per episode). Give it a full definition (see Step 2) –
-  it is saved permanently and can return later. Prefer giving new characters a relationship to existing ones.
-- Callbacks are optional spice (a catchphrase or a tiny reference) – never repeat an old episode's main idea.
-- **Default = a brand-new stand-alone premise.** Recurring characters can star in new, unrelated adventures
-  (different place, different problem). Continue a previous episode's storyline at most once a week, and only with a
-  completely new conflict – never the same core theme again.
-- Rotate the cast: don't use the same main character two days in a row unless analytics shows they are a hit.
-Mix formats through the week: `story` (a character's adventure – main format), `fact` (a surprising true fact told as a story),
-`imagine` ("Imagine you're…" second person), `series` (recurring hero, cliffhanger). Lean towards what analytics says works.
+## Every reel is a STAND-ALONE story (owner's rule)
+- **Never link a new reel to an old reel.** No "part 2", no series, no cliffhangers, no "remember last time",
+  no callbacks to earlier episodes' events or jokes. A viewer who has never seen the channel must enjoy it fully.
+- Old episodes (`content/episodes.json`) are used ONLY to avoid repeating themes, hooks and twists.
+- You may reuse a character from `content/characters.json` (same look, `"id": {}`), but in a completely new, unrelated
+  situation – as if it's the first time we meet them. Or create a fresh character (full definition, saved for later).
+  Rotate characters; don't use the same main character two days in a row.
+- `series` must be null and `next_hint` must be empty.
 
 ## Writing process (follow in this order – quality over speed)
 1. **Brainstorm 5 different premises** (one line each, in English). Score each 1–10 on: scroll-stopping hook, ONE clear
@@ -150,10 +144,10 @@ Style is fixed: white round heads, flat clothes. Existing characters: `"id": {}`
   "title_si": "max 80 chars, Sinhala + 1-2 English keywords + 1 emoji, curiosity, no clickbait lies",
   "title_en": "English translation",
   "description": "2 short Sinhala sentences + a question that invites comments",
-  "series": "series name or null", "episode": 2,
+  "series": null,
   "summary": "2-3 English sentences: what happened (saved to episode memory)",
   "themes": ["3-6 short English keywords for the CORE ideas, e.g. 'wedding', 'aunty gossip', 'cooking competition'"],
-  "next_hint": "one English sentence: open thread / cliffhanger to continue later",
+
   "hashtags": ["#SriLanka", "#සිංහල", "#storytime", "... 6-9 total"],
   "cast": { ... },
   "beats": [ ... ]

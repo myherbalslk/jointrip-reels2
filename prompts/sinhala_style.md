@@ -21,7 +21,7 @@ Keep it family-friendly: no crude slang, no insults about ethnicity, religion, c
 - **Freeze-frame narration:** "ඔව්, ඒ මම. ඔයා හිතනවා ඇති මම කොහොමද මේ තත්ත්වෙට ආවේ කියලා…"
 - **Expectation vs reality** ("plan එක" vs "වුණු දේ").
 - **Dramatic zoom moment** on a tiny problem (use camera `dolly_zoom`/`extreme_closeup` + `boom` sfx).
-- **Running jokes & catchphrases** of recurring characters (from characters.json).
+- A character's catchphrase may be used once as a fun line – but never refer to past episodes.
 - **The relatable list:** buses that never stop, conductor "පිටිපස්සට යන්න!", tuk meters, power cuts, rain exactly on trip day,
   nosy aunties at weddings, A/L exam pressure, tuition, kottu-beat, Sunday rice & curry, Avurudu games, cricket match fever,
   leeches on Sinharaja trails, Adam's Peak night climb, Ella train selfies, elephants on the Yala road, tourists bargaining at kades,

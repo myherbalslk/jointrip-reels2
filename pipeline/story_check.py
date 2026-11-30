@@ -81,6 +81,8 @@ def theme_clash(story: dict, terms: dict[str, str]) -> list[str]:
 
 def check(story: dict, folder: str) -> list[str]:
     problems: list[str] = []
+    if story.get("series") or story.get("next_hint"):
+        problems.append("STAND-ALONE: every reel must be independent – set series to null, remove next_hint, and remove any reference to earlier episodes.")
     if not story.get("themes"):
         problems.append("THEMES: add a 'themes' list (3-6 English keywords of the core ideas).")
     beats = story.get("beats") or []

@@ -7,3 +7,5 @@ Claude updates this file automatically every time the owner gives feedback.
 - One narrator voice dubs all characters – keep character lines short and easy to act.
 - No selling or brand mentions inside the story.
 - Every story must be new and unique, with a strong hook and a clear conflict → comeback → payoff.
+- Every reel is a stand-alone story. Never link a new reel to an old one (no part 2, series, callbacks or cliffhangers).
+- Never reuse a theme from an earlier or rejected reel (e.g. GPS / getting lost).
