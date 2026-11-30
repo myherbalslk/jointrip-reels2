@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import * as THREE from 'three';
 import type { Kit } from './assets';
 import type { LocationId } from './types';
+import { Rowboat, Ship, ShipDeck } from './ship';
 import { Ground, Hills, Models, Palm, Road, floorTex, grassTex, rng, sandTex, type Placement, type TimeOfDay } from './world';
 
 // Every location shares one "stage": characters stand around z = 0, x in [-4, 4],
@@ -16,6 +17,8 @@ export const LOCATION_MODELS: Record<LocationId, string[]> = {
   mountain_top: ['rock', 'rock_wide', 'rock_small', 'tree_crooked'],
   campfire: ['tree_high', 'tree_round', 'tree', 'rock', 'rock_small'],
   living_room: ['couch', 'armchair', 'table_low', 'shelf', 'lamp', 'rug', 'picture', 'plant', 'cabinet', 'chair', 'table'],
+  sea: [],
+  ship_deck: [],
 };
 
 // Distance band where vehicles drive for each location (z of the road lane)
@@ -39,21 +42,29 @@ function scatter(seed: number, n: number, ids: string[], xr: [number, number], z
   return out;
 }
 
-const Water: React.FC<{ t: number; tod: TimeOfDay }> = ({ t, tod }) => {
+const Water: React.FC<{ t: number; tod: TimeOfDay; open?: boolean; y?: number }> = ({ t, tod, open = false, y = 0.05 }) => {
   const mat = useMemo(
     () =>
       new THREE.ShaderMaterial({
-        uniforms: { t: { value: 0 }, deep: { value: new THREE.Color() }, shallow: { value: new THREE.Color() } },
+        uniforms: { t: { value: 0 }, deep: { value: new THREE.Color() }, shallow: { value: new THREE.Color() }, openSea: { value: 0 } },
         vertexShader: `uniform float t; varying vec2 vUv; varying float vH; void main(){ vUv=uv; vec3 p=position; float h=sin(p.x*.35+t*1.4)*.12+sin(p.y*.5+t*1.1)*.1; p.z+=h; vH=h; gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);} `,
-        fragmentShader: `uniform vec3 deep; uniform vec3 shallow; uniform float t; varying vec2 vUv; varying float vH; void main(){ float shore=smoothstep(.0,.08,vUv.y); vec3 c=mix(vec3(1.),mix(shallow,deep,smoothstep(.05,.6,vUv.y)),shore); float sp=step(.985, fract(sin(dot(floor(vUv*vec2(300.,120.)+t*.5),vec2(12.9,78.2)))*43758.)); c+=sp*.35+vH*.6; gl_FragColor=vec4(c,1.);} `,
+        fragmentShader: `uniform vec3 deep; uniform vec3 shallow; uniform float t; uniform float openSea; varying vec2 vUv; varying float vH; void main(){ float shore=max(openSea, smoothstep(.0,.08,vUv.y)); vec3 c=mix(vec3(1.),mix(shallow,deep,smoothstep(.05,.6,vUv.y)),shore); float sp=step(.985, fract(sin(dot(floor(vUv*vec2(300.,120.)+t*.5),vec2(12.9,78.2)))*43758.)); c+=sp*.35+vH*.6; gl_FragColor=vec4(c,1.);} `,
       }),
     [],
   );
   mat.uniforms.t.value = t;
   mat.uniforms.deep.value.set(tod === 'night' ? '#0a2340' : tod === 'golden' ? '#1f6f9a' : '#1688b8');
-  mat.uniforms.shallow.value.set(tod === 'night' ? '#14456a' : '#3fd0d8');
+  mat.uniforms.shallow.value.set(open ? (tod === 'night' ? '#0d3355' : tod === 'rain' || tod === 'overcast' ? '#2f5f75' : '#1f86ad') : tod === 'night' ? '#14456a' : '#3fd0d8');
+  mat.uniforms.openSea.value = open ? 1 : 0;
+  if (open) {
+    return (
+      <mesh material={mat} rotation={[-Math.PI / 2, 0, 0]} position={[0, y, -100]}>
+        <planeGeometry args={[600, 600, 200, 200]} />
+      </mesh>
+    );
+  }
   return (
-    <mesh material={mat} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.05, -60]}>
+    <mesh material={mat} rotation={[-Math.PI / 2, 0, 0]} position={[0, y, -60]}>
       <planeGeometry args={[400, 110, 160, 60]} />
     </mesh>
   );
@@ -197,13 +208,28 @@ const Fireflies: React.FC<{ t: number }> = ({ t }) => (
   </group>
 );
 
-export const LocationView: React.FC<{ id: LocationId; kit: Kit; tod: TimeOfDay; t: number }> = ({ id, kit, tod, t }) => {
+export const LocationView: React.FC<{ id: LocationId; kit: Kit; tod: TimeOfDay; t: number; hasActors?: boolean }> = ({ id, kit, tod, t, hasActors = true }) => {
   const layout = useMemo(() => buildLayout(id), [id]);
   return (
     <group>
       {layout.ground}
       <Models kit={kit} list={layout.models} />
       {id === 'beach' && <Water t={t} tod={tod} />}
+      {id === 'sea' && (
+        <>
+          <Water t={t} tod={tod} open y={-0.15} />
+          <group position={[-4, 0, -30]} rotation={[0, 0.95, 0]}>
+            <Ship t={t} />
+          </group>
+          {hasActors && <Rowboat t={t} scale={1.15} />}
+        </>
+      )}
+      {id === 'ship_deck' && (
+        <>
+          <Water t={t} tod={tod} open y={-3} />
+          <ShipDeck t={t} />
+        </>
+      )}
       {id === 'tea_hills' && <TeaRows />}
       {id === 'campfire' && <Campfire t={t} />}
       {id === 'living_room' && <Room tod={tod} />}
@@ -417,6 +443,9 @@ function buildLayout(id: LocationId): { ground: React.ReactNode; models: Placeme
           </>
         ),
       };
+    case 'sea':
+    case 'ship_deck':
+      return { ground: null, models: [] };
     case 'living_room':
       return {
         ground: null,

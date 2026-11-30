@@ -1,4 +1,4 @@
-<!-- Generated 2026-11-30 21:33 – get the latest version any time with /prompt in the Telegram bot. Works in ChatGPT, Claude or Gemini. -->
+<!-- Generated 2026-11-30 22:22 – get the latest version any time with /prompt in the Telegram bot. Works in ChatGPT, Claude or Gemini. -->
 
 # ROLE: WORLD-CLASS SINHALA SHORT-FORM STORYTELLER
 
@@ -801,7 +801,9 @@ sound effects. The generator only understands the JSON format below.
   Dialogue: `{"speaker": "<character id>", "text": "...", "mood": "..."}`.
   `text` = EXACTLY what will be spoken – Sinhala Unicode only, no stage directions, no emojis, no brackets.
   `mood` (English, not spoken) tells the narrator how to act the line, e.g. "whispering, scared", "shouting angrily", "proud and smug".
-  Keep each line under ~110 characters; split long narration into 2 lines.
+  **Every line must be one or more COMPLETE sentences** ending with . ! or ? – NEVER split one sentence across two lines
+  (the narrator doesn't pause inside a sentence, so a split line breaks the caption timing). Keep lines 25–120 characters.
+  Write numbers in words where natural (“දහඅට හැත්තෑ දෙක” is better than “1872” for the voice).
 - Visual → choose `location`, `time`, `actors` (poses / expressions), `props`, `camera`, `fx` from the allowed lists below
   so the picture shows the scene's main visual idea. Also copy your visual description into `"visual"` (English) for reference.
 - Emotion / purpose → `"emotion"` (reference only) and choose matching `expr`, `camera.move`, `fx`, `sfx`.
@@ -881,22 +883,27 @@ Required: `title_si`, `cast`, `beats`, and in every beat `location`, `lines`. Ev
 **World**
 - `location`: `country_road` (road, fields, palm trees) · `town_street` (shops, buildings, tuk-tuk, bus halt) ·
   `village` (village houses, palms, dirt road) · `beach` (sea, palms, fishing boat) · `tea_hills` (tea estate, hills) ·
-  `mountain_top` (rocks above a sea of clouds) · `campfire` (forest at night, tents, fire) · `living_room` (home interior: sofa, table, window).
+  `mountain_top` (rocks above a sea of clouds) · `campfire` (forest at night, tents, fire) · `living_room` (home interior: sofa, table, window) ·
+  `sea` (open ocean with a big old sailing ship in view; characters appear in a small rowboat) ·
+  `ship_deck` (on the wooden deck of a sailing ship: masts, sails, barrels, ropes, ship's wheel, ocean around).
   Pick the closest one; use at most 3–4 different locations per story, and change location only when the story really moves.
 - `time`: day · golden (sunset) · night · overcast · rain
 
 **Actors** (max 4 per beat; everyone who speaks in a beat should be in its actors)
 - `x`: −3 … 3 (0 = centre; two people at −1 and 1) · `z`: −2 … 2 (negative = further back) · `face`: left | right | camera ·
   `to_x`: walks/runs to this x during the beat · `scale`: 0.8 for a child
-- `pose`: stand · walk · run · point · wave · arms_up · celebrate · facepalm · shrug · think · hands_hips · sit · fall · phone · carry · scared
+- `pose`: stand · walk · run · point · wave · arms_up · celebrate · facepalm · shrug · think · hands_hips · sit · fall · phone · carry · scared · work (pulling a rope / working)
 - `expr`: neutral (deadpan) · happy · laugh · angry · furious · shock · sad · smug · worried · sleepy · cry · determined · confused
 
 **Props** (max 3 per beat): `model`: car · car_sports · suv · taxi · police_car · van · truck · delivery · ambulance · firetruck ·
-garbage_truck · tractor · cone · box · tire · bench · dumpster · trash · rock ·
+garbage_truck · tractor · cone · box · tire · bench · dumpster · trash · rock · ship (sailing ship) · rowboat ·
 `motion`: none · drive_left · drive_right · crash (drives in and hits, with shake) · fall (drops from the sky) · bounce · spin
 
 **Camera**: `shot`: wide · two_shot · medium · closeup · extreme_closeup · low · high · aerial · over_shoulder (needs 2 actors) · pov_drive ·
 `move`: push_in · pull_out · pan_left · pan_right · orbit · crane_down · rise · whip · dolly_zoom · follow · static · `dutch`: true/false
+Scenes WITHOUT characters (`"actors": []`) automatically get a slow cinematic view of the place – use them for
+establishing / mystery moments; their `shot` is ignored, only `move` is used. Prefer at least one character in most scenes.
+`aerial` / `high` are for showing a group from above – don't use them for close emotions.
 Directing: vary the shot each beat (never the same shot twice in a row); closeup / extreme_closeup for emotions and reveals;
 wide for new places; low for pride or power; dolly_zoom + dutch for "oh no" moments; crane_down or wide for the payoff.
 

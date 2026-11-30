@@ -307,9 +307,15 @@ def gemini_full_script(story: dict, cast: dict, work: pathlib.Path) -> list[path
     M = len(mids)
     INF = float("inf")
 
+    lens = [len(t) for t in texts]
+    rate = expected_chars / max(0.5, s1 - s0)  # this narration's real speed (chars / second)
+
     def cost(i, j):
         m, w = mids[j]
-        return ((m - exps[i]) / avg) ** 2 * 1.2 - min(w, 0.8) * 5.0
+        c = ((m - exps[i]) / avg) ** 2 * 1.2 - min(w, 0.8) * 5.0
+        if w < 0.16:  # very short gaps are usually inside a word or sentence
+            c += 2.0
+        return c
 
     SKIP = 1.5  # no pause found for this line end -> cut at the expected time
     best = [[INF] * (M + 1) for _ in range(K + 1)]  # best[i][j]: first i cuts placed, last used candidate < j
@@ -341,6 +347,20 @@ def gemini_full_script(story: dict, cast: dict, work: pathlib.Path) -> list[path
             cuts[i] = max(exps[i], last + 0.3)
         last = cuts[i]
     bounds = [s0] + cuts + [s1]
+    for _ in range(3):  # fix cuts that give an impossible speaking speed for a line
+        bad = [i for i in range(len(texts)) if not (0.45 * rate <= lens[i] / max(0.05, bounds[i + 1] - bounds[i]) <= 2.2 * rate)]
+        if not bad:
+            break
+        for i in bad:
+            # move the boundary between line i and its worse neighbour to the char-proportional point
+            for k in (i, i + 1):
+                if 0 < k < len(bounds) - 1:
+                    a, b = bounds[k - 1], bounds[k + 1]
+                    la, lb = lens[k - 1], lens[k] if k < len(lens) else 1
+                    target = a + (b - a) * la / max(1, la + lb)
+                    near = [m for m, w in mids if abs(m - target) < avg * 0.35 and a + 0.3 < m < b - 0.3]
+                    bounds[k] = min(near, key=lambda m: abs(m - target)) if near else target
+    cuts = bounds[1:-1]
     if env("DEBUG_CUTS"):
         log("[gemini] cuts " + " ".join(f"{c:.2f}" for c in cuts))
     clips = []

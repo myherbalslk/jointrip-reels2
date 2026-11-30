@@ -8,6 +8,7 @@ import { Character3D } from './Character3D';
 import { actorPos, computeCamera, type CamState } from './camera';
 import { LOCATION_MODELS, LocationView, ROAD_Z } from './locations';
 import { Post } from './Post';
+import { Rowboat, Ship } from './ship';
 import { LOOK, Lighting, Model, Sky, type TimeOfDay } from './world';
 import type { Beat, BeatProp, Fx, ReelV2Props, TimedLineV2 } from './types';
 
@@ -295,12 +296,18 @@ export const ReelV2: React.FC<ReelV2Props> = ({ story, timeline, watermark }) =>
           <CameraRig c={cam} shake={shake} f={frame} />
           <Sky tod={tod} time={t} />
           <Lighting tod={tod} focus={[cam.look[0], 0, cam.look[2]]} cam={cam.pos} />
-          <LocationView id={beat.location} kit={kit} tod={tod} t={t} />
+          <LocationView id={beat.location} kit={kit} tod={tod} t={t} hasActors={beat.actors.length > 0} />
           {(beat.props ?? []).map((pr, i) => {
             const tr = propTransform(pr, p, secs, laneZ);
             return (
               <group key={`${tb.index}-${i}`} position={tr.pos} rotation={[0, tr.ry, tr.rz]}>
-                <Model kit={kit} m={{ id: pr.model, p: [0, 0, 0], tint: pr.tint }} />
+                {pr.model === 'ship' ? (
+                  <Ship t={t} scale={0.8} />
+                ) : pr.model === 'rowboat' ? (
+                  <Rowboat t={t} />
+                ) : (
+                  <Model kit={kit} m={{ id: pr.model, p: [0, 0, 0], tint: pr.tint }} />
+                )}
               </group>
             );
           })}

@@ -34,8 +34,38 @@ function centroid(actors: BeatActor[], p: number): [number, number, number] {
  * Moves are "ease-out bursts" (fast start, settle) followed by a slow creep,
  * so the frame is never frozen – this matches the reference channel's camera feel.
  */
+// What an empty scene (no characters) should look at, per location: its most interesting view.
+const SCENIC: Record<string, { pos: [number, number, number]; look: [number, number, number] }> = {
+  sea: { pos: [6, 3, 12], look: [-4, 5, -30] },
+  ship_deck: { pos: [1.5, 2.2, 7], look: [0, 6, -10] },
+  beach: { pos: [0, 1.8, 9], look: [0, 1.6, -25] },
+  mountain_top: { pos: [0, 2.2, 8], look: [0, 0, -60] },
+  tea_hills: { pos: [0, 2.4, 9], look: [0, 3, -40] },
+  campfire: { pos: [0, 1.6, 6], look: [0, 0.8, -1.6] },
+  living_room: { pos: [0, 1.7, 5], look: [0, 1.4, -3] },
+};
+
 export function computeCamera(beat: Beat, p: number, secs: number, dur: number, speaker: string | null): CamState {
   const cam = beat.camera ?? {};
+  if (!beat.actors.length && cam.shot !== 'pov_drive') {
+    // no characters: a slow cinematic establishing shot of the place (never aim close-ups at empty ground)
+    const sc = SCENIC[beat.location] ?? { pos: [0, 2.4, 10] as [number, number, number], look: [0, 1.8, -20] as [number, number, number] };
+    const mv = cam.move ?? 'push_in';
+    const k = smooth(p);
+    let [x, y, z] = sc.pos;
+    if (mv === 'pull_out') z += 3 * k;
+    else if (mv === 'pan_left') x += 3 - 6 * k;
+    else if (mv === 'pan_right') x += -3 + 6 * k;
+    else if (mv === 'orbit') {
+      const a = -0.35 + 0.7 * k;
+      const r = Math.hypot(sc.pos[0] - sc.look[0], sc.pos[2] - sc.look[2]);
+      x = sc.look[0] + Math.sin(a) * r;
+      z = sc.look[2] + Math.cos(a) * r;
+    } else if (mv === 'crane_down') y += 6 * (1 - easeOut(secs / Math.min(2, dur)));
+    else if (mv === 'rise') y += 3 * k;
+    else z -= 2.2 * k; // push_in / default
+    return { pos: [x, y, z], look: sc.look, fov: 45, roll: cam.dutch ? (4 * Math.PI) / 180 : 0, focus: 30, blur: 0 };
+  }
   const shot = cam.shot ?? (beat.actors.length > 1 ? 'two_shot' : 'medium');
   const move = cam.move ?? 'push_in';
   const actors = beat.actors;
@@ -104,16 +134,16 @@ export function computeCamera(beat: Beat, p: number, secs: number, dur: number, 
       break;
     case 'high':
       dist = 6;
-      height = 7;
-      lookY = 0.4;
+      height = 5;
+      lookY = 0.8;
       fx = c[0];
       fz = c[2];
       fov = 42;
       break;
     case 'aerial':
-      dist = 22;
-      height = 24;
-      lookY = 0;
+      dist = 11;
+      height = 9;
+      lookY = 0.6;
       fx = c[0];
       fz = c[2];
       fov = 45;

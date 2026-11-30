@@ -10,15 +10,15 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from common import log, read_json, write_json  # noqa: E402
 from memory import merge_cast  # noqa: E402
 
-LOCS = {"country_road", "town_street", "village", "beach", "tea_hills", "mountain_top", "campfire", "living_room"}
+LOCS = {"country_road", "town_street", "village", "beach", "tea_hills", "mountain_top", "campfire", "living_room", "sea", "ship_deck"}
 TIMES = {"day", "golden", "night", "overcast", "rain"}
 ARCS = {"hook", "rising", "conflict", "comeback", "payoff"}
-POSES = {"stand", "walk", "run", "point", "wave", "arms_up", "celebrate", "facepalm", "shrug", "think", "hands_hips", "sit", "fall", "phone", "carry", "scared"}
+POSES = {"stand", "walk", "run", "point", "wave", "arms_up", "celebrate", "facepalm", "shrug", "think", "hands_hips", "sit", "fall", "phone", "carry", "scared", "work"}
 EXPRS = {"neutral", "happy", "laugh", "angry", "furious", "shock", "sad", "smug", "worried", "sleepy", "cry", "determined", "confused"}
 SHOTS = {"wide", "two_shot", "medium", "closeup", "extreme_closeup", "low", "high", "aerial", "over_shoulder", "pov_drive"}
 MOVES = {"static", "push_in", "pull_out", "pan_left", "pan_right", "orbit", "crane_down", "rise", "whip", "dolly_zoom", "follow"}
 FX = {"impact", "flash", "exclaim", "question", "anger", "sweat", "sparkle", "hearts", "zzz", "speed_lines", "rain", "dust", "money", "idea"}
-PROPS = {"car", "car_sports", "suv", "taxi", "police_car", "van", "truck", "delivery", "ambulance", "firetruck", "garbage_truck", "tractor", "cone", "box", "tire", "bench", "dumpster", "trash", "rock"}
+PROPS = {"car", "car_sports", "suv", "taxi", "police_car", "van", "truck", "delivery", "ambulance", "firetruck", "garbage_truck", "tractor", "cone", "box", "tire", "bench", "dumpster", "trash", "rock", "ship", "rowboat"}
 MOTIONS = {"none", "drive_left", "drive_right", "crash", "fall", "bounce", "spin"}
 VOICES = {"male", "female", "old_male", "old_female", "kid",
           # Google Gemini voice names may be used directly
@@ -40,6 +40,28 @@ def clamp(v, lo, hi, default):
         return max(lo, min(hi, float(v)))
     except (TypeError, ValueError):
         return default
+
+
+SENTENCE_END = (".", "!", "?", "…", "।", ":", ")", "”", '"', "'")
+
+
+def merge_fragments(lines: list[dict]) -> list[dict]:
+    """Join narrator lines that were cut in the middle of a sentence (no . ! ? at the end) with the next
+    narrator line. The narrator reads a sentence without pausing, so a mid-sentence split can't be timed –
+    captions would drift. Character lines are never merged."""
+    out: list[dict] = []
+    for ln in lines:
+        prev = out[-1] if out else None
+        if (prev and prev["speaker"] == "narrator" and ln["speaker"] == "narrator"
+                and not prev["text"].rstrip().endswith(SENTENCE_END) and not prev.get("caption") and not prev.get("sfx")
+                and len(prev["text"]) + len(ln["text"]) <= 160):
+            prev["text"] = prev["text"].rstrip() + " " + ln["text"].lstrip()
+            for k in ("caption", "sfx"):
+                if ln.get(k):
+                    prev[k] = ln[k]
+            continue
+        out.append(dict(ln))
+    return out
 
 
 def fix(story: dict) -> list[str]:
@@ -122,7 +144,7 @@ def fix(story: dict) -> list[str]:
             probs.append(f"beat {i}: no lines – dropped")
             continue
         b["actors"] = actors[:4]
-        b["lines"] = lines
+        b["lines"] = merge_fragments(lines)
         props = []
         for p in b.get("props") or []:
             if p.get("model") not in PROPS:

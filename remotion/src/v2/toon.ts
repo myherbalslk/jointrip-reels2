@@ -33,7 +33,8 @@ export type Pose =
   | 'fall'
   | 'phone'
   | 'carry'
-  | 'scared';
+  | 'scared'
+  | 'work';
 
 export interface Look {
   shirt: string;
@@ -212,6 +213,19 @@ export function poseJoints(pose: Pose, t: number, seed = 0): Joints {
       j.rHip = -14;
       j.lKnee = 12;
       j.rKnee = 12;
+      break;
+    }
+    case 'work': {
+      // pulling a rope / scrubbing: both arms reach forward and pull back in rhythm
+      const w = Math.sin(t * 5 + seed);
+      j.lSh = 75 + w * 25;
+      j.rSh = 70 - w * 25;
+      j.lEl = 40 - w * 20;
+      j.rEl = 40 + w * 20;
+      j.lean = 6 + w * 3;
+      j.lKnee = 10;
+      j.rKnee = 4;
+      j.bob = Math.abs(w) * 6;
       break;
     }
     case 'stand':

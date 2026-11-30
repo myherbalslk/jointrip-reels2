@@ -9,7 +9,9 @@ export type LocationId =
   | 'tea_hills'
   | 'mountain_top'
   | 'campfire'
-  | 'living_room';
+  | 'living_room'
+  | 'sea'
+  | 'ship_deck';
 
 export type ShotType = 'wide' | 'medium' | 'closeup' | 'extreme_closeup' | 'low' | 'high' | 'aerial' | 'over_shoulder' | 'pov_drive' | 'two_shot';
 export type Move = 'static' | 'push_in' | 'pull_out' | 'pan_left' | 'pan_right' | 'orbit' | 'crane_down' | 'rise' | 'whip' | 'dolly_zoom' | 'follow';

@@ -93,7 +93,7 @@ Each beat = one camera shot with its own world, characters, voice lines and effe
 | Field | Values |
 |---|---|
 | `arc` | hook · rising · conflict · comeback · payoff — sets the **music mood** (optional; default: first = hook, last = payoff, others rising) |
-| `location` | **country_road** (road, fields, palms) · **town_street** (buildings, shops, tuk-tuk) · **village** (houses, palms, dirt road) · **beach** (sea, palms, boat) · **tea_hills** (tea rows, hills) · **mountain_top** (rocks, sea of clouds) · **campfire** (forest, tents, fire) · **living_room** (sofa, table, window) |
+| `location` | **country_road** (road, fields, palms) · **town_street** (buildings, shops, tuk-tuk) · **village** (houses, palms, dirt road) · **beach** (sea, palms, boat) · **tea_hills** (tea rows, hills) · **mountain_top** (rocks, sea of clouds) · **campfire** (forest, tents, fire) · **living_room** (sofa, table, window) · **sea** (ocean + sailing ship; characters in a rowboat) · **ship_deck** (on a sailing ship) |
 | `time` | day · golden (sunset) · night · overcast · rain |
 | `text_overlay` | big yellow text at the top during the scene (max ~40 characters) |
 
@@ -102,7 +102,7 @@ Each beat = one camera shot with its own world, characters, voice lines and effe
 |---|---|
 | `lines` | 1–3 lines per scene, spoken in order |
 | `speaker` | `"narrator"` or a cast id |
-| `text` | **exactly what the voice says** (Sinhala; common English words are fine) |
+| `text` | **exactly what the voice says** – complete sentences only (never split a sentence over two lines – it breaks caption timing) |
 | `mood` | how to say it: "shouting angrily", "whispering, scared", "proud and smug", "laughing" … (not spoken) |
 | `caption` | optional: different text on screen for this line (e.g. add emojis). Otherwise the spoken words are shown. |
 
@@ -114,7 +114,7 @@ Scene length = the length of its lines. ~11 Sinhala characters ≈ 1 second. A g
 | `id` | a cast id |
 | `x` | left/right position −3 … 3 (0 = centre). Two people: −1 and 1 |
 | `z` | depth −2 … 2 (negative = further away) |
-| `pose` | stand · walk · run · point · wave · arms_up · celebrate · facepalm · shrug · think · hands_hips · sit · fall · phone · carry · scared |
+| `pose` | stand · walk · run · point · wave · arms_up · celebrate · facepalm · shrug · think · hands_hips · sit · fall · phone · carry · scared · work |
 | `expr` | neutral (deadpan) · happy · laugh · angry · furious · shock · sad · smug · worried · sleepy · cry · determined · confused |
 | `face` | left · right · camera |
 | `to_x` | walks (or runs, with pose run) to this x during the scene |
@@ -123,7 +123,7 @@ Scene length = the length of its lines. ~11 Sinhala characters ≈ 1 second. A g
 ### Vehicles & objects (`props`, max 3)
 | Field | Values |
 |---|---|
-| `model` | car · car_sports · suv · taxi · police_car · van · truck · delivery · ambulance · firetruck · garbage_truck · tractor · cone · box · tire · bench · dumpster · trash · rock |
+| `model` | car · car_sports · suv · taxi · police_car · van · truck · delivery · ambulance · firetruck · garbage_truck · tractor · cone · box · tire · bench · dumpster · trash · rock · ship · rowboat |
 | `x`, `z` | position (vehicles automatically drive on the road) |
 | `motion` | none · drive_left · drive_right · crash (drives in and hits, with shake) · fall (drops from the sky) · bounce · spin |
 | `ry` | rotation in degrees |
