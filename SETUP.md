@@ -46,6 +46,24 @@ Narrator = **Algenib** on `gemini-2.5-flash-preview-tts` (chosen in the voice la
 `NARRATOR_VOICE` / `GEMINI_TTS_MODEL`. If Gemini fails, the Microsoft voice is used automatically for that line.
 Compare voices any time: Actions → **Voice lab** → Run workflow.
 
+## Instant Telegram replies (recommended, 10 min, free)
+GitHub runs scheduled jobs irregularly (often only once an hour), so without this the bot can be slow.
+A free Cloudflare Worker forwards every Telegram message to GitHub instantly (reply in ~30–60 s):
+
+1. **GitHub token:** GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token →
+   Repository access: *Only select repositories* → `jointrip-reels2` → Permissions → **Contents: Read and write** → Generate. Copy it.
+2. **Cloudflare:** sign up free at https://dash.cloudflare.com → **Workers & Pages → Create → Create Worker** → name it
+   `tg-relay` → **Deploy** → **Edit code** → delete everything, paste the code from `tools/telegram_relay_worker.js` → **Deploy**.
+3. In the worker: **Settings → Variables and Secrets → Add** (type *Secret*):
+   `TG_SECRET` = any password you invent (letters/numbers) · `GH_TOKEN` = token from step 1 ·
+   `REPO` = `myherbalslk/jointrip-reels2` · `TG_TOKEN` = your Telegram bot token. Click **Deploy**.
+4. Copy the worker address (like `https://tg-relay.<you>.workers.dev`) and open this in your browser (one line):
+   `https://api.telegram.org/bot<BOT_TOKEN>/setWebhook?url=<WORKER_ADDRESS>&secret_token=<TG_SECRET>`
+   It should say `"Webhook was set"`.
+5. Send `/help` to the bot – the answer should arrive within a minute.
+
+To switch back to the slow mode: open `https://api.telegram.org/bot<BOT_TOKEN>/deleteWebhook`.
+
 ## 3. First test (before connecting social media)
 GitHub → **Actions** tab → **Daily reel** → **Run workflow** → tick **dry_run** → Run.
 After ~10 minutes the video arrives in Telegram. 

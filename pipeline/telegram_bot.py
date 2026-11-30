@@ -163,14 +163,22 @@ def cmd(text: str):
         say("Unknown command. Try /help")
 
 
-def main():
+def main(updates_override: list | None = None):
     actions: list[dict] = []
     if not (TOKEN and CHAT):
         log("[bot] telegram not configured")
         write_json(ACTIONS, actions)
         return
     offset = int(OFFSET.read_text()) if OFFSET.exists() else 0
-    updates = tg("getUpdates", offset=offset, timeout=0).get("result", [])
+    if updates_override is not None:  # instant mode: one update pushed by the Cloudflare relay (webhook)
+        updates = updates_override
+    else:
+        resp = tg("getUpdates", offset=offset, timeout=0)
+        if resp.get("error_code") == 409:  # a webhook is active -> instant mode handles everything
+            log("[bot] webhook active – polling skipped")
+            write_json(ACTIONS, [])
+            return
+        updates = resp.get("result", [])
     for u in updates:
         offset = max(offset, u["update_id"] + 1)
         cq = u.get("callback_query")
@@ -234,11 +242,16 @@ def main():
             handle_script(text)
         else:
             say("Send me a reel script as JSON (a .json file is best). /template gives you an example, /help explains everything.")
-    OFFSET.write_text(str(offset))
+    if updates_override is None:
+        OFFSET.write_text(str(offset))
     actions += ACTIONS_EXTRA
     write_json(ACTIONS, actions)
     log(f"[bot] {len(updates)} updates, actions: {actions}")
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 2 and sys.argv[1] == "--update-file":
+        upd = json.loads(pathlib.Path(sys.argv[2]).read_text(encoding="utf-8") or "null")
+        main([upd] if upd else [])
+    else:
+        main()

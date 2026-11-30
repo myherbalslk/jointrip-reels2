@@ -1,17 +1,22 @@
 name: Telegram bot (scripts → generate → upload)
 
-# Reads your Telegram messages every 5 minutes: JSON scripts, 🎬 Generate, 📘 Upload, 🗑 Discard.
+# INSTANT: the Cloudflare relay (tools/telegram_relay_worker.js) sends every Telegram message here
+# as a repository_dispatch event, so the bot answers in ~30–60 s.
+# Fallback: a scheduled poll (GitHub runs it irregularly – often only about once an hour).
 on:
+  repository_dispatch:
+    types: [telegram]
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
   actions: write
 
+# each instant message gets its own run (never cancelled); polls share one group
 concurrency:
-  group: telegram-bot
+  group: telegram-bot-${{ github.event_name == 'repository_dispatch' && github.run_id || 'poll' }}
   cancel-in-progress: false
 
 jobs:
@@ -29,14 +34,22 @@ jobs:
           python-version: "3.12"
       - run: pip install -q requests==2.32.5
       - name: Read Telegram
-        run: python pipeline/telegram_bot.py
+        env:
+          UPDATE: ${{ toJson(github.event.client_payload.update) }}
+        run: |
+          if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
+            printf '%s' "$UPDATE" > /tmp/update.json
+            python pipeline/telegram_bot.py --update-file /tmp/update.json
+          else
+            python pipeline/telegram_bot.py
+          fi
       - name: Commit (scripts, states, saved characters)
         run: |
           git config user.name "jointrip-bot"; git config user.email "actions@users.noreply.github.com"
           python pipeline/build_prompt.py >/dev/null
           git add content prompts/MASTER_PROMPT.md
           git diff --cached --quiet || git commit -qm "bot: telegram updates"
-          git pull -q --rebase && git push -q
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((i * 3)); done
       - name: Start generate / upload workflows
         run: |
           python - <<'PY'

@@ -77,7 +77,17 @@ def resolve(value: str) -> str | None:
         m = re.search(r"play\('([^']+\.mp3)'", _get(value)) or re.search(r'href="([^"]+\.mp3)"', _get(value))
         return urllib.parse.urljoin(SITE, m.group(1)) if m else None
     res = search(value)
-    return res[0][1] if res else None
+    if not res:
+        return None
+    # pick the result whose title best matches the search words (not blindly the first one)
+    q = set(re.findall(r"[a-z0-9]+", value.lower()))
+
+    def score(item):
+        words = set(re.findall(r"[a-z0-9]+", item[0].lower() + " " + item[1].lower()))
+        return len(q & words) / max(1, len(q))
+
+    best = max(enumerate(res[:15]), key=lambda iv: (score(iv[1]), -iv[0]))[1]
+    return best[1]
 
 
 def resolve_all():
