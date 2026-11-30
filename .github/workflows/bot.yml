@@ -22,7 +22,7 @@ concurrency:
 jobs:
   bot:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 50
     env:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -41,7 +41,9 @@ jobs:
             printf '%s' "$UPDATE" > /tmp/update.json
             python pipeline/telegram_bot.py --update-file /tmp/update.json
           else
-            python pipeline/telegram_bot.py
+            # conversation mode: answer instantly while you are chatting (up to 40 min, stops after 10 quiet min)
+            git config user.name "jointrip-bot"; git config user.email "actions@users.noreply.github.com"
+            python pipeline/telegram_bot.py --listen 2400 600
           fi
       - name: Commit (scripts, states, saved characters)
         run: |

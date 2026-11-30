@@ -116,8 +116,13 @@ def handle_script(text: str):
     say(msg, menu=True)
 
 
+ALIASES = {"/prompts": "/prompt", "/masterprompt": "/prompt", "/sound": "/sounds", "/character": "/characters",
+           "/templates": "/template", "/menu": "/start", "/statuses": "/status"}
+
+
 def cmd(text: str):
-    low = text.lower().split()[0]
+    low = text.lower().split()[0].split("@")[0]
+    low = ALIASES.get(low, low)
     if low in ("/start", "/help", "/menu"):
         tg("setMyCommands", commands=json.dumps([
             {"command": "start", "description": "Show the menu"},
@@ -200,10 +205,10 @@ def cmd(text: str):
             rows.append(f"• {d.name}: {s.get('status')} – {st.get('title_si', '')[:40]}")
         say("📋 Recent reels:\n" + ("\n".join(rows) if rows else "none yet"))
     else:
-        say("Unknown command. Try /help")
+        say("Unknown command. Use the buttons below 👇 or /help", menu=True)
 
 
-def main(updates_override: list | None = None):
+def main(updates_override: list | None = None, poll_timeout: int = 0) -> list[dict] | None:
     actions: list[dict] = []
     if not (TOKEN and CHAT):
         log("[bot] telegram not configured")
@@ -213,11 +218,11 @@ def main(updates_override: list | None = None):
     if updates_override is not None:  # instant mode: one update pushed by the Cloudflare relay (webhook)
         updates = updates_override
     else:
-        resp = tg("getUpdates", offset=offset, timeout=0)
+        resp = tg("getUpdates", offset=offset, timeout=poll_timeout)
         if resp.get("error_code") == 409:  # a webhook is active -> instant mode handles everything
             log("[bot] webhook active – polling skipped")
             write_json(ACTIONS, [])
-            return
+            return None
         updates = resp.get("result", [])
     for u in updates:
         offset = max(offset, u["update_id"] + 1)
@@ -295,12 +300,85 @@ def main(updates_override: list | None = None):
     if updates_override is None:
         OFFSET.write_text(str(offset))
     actions += AUTO + ACTIONS_EXTRA
+    AUTO.clear()
+    ACTIONS_EXTRA.clear()
     write_json(ACTIONS, actions)
     log(f"[bot] {len(updates)} updates, actions: {actions}")
+    _LAST_COUNT["n"] = len(updates)
+    return actions if updates else []
+
+
+def run_actions(actions: list[dict]):
+    """Start the render / upload / sound workflows (needs GH_TOKEN in the environment)."""
+    import subprocess
+
+    for a in actions:
+        if a["action"] == "generate":
+            c = ["gh", "workflow", "run", "daily-reel.yml", "-f", "mode=approved", "-f", f"date={a['id']}"]
+        elif a["action"] == "upload":
+            c = ["gh", "workflow", "run", "publish-reel.yml", "-f", f"id={a['id']}", "-f", f"platforms={a['platforms']}", "-f", f"run_id={a['run_id']}"]
+        elif a["action"] == "sounds":
+            c = ["gh", "workflow", "run", "sounds.yml"] + a["args"]
+        else:
+            continue
+        log(" ".join(c))
+        subprocess.run(c, check=False)
+
+
+def commit_push(msg: str = "bot: telegram updates"):
+    import subprocess
+
+    sh = lambda *c: subprocess.run(list(c), check=False, capture_output=True, text=True)
+    try:
+        from build_prompt import build
+        build()
+    except Exception as e:
+        log(f"[bot] prompt build: {e}")
+    sh("git", "add", "content", "prompts/MASTER_PROMPT.md")
+    if sh("git", "diff", "--cached", "--quiet").returncode != 0:
+        sh("git", "commit", "-qm", msg)
+        for _ in range(5):
+            sh("git", "pull", "-q", "--rebase")
+            if sh("git", "push", "-q").returncode == 0:
+                break
+
+
+def listen(max_seconds: int, idle_seconds: int):
+    """Conversation mode: once a message arrives, keep answering instantly (long polling) until the chat has been
+    quiet for idle_seconds or max_seconds have passed. Exits at once if there is nothing to do."""
+    import time
+
+    start = time.time()
+    last_activity = None
+    while time.time() - start < max_seconds:
+        acts = main(poll_timeout=0 if last_activity is None else 50)
+        if acts is None:  # webhook active – the relay handles messages
+            return
+        if _had_updates():
+            last_activity = time.time()
+            run_actions(acts)
+            write_json(ACTIONS, [])  # already started here – the workflow's later step must not start them again
+            commit_push()
+        if last_activity is None:  # nothing waiting at start -> done
+            return
+        if time.time() - last_activity > idle_seconds:
+            log("[bot] chat quiet – stopping listener")
+            return
+
+
+_LAST_COUNT = {"n": 0}
+
+
+def _had_updates() -> bool:
+    n = _LAST_COUNT["n"]
+    _LAST_COUNT["n"] = 0
+    return n > 0
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 2 and sys.argv[1] == "--update-file":
+    if len(sys.argv) > 1 and sys.argv[1] == "--listen":
+        listen(int(sys.argv[2]) if len(sys.argv) > 2 else 1800, int(sys.argv[3]) if len(sys.argv) > 3 else 600)
+    elif len(sys.argv) > 2 and sys.argv[1] == "--update-file":
         upd = json.loads(pathlib.Path(sys.argv[2]).read_text(encoding="utf-8") or "null")
         main([upd] if upd else [])
     else:
