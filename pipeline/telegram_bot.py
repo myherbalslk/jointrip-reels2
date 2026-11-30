@@ -1,8 +1,9 @@
 """Telegram bot for hand-written reel scripts (checked every few minutes by .github/workflows/bot.yml).
 
 You send:                          Bot does:
-  a .json file / pasted JSON  -> checks it, saves content/<id>/story.json, replies [🎬 Generate reel] [🗑 Cancel]
-  🎬 Generate reel            -> action "generate"  (workflow starts the render)
+  /start                      -> menu keyboard (Master prompt, How to send a script, Sounds, Characters, Status, Help)
+  a .json file / pasted JSON  -> checks it, saves content/<id>/story.json and STARTS RENDERING automatically
+  (video arrives with)        -> ✅ Approve → Post to Facebook · 🌍 Post everywhere · 🔁 Render again · 🗑 Discard
   📘 Upload to Facebook       -> action "upload" (facebook)
   🌍 Upload everywhere        -> action "upload" (all connected platforms)
   🗑 Cancel / Discard         -> marks the reel discarded
@@ -32,6 +33,7 @@ API = f"https://api.telegram.org/bot{TOKEN}"
 OFFSET = CONTENT / ".tg_offset"
 ACTIONS = CONTENT / ".bot_actions.json"
 ACTIONS_EXTRA: list[dict] = []
+AUTO: list[dict] = []  # renders started automatically when a valid script arrives
 
 
 def tg(method: str, **params):
@@ -44,10 +46,27 @@ def tg(method: str, **params):
         return {}
 
 
-def say(text: str, buttons: list[list[tuple[str, str]]] | None = None):
+MENU = {
+    "📋 Master prompt": "/prompt",
+    "📝 How to send a script": "/howto",
+    "🔊 Sounds": "/sounds",
+    "👥 Characters": "/characters",
+    "📊 Status": "/status",
+    "❓ Help": "/help",
+}
+MAIN_KEYBOARD = json.dumps({
+    "keyboard": [["📋 Master prompt", "📝 How to send a script"], ["🔊 Sounds", "👥 Characters"], ["📊 Status", "❓ Help"]],
+    "resize_keyboard": True,
+    "is_persistent": True,
+})
+
+
+def say(text: str, buttons: list[list[tuple[str, str]]] | None = None, menu: bool = False):
     params = {"chat_id": CHAT, "text": text[:4000], "disable_web_page_preview": "true"}
     if buttons:
         params["reply_markup"] = json.dumps({"inline_keyboard": [[{"text": t, "callback_data": d} for t, d in row] for row in buttons]})
+    elif menu:
+        params["reply_markup"] = MAIN_KEYBOARD
     tg("sendMessage", **params)
 
 
@@ -91,17 +110,36 @@ def handle_script(text: str):
     msg = f"✅ Script OK – id {rid}\n\n{reel_schema.summary(story)}"
     if warns:
         msg += "\n\n⚠️ Auto-fixed:\n• " + "\n• ".join(warns[:10])
-    msg += "\n\nPress 🎬 to make the video (~25–35 min)."
-    say(msg, [[("🎬 Generate reel", f"gen:{rid}"), ("🗑 Cancel", f"del:{rid}")]])
+    set_state(rid, status="rendering")
+    AUTO.append({"action": "generate", "id": rid})
+    msg += "\n\n🎬 Rendering started automatically (about 6–10 min). The video will arrive here for your approval."
+    say(msg, menu=True)
 
 
 def cmd(text: str):
     low = text.lower().split()[0]
-    if low in ("/start", "/help"):
-        say("🎬 Reel bot\n\n1. Write your script as JSON (send /template for examples).\n"
-            "2. Send it here as a .json file (or paste it).\n3. Press 🎬 Generate reel.\n"
-            "4. Watch the video here, then 📘 Upload to Facebook or 🌍 Upload everywhere.\n\n"
-            "Commands: /prompt /template /characters /sounds /status /help\nFull guide: docs/REEL_JSON_GUIDE.md in your GitHub repo.")
+    if low in ("/start", "/help", "/menu"):
+        tg("setMyCommands", commands=json.dumps([
+            {"command": "start", "description": "Show the menu"},
+            {"command": "prompt", "description": "Get the master prompt for ChatGPT / Claude"},
+            {"command": "sounds", "description": "Meme sound library"},
+            {"command": "characters", "description": "Saved characters"},
+            {"command": "status", "description": "Recent reels"},
+            {"command": "template", "description": "Example JSON files"},
+        ]))
+        say("🎬 Reel studio\n\n"
+            "1️⃣ Tap 📋 Master prompt → paste it into ChatGPT (or Claude) and write your story.\n"
+            "2️⃣ Approve the script there and ask for the JSON.\n"
+            "3️⃣ Send the JSON here (paste it, or send a .json file).\n"
+            "4️⃣ I check it and start rendering automatically (~6–10 min).\n"
+            "5️⃣ The video comes here → tap ✅ Approve to post on Facebook.\n\n"
+            "Use the buttons below any time 👇", menu=True)
+    elif low == "/howto":
+        say("📝 Sending a script\n\n• In ChatGPT: after you approve the script, say “json දෙන්න”.\n"
+            "• Copy ChatGPT's whole answer and paste it here – I find the JSON inside it.\n"
+            "• Long answer (over ~4000 characters)? Save it as reel.json and send the file.\n"
+            "• If something is wrong I tell you exactly what – paste my message back to ChatGPT to fix it.\n\n"
+            "Need examples? /template", menu=True)
     elif low == "/template":
         for f in ("templates/reel_template.json", "templates/reel_minimal.json", "docs/REEL_JSON_GUIDE.md"):
             p = ROOT / f
@@ -115,6 +153,8 @@ def cmd(text: str):
             tg("sendDocument", chat_id=CHAT, files={"document": ("MASTER_PROMPT.md", fh)},
                caption="📋 Latest master prompt (with all current sounds + characters). Open → Select all → Copy → paste into "
                        "ChatGPT / Claude as the first message (or as Project / Custom GPT instructions).")
+        say("✍️ Next: paste the prompt into ChatGPT (or Claude), write your story, approve it there and ask for the JSON "
+            "(“json දෙන්න”). Then send the JSON here – rendering starts automatically.", menu=True)
         if "text" in text.lower():
             body = path.read_text(encoding="utf-8")
             for i in range(0, len(body), 3800):
@@ -126,9 +166,9 @@ def cmd(text: str):
         except Exception:
             lib = []
         built = "boom scratch slide_down slide_up drumroll sparkle boing pop ding whoosh impact riser tick"
-        say("🔊 Meme sounds (use in JSON: \"sfx\": [\"vine_boom\"] in a scene, or \"sfx\": \"bruh\" on a line – plays right after it):\n"
-            + ", ".join(lib) + f"\n\nBuilt-in effects: {built}\n\n/soundtest – listen to all · /lksounds – find Sinhala/Sri Lankan sounds · "
-            "/addsound name <myinstants link or search words>")
+        say("🔊 Meme sounds (" + str(len(lib)) + "):\n" + ", ".join(lib) + f"\n\nBuilt-in effects: {built}\n\n"
+            "Add your own: /addsound name <myinstants link or search words> | <what it is>",
+            [[("▶️ Listen to all", "snd:test"), ("🇱🇰 Find Sinhala sounds", "snd:lk")]])
     elif low == "/soundtest":
         ACTIONS_EXTRA.append({"action": "sounds", "args": ["-f", "action=preview", "-f", "name=" + " ".join(text.split()[1:])]})
         say("🔊 Sending the sounds to you in a few minutes…")
@@ -188,6 +228,14 @@ def main(updates_override: list | None = None):
             tg("answerCallbackQuery", callback_query_id=cq["id"], text="OK 👍")
             data = cq.get("data", "")
             kind, _, rid = data.partition(":")
+            if kind == "snd":
+                if rid == "test":
+                    ACTIONS_EXTRA.append({"action": "sounds", "args": ["-f", "action=preview", "-f", "name="]})
+                    say("🔊 Sending all sounds to you in a few minutes…")
+                elif rid == "lk":
+                    ACTIONS_EXTRA.append({"action": "sounds", "args": ["-f", "action=discover-lk"]})
+                    say("🇱🇰 Looking for Sri Lankan / Sinhala sounds… you'll get them here to listen.")
+                continue
             if not rid or not (CONTENT / rid).exists():
                 say("⚠️ That reel no longer exists.")
                 continue
@@ -209,7 +257,7 @@ def main(updates_override: list | None = None):
                 platforms = "facebook" if kind == "up" else "all"
                 set_state(rid, status="uploading")
                 actions.append({"action": "upload", "id": rid, "platforms": platforms, "run_id": s["run_id"]})
-                say(f"⬆️ Uploading {rid} to {'Facebook' if platforms == 'facebook' else 'all connected platforms'}…")
+                say(f"✅ Approved! Posting {rid} to {'Facebook' if platforms == 'facebook' else 'all connected platforms'}… (1–3 min)")
             elif kind == "del":
                 set_state(rid, status="discarded")
                 say(f"🗑 {rid} discarded.")
@@ -236,15 +284,17 @@ def main(updates_override: list | None = None):
         text = (msg.get("text") or "").strip()
         if not text:
             continue
-        if text.startswith("/"):
+        if text in MENU:
+            cmd(MENU[text])
+        elif text.startswith("/"):
             cmd(text)
         elif "{" in text and "}" in text and ('"beats"' in text or '"cast"' in text or "“beats”" in text):
             handle_script(text)
         else:
-            say("Send me a reel script as JSON (a .json file is best). /template gives you an example, /help explains everything.")
+            say("I'm waiting for a reel script (JSON). Tap 📋 Master prompt to write one in ChatGPT, or ❓ Help.", menu=True)
     if updates_override is None:
         OFFSET.write_text(str(offset))
-    actions += ACTIONS_EXTRA
+    actions += AUTO + ACTIONS_EXTRA
     write_json(ACTIONS, actions)
     log(f"[bot] {len(updates)} updates, actions: {actions}")
 

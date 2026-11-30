@@ -19,10 +19,11 @@ write_json(d / "state.json", s)
 
 token, chat = env("TELEGRAM_BOT_TOKEN"), env("TELEGRAM_CHAT_ID")
 kb = json.dumps({"inline_keyboard": [
-    [{"text": "📘 Upload to Facebook", "callback_data": f"up:{rid}"}, {"text": "🌍 Upload everywhere", "callback_data": f"all:{rid}"}],
-    [{"text": "🔁 Generate again", "callback_data": f"regen:{rid}"}, {"text": "🗑 Discard", "callback_data": f"del:{rid}"}],
+    [{"text": "✅ Approve → Post to Facebook", "callback_data": f"up:{rid}"}],
+    [{"text": "🌍 Post everywhere", "callback_data": f"all:{rid}"}, {"text": "🔁 Render again", "callback_data": f"regen:{rid}"}],
+    [{"text": "🗑 Discard", "callback_data": f"del:{rid}"}],
 ]})
-caption = f"🎬 {story.get('title_si', '')}\nid {rid}\n\n{story.get('description', '')}\n{' '.join(story.get('hashtags', []))}"[:1000]
+caption = f"🎬 {story.get('title_si', '')}\nid {rid}\n👀 Watch it, then tap ✅ to post on Facebook.\n\n{story.get('description', '')}\n{' '.join(story.get('hashtags', []))}"[:1000]
 video = d / "reel.mp4"
 if token and chat:
     sent = False
