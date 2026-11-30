@@ -62,6 +62,8 @@ def main() -> None:
             replies.append(f"Status: {'PAUSED' if PAUSED.exists() else 'running'}, dry-run: {'on' if DRYRUN.exists() else 'off'}, ideas waiting: {n}")
         elif low.startswith("/"):
             replies.append("Commands: /pause /resume /dryrun on|off /status — or just send a video idea.")
+        elif len(text) < 12:
+            replies.append("🤔 That's too short to be a video idea. Send a sentence describing the story idea.")
         else:
             with IDEAS.open("a", encoding="utf-8") as f:
                 if f.tell() == 0:

@@ -15,7 +15,7 @@ from common import CONTENT, read_json, write_json  # noqa: E402
 
 CHARS = CONTENT / "characters.json"
 EPISODES = CONTENT / "episodes.json"
-KEEP_FIELDS = ("name", "look", "voice", "personality", "catchphrase", "role", "relationships")
+KEEP_FIELDS = ("name", "name_si", "look", "voice", "personality", "catchphrase", "role", "relationships")
 
 
 def load_characters() -> dict:

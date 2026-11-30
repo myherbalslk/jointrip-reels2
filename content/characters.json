@@ -17,7 +17,8 @@
     "first_episode": "2026-11-30",
     "appearances": [
       "2026-11-30"
-    ]
+    ],
+    "name_si": "සුනිල් අයියා"
   },
   "nimmi": {
     "name": "Nimmi",
@@ -35,7 +36,8 @@
     "first_episode": "2026-11-30",
     "appearances": [
       "2026-11-30"
-    ]
+    ],
+    "name_si": "නිම්මි"
   },
   "kasun": {
     "name": "Kasun",
@@ -53,7 +55,8 @@
     "first_episode": "2026-11-30",
     "appearances": [
       "2026-11-30"
-    ]
+    ],
+    "name_si": "කසුන්"
   },
   "farmer": {
     "name": "Seeya",
@@ -73,6 +76,7 @@
     "first_episode": "2026-11-30",
     "appearances": [
       "2026-11-30"
-    ]
+    ],
+    "name_si": "සීයා"
   }
 }

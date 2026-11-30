@@ -79,12 +79,26 @@ Don't repeat a topic, hook or twist from the last 21 episodes.
 Mix formats through the week: `story` (a character's adventure – main format), `fact` (a surprising true fact told as a story),
 `imagine` ("Imagine you're…" second person), `series` (recurring hero, cliffhanger). Lean towards what analytics says works.
 
+## Writing process (follow in this order – quality over speed)
+1. **Brainstorm 5 different premises** (one line each, in English). Score each 1–10 on: scroll-stopping hook, ONE clear
+   simple conflict, a surprise twist nobody expects, Sri Lankan relatability, uniqueness vs `episodes.json`. Pick the best.
+2. **Write the whole story first as one continuous Sinhala narration** – like telling a friend at a kade – following the arc.
+   Every sentence complete and grammatical. Always clear WHO does WHAT and WHY. Cause → effect. A 13-year-old must follow it
+   with no confusion. Stakes must be obvious (what do they lose if they fail?).
+3. **Native Sinhala editor pass:** read every line aloud in your head. Fix grammar, spelling (ණ/න, ළ/ල, correct pili),
+   unnatural or translated-from-English phrasing, and broken fragments. Write character names in Sinhala script using
+   `name_si` from characters.json (කසුන්, සුනිල් අයියා) – never "Kasun" in Latin letters. English only for everyday loanwords.
+4. **Critic pass:** would a Sri Lankan 18-year-old share this with a friend? Is there one line people will quote?
+   If any part is boring, confusing or illogical, rewrite it.
+5. **Only then split into beats** (9–13). Use at most 3 locations and only when the story really moves there
+   (no random jumps, e.g. don't move to a campfire just to eat kottu). Narrator lines 40–110 characters, complete sentences.
+
 ## Step 2 — the cast (2–4 characters per episode)
-Style is fixed: white round heads, flat clothes. Existing characters: `"id": {}`. New character (full definition):
+Style is fixed: white round heads, flat clothes. Existing characters: `"id": {}`. New character (full definition, include `name_si`):
 ```json
 "cast": {
   "sunil": {},
-  "malini": { "name": "Malini Akka", "voice": "Aoede", "role": "tea-shop owner",
+  "malini": { "name": "Malini Akka", "name_si": "මාලිනී අක්කා", "voice": "female", "role": "tea-shop owner",
               "personality": "sharp-tongued, kind, knows all village gossip", "catchphrase": "මට කලින්ම තේරුණා!",
               "relationships": "Sunil Aiya's cousin",
               "look": { "shirt": "#e84393", "pants": "#2d3436", "bottom": "skirt", "hair": "bun", "glasses": true } }

@@ -47,6 +47,9 @@ def character_style(name: str, personality: str, mood: str) -> str:
             "Natural colloquial Sri Lankan Sinhala, real emotion, exactly these words:")
 
 
+GEMINI_ERROR = ""
+
+
 def gemini_line(text: str, voice: str, style: str, wav: pathlib.Path) -> bool:
     import requests
 
@@ -75,6 +78,10 @@ def gemini_line(text: str, voice: str, style: str, wav: pathlib.Path) -> bool:
                 continue
             if not r.ok:
                 log(f"[gemini] {model} {r.status_code}: {r.text[:200]}")
+                if r.status_code in (401, 402, 403):  # billing / key problem: other models will fail too
+                    global GEMINI_ERROR
+                    GEMINI_ERROR = r.text[:400]
+                    return False
                 break
             try:
                 data = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]
@@ -255,8 +262,18 @@ def main():
                 else:
                     style = character_style(member.get("name", spk), member.get("personality", ""), line.get("mood", "expressive"))
                 done = gemini_line(line["text"], gv, style, wav)
+                if not done and env("VOICE_FALLBACK", "fail") != "edge":
+                    from common import tg_message
+
+                    reason = GEMINI_ERROR or "Gemini TTS did not return audio after retries"
+                    hint = ""
+                    if "prepayment credits are depleted" in reason or "402" in reason:
+                        hint = "\n👉 Your Google AI Studio credits are used up. Top up at https://aistudio.google.com/ (Billing) – about $0.01–0.03 per video."
+                    tg_message("❌ Today's reel was STOPPED because the Gemini Sinhala voice failed (no bad Microsoft voice used).\n"
+                               f"Reason: {reason[:300]}{hint}\nSet repository variable VOICE_FALLBACK=edge to allow the old voice instead.")
+                    raise SystemExit(f"Gemini voice failed: {reason[:300]}")
                 if not done:
-                    log(f"[voice] gemini failed for line {n}, using Microsoft voice")
+                    log(f"[voice] gemini failed for line {n}, using Microsoft voice (VOICE_FALLBACK=edge)")
             if not done and args.engine in ("gemini", "edge"):
                 words = asyncio.run(edge_line(line["text"], voice, raw))
                 sh("ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-ar", SR, "-ac", "1", wav)

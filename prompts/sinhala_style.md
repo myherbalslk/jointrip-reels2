@@ -38,3 +38,17 @@ boom (dramatic meme boom) · scratch (record scratch – "wait, what?") · slide
 drumroll (suspense) · sparkle (magic/success) · boing · pop · ding · whoosh · impact · riser · tick.
 Background music is automatic and follows the arc (playful → tense → uplifting → triumphant). Arc sounds are automatic too –
 only add sfx where a specific moment needs a punch (max ~5 per video).
+
+## Example of the target quality (style reference only – NEVER copy this story)
+Arc B (double conflict). Notice: complete sentences, clear cause→effect, a twist every few lines, a warm funny payoff.
+
+1. hook – නැරේටර්: "රුපියල් පන්සීයට ඇල්ල යන්න පුළුවන් කියලා ad එකක් දැකපු නුවන්, අන්තිමට ඇල්ල ගියේ ගොන් කරත්තයකින්."
+2. rising – නැරේටර්: "නුවන් හිතුවේ ජීවිතේ ලොකුම deal එක අහුවුණා කියලා. යාළුවෝ නම් බඩ අල්ලගෙන හිනා වුණා."
+   කසුන්: "මචං, පන්සීයට බස් එකේ සීට් එකක්වත් නෑ!"  · නුවන්: "බලාගෙන ඉන්න."
+3. rising – නැරේටර්: "පාන්දර හතරට කොටුවට ගියාම, එතන තිබ්බේ van එකක් නෙවෙයි. ළූණු පටවපු ලොරියක්."
+4. conflict – නැරේටර්: "ළූණු ගෝනි පනහක් මැද්දේ, පැය හයක්. ඇස් දෙකෙන් කඳුළු. ළූණු නිසාද, පන්සීය නිසාද කියලා නුවන්ටවත් තේරුණේ නෑ."
+5. comeback – නැරේටර්: "ඒත් ලොරි මාමා කිව්වා, 'පුතේ, ඇල්ලට කලින් අපේ ගෙදරින් බත් කටක් කාලා යමු.'"
+6. conflict – නැරේටර්: "ගෙදර ගිහින් ටිකකින්, මාමාගේ ගොනා නුවන්ගේ bag එක හපන්න පටන් ගත්තා. Phone එකයි, ticket එකයි ඔක්කොම ඇතුළේ."
+7. comeback – නැරේටර්: "bag එක බේරගත්තේ මාමාගේ දුව. ඊට පස්සේ එයා හිනාවෙලා කිව්වා, 'ඇල්ලට කෙටි පාරක් මම දන්නවා.'"
+8. payoff – නැරේටර්: "ඉතින් නුවන් ඇල්ල ගියා. ගොන් කරත්තයකින්. ඒත් අද? නුවන් හැම සති අන්තෙම යන්නේ ඇල්ල නෙවෙයි. මාමාගේ ගෙදර."
+9. payoff – නැරේටර්: "මොකද, පන්සීයේ deal එකෙන් නුවන්ට හම්බුණේ trip එකක් විතරක් නෙවෙයි." 
