@@ -93,6 +93,7 @@ jobs:
         run: |
           D=${{ steps.state.outputs.date }}
           python pipeline/validate_v2.py content/$D/story.json
+          python pipeline/sounds.py fetch content/$D/story.json || echo "::warning::some meme sounds could not be downloaded"
           python pipeline/voice_v2.py content/$D/story.json
 
       - name: Frame count

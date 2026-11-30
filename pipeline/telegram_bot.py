@@ -31,6 +31,7 @@ CHAT = env("TELEGRAM_CHAT_ID")
 API = f"https://api.telegram.org/bot{TOKEN}"
 OFFSET = CONTENT / ".tg_offset"
 ACTIONS = CONTENT / ".bot_actions.json"
+ACTIONS_EXTRA: list[dict] = []
 
 
 def tg(method: str, **params):
@@ -100,12 +101,35 @@ def cmd(text: str):
         say("🎬 Reel bot\n\n1. Write your script as JSON (send /template for examples).\n"
             "2. Send it here as a .json file (or paste it).\n3. Press 🎬 Generate reel.\n"
             "4. Watch the video here, then 📘 Upload to Facebook or 🌍 Upload everywhere.\n\n"
-            "Commands: /template /characters /status /help\nFull guide: docs/REEL_JSON_GUIDE.md in your GitHub repo.")
+            "Commands: /template /characters /sounds /status /help\nFull guide: docs/REEL_JSON_GUIDE.md in your GitHub repo.")
     elif low == "/template":
         for f in ("templates/reel_template.json", "templates/reel_minimal.json", "docs/REEL_JSON_GUIDE.md"):
             p = ROOT / f
             with open(p, "rb") as fh:
                 tg("sendDocument", chat_id=CHAT, caption=p.name, files={"document": (p.name, fh)})
+    elif low == "/sounds":
+        try:
+            from sounds import names
+            lib = names()
+        except Exception:
+            lib = []
+        built = "boom scratch slide_down slide_up drumroll sparkle boing pop ding whoosh impact riser tick"
+        say("🔊 Meme sounds (use in JSON: \"sfx\": [\"vine_boom\"] in a scene, or \"sfx\": \"bruh\" on a line – plays right after it):\n"
+            + ", ".join(lib) + f"\n\nBuilt-in effects: {built}\n\n/soundtest – listen to all · /lksounds – find Sinhala/Sri Lankan sounds · "
+            "/addsound name <myinstants link or search words>")
+    elif low == "/soundtest":
+        ACTIONS_EXTRA.append({"action": "sounds", "args": ["-f", "action=preview", "-f", "name=" + " ".join(text.split()[1:])]})
+        say("🔊 Sending the sounds to you in a few minutes…")
+    elif low == "/lksounds":
+        ACTIONS_EXTRA.append({"action": "sounds", "args": ["-f", "action=discover-lk"]})
+        say("🇱🇰 Looking for Sri Lankan / Sinhala sounds on myinstants… you'll get them here to listen.")
+    elif low == "/addsound":
+        parts = text.split(maxsplit=2)
+        if len(parts) < 3:
+            say("Use: /addsound <short_name> <myinstants link or search words>\nExample: /addsound ammo_shock https://www.myinstants.com/en/instant/....")
+        else:
+            ACTIONS_EXTRA.append({"action": "sounds", "args": ["-f", "action=add", "-f", f"name={parts[1]}", "-f", f"value={parts[2]}"]})
+            say(f"➕ Adding sound “{parts[1]}”… you'll hear it here when it's ready.")
     elif low == "/characters":
         chars = load_characters()
         if not chars:
@@ -198,6 +222,7 @@ def main():
         else:
             say("Send me a reel script as JSON (a .json file is best). /template gives you an example, /help explains everything.")
     OFFSET.write_text(str(offset))
+    actions += ACTIONS_EXTRA
     write_json(ACTIONS, actions)
     log(f"[bot] {len(updates)} updates, actions: {actions}")
 

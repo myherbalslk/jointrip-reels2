@@ -43,6 +43,8 @@ jobs:
           for a in json.load(open("content/.bot_actions.json")):
               if a["action"] == "generate":
                   cmd = ["gh", "workflow", "run", "daily-reel.yml", "-f", "mode=approved", "-f", f"date={a['id']}"]
+              elif a["action"] == "sounds":
+                  cmd = ["gh", "workflow", "run", "sounds.yml"] + a["args"]
               elif a["action"] == "upload":
                   cmd = ["gh", "workflow", "run", "publish-reel.yml", "-f", f"id={a['id']}", "-f", f"platforms={a['platforms']}", "-f", f"run_id={a['run_id']}"]
               else:

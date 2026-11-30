@@ -891,6 +891,11 @@ wide for new places; low for pride or power; dolly_zoom + dutch for "oh no" mome
 
 **Effects**: `fx` (max 3): impact · flash · exclaim · question · anger · sweat · sparkle · hearts · zzz · speed_lines · rain · dust · money · idea
 `sfx` (max 2 per beat, only where a moment needs a punch): boom · scratch · slide_down · slide_up · drumroll · sparkle · boing · pop · ding · whoosh · impact · riser · tick
+**Meme sounds** (very effective for comedy – use 2–5 per reel at the funniest moments, never on every line):
+vine_boom · bruh · emotional_damage · oh_no · sad_violin · airhorn · anime_wow · wow · dun_dun · fbi_open_up · what_the_hell · nope · bonk · taco_bell · metal_pipe · huh · role_reveal · windows_error · sad_trombone · crickets · wrong_buzzer · correct · gasp · laugh_track · applause · few_moments_later · rizz · censor_beep · knock · notification · cash_register · suspense · slip · punch · camera_shutter
+(+ any sound the user says they added with /addsound).
+Scene start: `"sfx": ["vine_boom"]` · with delay: `"sfx": [{"name": "bruh", "delay": 1.5}]` ·
+right after a line (punchline): add `"sfx": "emotional_damage"` inside that line object.
 Music and scene-change sounds are added automatically.
 
 **Top level**: `captions`: word (one word at a time, default) · line (whole sentence) · off ·

@@ -373,6 +373,11 @@ def main():
     work.mkdir(parents=True)
     OUT.mkdir(parents=True, exist_ok=True)
     sfx_files = make_sfx(ROOT / ".cache" / "sfx")
+    lib_dir = ROOT / ".cache" / "sounds"  # meme sounds downloaded by pipeline/sounds.py fetch
+    if lib_dir.exists():
+        for f in lib_dir.glob("*.wav"):
+            sfx_files.setdefault(f.stem, f)
+    LOUD = {f.stem for f in lib_dir.glob("*.wav")} if lib_dir.exists() else set()
 
     cast = story.get("cast", {})
     pieces: list[pathlib.Path] = []
@@ -468,6 +473,9 @@ def main():
             if line.get("caption"):
                 entry["caption"] = line["caption"]
             lines_t.append(entry)
+            for snd in (line.get("sfx") if isinstance(line.get("sfx"), list) else [line.get("sfx")] if line.get("sfx") else []):
+                if snd in sfx_files:  # meme sound right after this line (the punchline moment)
+                    sfx_events.append({"name": snd, "at": t + d + 0.02})
             pieces.append(wav)
             t += d
             pieces.append(silence(GAP))
@@ -480,8 +488,9 @@ def main():
                 at = b_start + (0.45 * (t - b_start) if fx == "impact" and any(p.get("motion") == "crash" for p in beat.get("props", []) or []) else 0.1)
                 sfx_events.append({"name": FX_SFX[fx], "at": at})
         for s in beat.get("sfx", []) or []:
-            if s in sfx_files:
-                sfx_events.append({"name": s, "at": b_start + 0.05})
+            name, delay = (s.get("name"), float(s.get("delay", 0.05) or 0.05)) if isinstance(s, dict) else (s, 0.05)
+            if name in sfx_files:
+                sfx_events.append({"name": name, "at": b_start + delay})
     beats_t[0]["start"] = 0.0
     pieces.append(silence(TAIL))
     t += TAIL
@@ -501,7 +510,8 @@ def main():
     for ev in sfx_events:
         inputs += ["-i", str(sfx_files[ev["name"]])]
         ms = int(ev["at"] * 1000)
-        filters.append(f"[{idx}:a]adelay={ms}|{ms},volume=0.5[s{idx}]")
+        vol = 0.85 if ev["name"] in LOUD else 0.5  # meme sounds are meant to be heard
+        filters.append(f"[{idx}:a]adelay={ms}|{ms},volume={vol}[s{idx}]")
         labels.append(f"[s{idx}]")
         idx += 1
     music = None

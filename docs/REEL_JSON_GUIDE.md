@@ -142,6 +142,16 @@ Scene length = the length of its lines. ~11 Sinhala characters ≈ 1 second. A g
 | `fx_target` | which character the emoji appears above |
 | `sfx` (sound) | boom · scratch · slide_down · slide_up · drumroll · sparkle · boing · pop · ding · whoosh · impact · riser · tick |
 
+**Meme sounds (myinstants library)** – use them like built-in sounds:
+- in a scene, at its start: `"sfx": ["vine_boom"]`, or with a delay in seconds: `"sfx": [{"name": "bruh", "delay": 1.5}]`
+- on a line, plays **right after that line** (best for punchlines): `{ "speaker": "narrator", "text": "...", "sfx": "emotional_damage" }`
+
+Library: vine_boom · bruh · emotional_damage · oh_no · sad_violin · airhorn · anime_wow · wow · dun_dun · fbi_open_up · what_the_hell · nope · bonk · taco_bell · metal_pipe · huh · role_reveal · windows_error · sad_trombone · crickets · wrong_buzzer · correct · gasp · laugh_track · applause · few_moments_later · rizz · censor_beep · knock · notification · cash_register · suspense · slip · punch · camera_shutter
+
+Telegram: **/sounds** (list) · **/soundtest** (listen to all) · **/lksounds** (find Sri Lankan / Sinhala sounds) ·
+**/addsound name <myinstants link or search words>** (add your own).
+Use song/music clips with care – Facebook may mute or flag copyrighted music.
+
 Background music, scene-change whooshes and arc sounds are added automatically.
 
 ## 4. What happens after you send it

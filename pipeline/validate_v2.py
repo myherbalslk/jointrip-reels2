@@ -115,6 +115,8 @@ def fix(story: dict) -> list[str]:
                 item["mood"] = str(ln["mood"])[:60]
             if ln.get("caption"):
                 item["caption"] = str(ln["caption"])[:140]
+            if ln.get("sfx"):
+                item["sfx"] = ln["sfx"]
             lines.append(item)
         if not lines:
             probs.append(f"beat {i}: no lines – dropped")

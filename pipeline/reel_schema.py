@@ -15,6 +15,14 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from memory import load_characters  # noqa: E402
 from validate_v2 import (EXPRS, FX, LOCS, MOTIONS, MOVES, POSES, PROPS, SHOTS, TIMES)  # noqa: E402
 
+def _library() -> set[str]:
+    try:
+        from sounds import names
+        return set(names())
+    except Exception:
+        return set()
+
+
 SFX = {"boom", "scratch", "slide_down", "slide_up", "drumroll", "sparkle", "boing", "pop", "ding", "whoosh", "impact", "riser", "tick", "thud"}
 
 
@@ -108,9 +116,16 @@ def check(story: dict) -> tuple[list[str], list[str]]:
         for f in b.get("fx") or []:
             if f not in FX:
                 warns.append(f"{where}: fx '{f}' unknown → removed.")
+        known = SFX | _library()
         for s in b.get("sfx") or []:
-            if s not in SFX:
-                warns.append(f"{where}: sfx '{s}' unknown → ignored.")
+            n = s.get("name") if isinstance(s, dict) else s
+            if n not in known:
+                warns.append(f"{where}: sound '{n}' unknown → ignored (send /sounds for the list, /addsound to add).")
+        for ln in lines:
+            v = ln.get("sfx")
+            for n in (v if isinstance(v, list) else [v] if v else []):
+                if n not in known:
+                    warns.append(f"{where}: sound '{n}' unknown → ignored (send /sounds for the list).")
     if beats and chars < 120:
         warns.append(f"Only {chars} characters of speech (~{chars // 11} s). Reels work best at 450–650 characters (45–60 s).")
     if chars > 1100:
