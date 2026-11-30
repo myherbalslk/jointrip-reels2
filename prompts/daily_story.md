@@ -12,8 +12,7 @@ Today (Sri Lanka): **{{DATE}}** ({{WEEKDAY}}). Output file: **`{{OUT}}`**
 
 ## Uniqueness (mandatory – checked automatically)
 Every video must be a NEW story: new situation, new conflict, new twist, new hook line, new title.
-Compare against `content/episodes.json` before writing. A series episode continues the characters, but the events,
-conflict and twist must be new. Duplicates are rejected automatically and you will have to rewrite.
+Compare against `content/episodes.json` before writing. Duplicates are rejected automatically and you will have to rewrite.
 
 ## Sinhala style
 Read `prompts/sinhala_style.md` first: narrator voice, natural expressions, meme-vibe techniques, relatable Sri Lankan
@@ -62,7 +61,7 @@ Anything else (e.g. payoff in the middle, conflict before rising, missing comeba
 0. **`prompts/learned_feedback.md` – the owner's rules learned from feedback. HIGHEST PRIORITY, always follow.**
 0b. `content/approved/` – the most recent scripts the owner APPROVED (read the last 3). Match or beat their quality and style.
 1. `content/characters.json` – **the channel's permanent cast** (look, voice, personality, catchphrase, past appearances).
-2. `content/episodes.json` – **memory of every past episode** (summary, characters, cliffhanger). Continue from it.
+2. `content/episodes.json` – memory of every past episode. Use it ONLY to avoid repeating anything – never continue or reference them.
 3. `analytics/report.md` – which formats, hooks, characters and topics got the most views / watch-time. **Copy what works.**
 4. `analytics/strategy.md` – your own notes from previous days.
 5. `content/ideas.md` – ideas from the channel owner. If there is an unused one, **use the oldest today**, then delete that line.
@@ -138,7 +137,7 @@ Style is fixed: white round heads, flat clothes. Existing characters: `"id": {}`
 {
   "version": 2,
   "date": "{{DATE}}",
-  "format": "story | fact | imagine | series",
+  "format": "story | fact | imagine",
   "topic": "one line in English",
   "hook_type": "paradox | impossible | shock_number | contradiction | question | imagine",
   "title_si": "max 80 chars, Sinhala + 1-2 English keywords + 1 emoji, curiosity, no clickbait lies",
@@ -155,8 +154,7 @@ Style is fixed: white round heads, flat clothes. Existing characters: `"id": {}`
 ```
 
 ## Step 5 — update `analytics/strategy.md`
-Rewrite it (max 40 lines): what works / what to avoid (from analytics), which characters audiences like, open series
-threads, topics used recently, and today's choice + why. (`characters.json` and `episodes.json` are updated automatically –
+Rewrite it (max 40 lines): what works / what to avoid (from analytics), which characters audiences like, topics used recently, and today's choice + why. (`characters.json` and `episodes.json` are updated automatically –
 do not edit them.)
 
 Do not edit any other files. Do not run commands.
