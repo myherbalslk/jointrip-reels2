@@ -11,8 +11,8 @@
       "build": 1.2
     },
     "voice": "old_male",
-    "personality": "proud van driver, 30 years on the road, refuses GPS, stubborn but lovable",
-    "catchphrase": "පාරවල් මගේ ඔලුවේ!",
+    "personality": "proud, talkative van driver who thinks he knows everything; big heart, tells exaggerated old stories",
+    "catchphrase": "මම දන්නවා මල්ලි, මම දන්නවා!",
     "role": "driver",
     "first_episode": "2026-11-30",
     "appearances": [
@@ -30,8 +30,8 @@
       "glasses": true
     },
     "voice": "female",
-    "personality": "careful planner, always checks the phone, worried but brave",
-    "catchphrase": "අයියා, GPS එක දාමුද?",
+    "personality": "careful planner, makes lists for everything, panics when plans change but is secretly brave",
+    "catchphrase": "අනේ මන්දා, මට නම් බයයි!",
     "role": "traveller",
     "first_episode": "2026-11-30",
     "appearances": [
@@ -49,8 +49,8 @@
       "hair": "short"
     },
     "voice": "male",
-    "personality": "hot-headed young traveller, loud, funny overreactions",
-    "catchphrase": "ඔලුවේ map එක දැන් කොහෙද?",
+    "personality": "loud, hot-headed young guy, dramatic overreactions, always hungry",
+    "catchphrase": "අඩෝ, මේක නම් පට්ට!",
     "role": "traveller",
     "first_episode": "2026-11-30",
     "appearances": [
@@ -70,8 +70,8 @@
       "build": 0.9
     },
     "voice": "old_male",
-    "personality": "wise old village grandpa, calm, knows secret shortcuts, has an old tractor",
-    "catchphrase": "පුතේ, කලබල වෙන්න එපා",
+    "personality": "wise, calm village grandpa with surprising hidden skills; few words, big impact",
+    "catchphrase": "පුතේ, කලබල වෙන්න එපා.",
     "role": "helper",
     "first_episode": "2026-11-30",
     "appearances": [

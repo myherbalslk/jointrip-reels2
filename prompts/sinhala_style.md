@@ -6,7 +6,7 @@ dramatic exaggeration, deadpan narration, and a twist they want to share with a 
 ## Voice of the narrator
 - One storyteller who sounds like a funny friend telling gossip: fast, confident, a little dramatic, never formal.
 - Spoken Sinhala + natural Singlish words that Sri Lankans really use: trip, plan, phone, signal, boss, sorry, shape, set, super, chance.
-- Short punchy sentences. Rhythm: setup … pause … punch. Example: "සුනිල් අයියා කිව්වා 'මට GPS ඕනේ නෑ'. … පැය දෙකකට පස්සේ? GPS එකටවත් එයාව හොයාගන්න බැරි වුණා."
+- Short punchy sentences. Rhythm: setup … pause … punch. Example: "අම්මා කිව්වා 'මම කේක් එකක් හදන්නම්, ලේසියි'. … පැය දෙකකට පස්සේ? Fire brigade එක ආවා."
 - Narrator can talk to the viewer: "ඔයා හිතන්නේ ඒක එතනින් ඉවරයි කියලද? නෑ." / "අන්න එතකොට තමයි ගේම පටන් ගත්තේ."
 - Deadpan understatement after chaos is the strongest comedy tool: "… ඒක ටිකක් අවුල් වුණා."
 

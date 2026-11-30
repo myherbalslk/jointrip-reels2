@@ -65,6 +65,7 @@ def add_episode(story: dict, folder: str, platforms: dict | None = None) -> None
             "hook": story["beats"][0]["lines"][0]["text"] if story.get("beats") else "",
             "characters": sorted((story.get("cast") or {}).keys()),
             "summary": story.get("summary", ""),
+            "themes": [str(t).lower() for t in (story.get("themes") or [])],
             "cliffhanger": story.get("next_hint", ""),
             "published": sorted((platforms or {}).keys()),
         }

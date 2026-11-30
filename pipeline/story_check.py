@@ -48,8 +48,41 @@ def word_overlap(a: str, b: str) -> float:
     return len(wa & wb) / min(len(wa), len(wb))
 
 
+REJECTED = pathlib.Path(__file__).resolve().parent.parent / "content" / "rejected.json"
+
+
+def theme_terms(past: list[dict]) -> dict[str, str]:
+    """term -> where it was used"""
+    out = {}
+    for e in past:
+        for t in e.get("themes") or []:
+            t = str(t).lower().strip()
+            if len(t) >= 3:
+                out[t] = f"{e.get('date', '?')} “{e.get('title') or e.get('topic', '')}”"
+    return out
+
+
+def theme_clash(story: dict, terms: dict[str, str]) -> list[str]:
+    new_themes = [str(t).lower() for t in (story.get("themes") or [])]
+    english = " ".join([story.get("topic", ""), story.get("summary", ""), " ".join(new_themes)]).lower()
+    latin_in_script = " ".join(
+        w.lower() for b in story.get("beats", []) for l in b.get("lines", []) for w in re.findall(r"[A-Za-z]{3,}", l.get("text", ""))
+    )
+    latin_in_script += " " + " ".join(re.findall(r"[A-Za-z]{3,}", story.get("title_si", ""))).lower()
+    hits = []
+    for term, where in terms.items():
+        pat = r"\b" + re.escape(term) + r"\b"
+        if any(term == t or term in t or t in term for t in new_themes if len(t) >= 3) or re.search(pat, english) or (
+            " " not in term and re.search(pat, latin_in_script)
+        ):
+            hits.append(f"'{term}' (used {where})")
+    return hits
+
+
 def check(story: dict, folder: str) -> list[str]:
     problems: list[str] = []
+    if not story.get("themes"):
+        problems.append("THEMES: add a 'themes' list (3-6 English keywords of the core ideas).")
     beats = story.get("beats") or []
     seq = []
     for b in beats:
@@ -72,6 +105,13 @@ def check(story: dict, folder: str) -> list[str]:
     past = [e for e in (read_json(EPISODES, []) or []) if e.get("folder") != folder]
     past += [{"title": p.get("title"), "topic": p.get("topic"), "hook": p.get("hook_text"), "summary": "", "date": p.get("date")}
              for p in (read_json(POSTS_FILE, []) or []) if p.get("folder") != folder]
+    rejected = read_json(REJECTED, []) or []
+    clash = theme_clash(story, theme_terms(past + rejected))
+    if clash:
+        problems.append(
+            "THEME REUSED: this story is built on ideas that were already used or rejected: " + ", ".join(clash[:6]) +
+            ". Choose a completely different premise – not a variation of these themes."
+        )
     for e in past:
         same_series = story.get("series") and story.get("series") == e.get("series")
         scores = {

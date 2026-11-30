@@ -63,6 +63,17 @@ jobs:
         if: steps.inbox.outputs.action == 'new'
         run: |
           pip install -q -r requirements.txt
+          python - <<'PY'
+          import json, pathlib
+          d = json.load(open('content/.inbox_action.json'))['date']
+          st = pathlib.Path(f'content/{d}/story.json')
+          if st.exists():
+              s = json.loads(st.read_text())
+              p = pathlib.Path('content/rejected.json'); rej = json.loads(p.read_text()) if p.exists() else []
+              rej.append({"date": d, "title": s.get("title_si"), "topic": s.get("topic"), "themes": s.get("themes", []),
+                          "reason": open('/tmp/feedback.txt').read()[:300]})
+              p.write_text(json.dumps(rej[-60:], ensure_ascii=False, indent=2), encoding="utf-8")
+          PY
           bash tools/write_story.sh ${{ steps.inbox.outputs.date }} new /tmp/feedback.txt
       - name: Send new version for approval
         if: steps.inbox.outputs.action == 'revise' || steps.inbox.outputs.action == 'new'

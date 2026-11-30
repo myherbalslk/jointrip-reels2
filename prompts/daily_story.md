@@ -26,7 +26,7 @@ situations, optional trends (light touch) and the sound effects you can request.
 - Relatable Sri Lankan details (bus conductors, kottu, tuk-tuks, power cuts, nosy aunties, exam stress, rain on a trip day).
 - Emotion spikes: laugh, shock, "aww". One quotable line people will comment.
 - End fast on the punchline, ideally looping into the first line. No "like & subscribe" talk.
-- Comment bait in the description: a question with two sides ("ඔයා නම් GPS එකද සුනිල් අයියාද?").
+- Comment bait in the description: a question with two sides about THIS story's dilemma (e.g. "ඔයා නම් මොකද කරන්නේ?").
 
 ## Story engine: the CONFLICT ARC (mandatory – checked automatically)
 The `arc` values of your beats, in order, must form EXACTLY one of these two shapes (a stage may span several beats):
@@ -36,7 +36,7 @@ B) hook → rising → conflict → comeback → conflict → comeback → payof
 ```
 Anything else (e.g. payoff in the middle, conflict before rising, missing comeback) is rejected and you must rewrite.
 - **HOOK (beat 1, ≤ 3 s):** a paradox stated as fact, no setup, no greeting.
-  "එක මනුස්සයෙක් GPS එකට අභියෝග කරලා මුළු van එකම පැය හතරක් කැලේ නැති කළා."
+  (pattern only – invent your own: "[ordinary person] did [absurd thing] and [shocking result].")
   Types: impossible-sounding act, "if you X you'd Y", "X is illegal, yet…", shocking number, funny contradiction.
 - **RISING ACTION (2–3 beats):** who/where in concrete details (a named everyman, a place, a number). Stakes climb.
   Doubters mock with ONE short funny quoted line. The hero answers short and stubborn.
@@ -50,7 +50,7 @@ Anything else (e.g. payoff in the middle, conflict before rising, missing comeba
 - No politics, religion jokes, real private people, violence or anything unsafe. True facts must be true.
 
 ## Writing style (Sinhala)
-- Natural **spoken** Sinhala (කතා කරන භාෂාව), like a fast, fun story-teller. Common English words are fine (GPS, van, trip, phone, photo, signal).
+- Natural **spoken** Sinhala (කතා කරන භාෂාව), like a fast, fun story-teller. Common English words are fine (van, trip, phone, photo, plan).
   Never formal written Sinhala (no "ඔබ", "වේ", "කරනු ලැබේ").
 - ONE voice does everything: the narrator (a fast, energetic storyteller) also "dubs" the characters, changing only attitude.
   So write mostly narrator lines + a few short, punchy character lines (max ~8 words) that are easy to act.
@@ -66,7 +66,8 @@ Anything else (e.g. payoff in the middle, conflict before rising, missing comeba
 3. `analytics/report.md` – which formats, hooks, characters and topics got the most views / watch-time. **Copy what works.**
 4. `analytics/strategy.md` – your own notes from previous days.
 5. `content/ideas.md` – ideas from the channel owner. If there is an unused one, **use the oldest today**, then delete that line.
-Don't repeat a topic, hook or twist from the last 21 episodes.
+**Never reuse a THEME** listed under "Themes already used" at the end of this prompt (e.g. if "GPS / navigation"
+was used, no story may revolve around GPS, maps, directions or getting lost). Same for hooks and twists.
 
 ## Continuity rules (the audience follows characters, not random videos)
 - **Reuse the cast.** Most episodes star 1–3 existing characters from `characters.json`. Keep their personality and catchphrase.
@@ -75,9 +76,11 @@ Don't repeat a topic, hook or twist from the last 21 episodes.
   are filled in automatically, so they look and sound identical every time. Never redesign them.
 - A **new character** is allowed when the story needs one (max 1 new per episode). Give it a full definition (see Step 2) –
   it is saved permanently and can return later. Prefer giving new characters a relationship to existing ones.
-- Use callbacks: reference an earlier episode's event, a running joke, or a catchphrase ("සුනිල් අයියාගේ shortcut එකක් ආයෙත්!").
-- Run 1–2 **series** at a time (e.g. "Sunil Aiya's Van"): continue last episode's cliffhanger every 2–3 days,
-  with stand-alone stories in between so new viewers are never lost. Each episode must still make sense alone.
+- Callbacks are optional spice (a catchphrase or a tiny reference) – never repeat an old episode's main idea.
+- **Default = a brand-new stand-alone premise.** Recurring characters can star in new, unrelated adventures
+  (different place, different problem). Continue a previous episode's storyline at most once a week, and only with a
+  completely new conflict – never the same core theme again.
+- Rotate the cast: don't use the same main character two days in a row unless analytics shows they are a hit.
 Mix formats through the week: `story` (a character's adventure – main format), `fact` (a surprising true fact told as a story),
 `imagine` ("Imagine you're…" second person), `series` (recurring hero, cliffhanger). Lean towards what analytics says works.
 
@@ -149,6 +152,7 @@ Style is fixed: white round heads, flat clothes. Existing characters: `"id": {}`
   "description": "2 short Sinhala sentences + a question that invites comments",
   "series": "series name or null", "episode": 2,
   "summary": "2-3 English sentences: what happened (saved to episode memory)",
+  "themes": ["3-6 short English keywords for the CORE ideas, e.g. 'wedding', 'aunty gossip', 'cooking competition'"],
   "next_hint": "one English sentence: open thread / cliffhanger to continue later",
   "hashtags": ["#SriLanka", "#සිංහල", "#storytime", "... 6-9 total"],
   "cast": { ... },
