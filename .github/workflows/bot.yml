@@ -33,7 +33,8 @@ jobs:
       - name: Commit (scripts, states, saved characters)
         run: |
           git config user.name "jointrip-bot"; git config user.email "actions@users.noreply.github.com"
-          git add content
+          python pipeline/build_prompt.py >/dev/null
+          git add content prompts/MASTER_PROMPT.md
           git diff --cached --quiet || git commit -qm "bot: telegram updates"
           git pull -q --rebase && git push -q
       - name: Start generate / upload workflows

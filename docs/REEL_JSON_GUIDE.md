@@ -1,6 +1,7 @@
 # Reel script JSON – complete guide
 
-**Fastest way:** paste [`prompts/MASTER_PROMPT.md`](../prompts/MASTER_PROMPT.md) into Claude (claude.ai) as the first message
+**Fastest way:** send **/prompt** to the bot → it sends the latest master prompt (always with the current sounds and
+characters). Paste it into ChatGPT or Claude as the first message
 (or as a Project's instructions), give it your story idea, approve the script, and it outputs the reel JSON.
 Copy that answer (or save it as reel.json) and send it to the Telegram bot.
 
@@ -149,7 +150,8 @@ Scene length = the length of its lines. ~11 Sinhala characters ≈ 1 second. A g
 Library: vine_boom · bruh · emotional_damage · oh_no · sad_violin · airhorn · anime_wow · wow · dun_dun · fbi_open_up · what_the_hell · nope · bonk · taco_bell · metal_pipe · huh · role_reveal · windows_error · sad_trombone · crickets · wrong_buzzer · correct · gasp · laugh_track · applause · few_moments_later · rizz · censor_beep · knock · notification · cash_register · suspense · slip · punch · camera_shutter
 
 Telegram: **/sounds** (list) · **/soundtest** (listen to all) · **/lksounds** (find Sri Lankan / Sinhala sounds) ·
-**/addsound name <myinstants link or search words>** (add your own).
+**/addsound name <myinstants link or search words> | <what it is>** (add your own – it is added to the master prompt
+automatically; send /prompt again to copy the updated version).
 Use song/music clips with care – Facebook may mute or flag copyrighted music.
 
 Background music, scene-change whooshes and arc sounds are added automatically.

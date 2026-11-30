@@ -188,13 +188,16 @@ def discover_lk():
             p.write_bytes(requests.get(mp3, headers=UA, timeout=60).content)
             w = CACHE / f"lk_{i}.wav"
             subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", str(p), "-t", "8", "-ar", "44100", "-ac", "1", str(w)])
-            send_audio(w, title[:60], f"{i}. {title}\n/addsound lk_{i} {mp3}")
+            send_audio(w, title[:60], f"{i}. {title}\nTo add (rename lk_{i} if you like):\n/addsound lk_{i} {mp3} | {title}")
         except Exception as e:
             log(f"[discover] {title}: {e}")
         time.sleep(1)
 
 
 def add(name: str, value: str) -> str:
+    desc = ""
+    if " | " in value:
+        value, desc = [x.strip() for x in value.split(" | ", 1)]
     name = re.sub(r"[^a-z0-9_]", "_", name.lower()).strip("_")[:30]
     if not name:
         return "❌ Give a short name, e.g. /addsound ammo_shock <link>"
@@ -202,13 +205,18 @@ def add(name: str, value: str) -> str:
     if not url:
         return f"❌ Nothing found for “{value}”."
     m = load()
-    m[name] = {"query": value if not value.startswith("http") else "", "url": url, "tags": ["custom"]}
+    m[name] = {"query": value if not value.startswith("http") else "", "url": url, "tags": ["custom"], "desc": desc or value[:60]}
     save(m)
     (CACHE / f"{name}.wav").unlink(missing_ok=True)
     p = fetch_one(name)
     if p:
         send_audio(p, name, f"✅ Added “{name}”. Use it: \"sfx\": [\"{name}\"]")
-    return f"✅ Sound “{name}” saved."
+    try:
+        from build_prompt import build
+        build()
+    except Exception as e:
+        log(f"[sounds] prompt rebuild failed: {e}")
+    return f"✅ Sound “{name}” saved. It's now in the master prompt – send /prompt to copy the new version."
 
 
 if __name__ == "__main__":

@@ -101,12 +101,24 @@ def cmd(text: str):
         say("🎬 Reel bot\n\n1. Write your script as JSON (send /template for examples).\n"
             "2. Send it here as a .json file (or paste it).\n3. Press 🎬 Generate reel.\n"
             "4. Watch the video here, then 📘 Upload to Facebook or 🌍 Upload everywhere.\n\n"
-            "Commands: /template /characters /sounds /status /help\nFull guide: docs/REEL_JSON_GUIDE.md in your GitHub repo.")
+            "Commands: /prompt /template /characters /sounds /status /help\nFull guide: docs/REEL_JSON_GUIDE.md in your GitHub repo.")
     elif low == "/template":
         for f in ("templates/reel_template.json", "templates/reel_minimal.json", "docs/REEL_JSON_GUIDE.md"):
             p = ROOT / f
             with open(p, "rb") as fh:
                 tg("sendDocument", chat_id=CHAT, caption=p.name, files={"document": (p.name, fh)})
+    elif low == "/prompt":
+        from build_prompt import build
+
+        path = build()
+        with open(path, "rb") as fh:
+            tg("sendDocument", chat_id=CHAT, files={"document": ("MASTER_PROMPT.md", fh)},
+               caption="📋 Latest master prompt (with all current sounds + characters). Open → Select all → Copy → paste into "
+                       "ChatGPT / Claude as the first message (or as Project / Custom GPT instructions).")
+        if "text" in text.lower():
+            body = path.read_text(encoding="utf-8")
+            for i in range(0, len(body), 3800):
+                say(body[i: i + 3800])
     elif low == "/sounds":
         try:
             from sounds import names
@@ -126,7 +138,8 @@ def cmd(text: str):
     elif low == "/addsound":
         parts = text.split(maxsplit=2)
         if len(parts) < 3:
-            say("Use: /addsound <short_name> <myinstants link or search words>\nExample: /addsound ammo_shock https://www.myinstants.com/en/instant/....")
+            say("Use: /addsound <short_name> <myinstants link or search words> | <what it is / when to use it>\n"
+                "Example: /addsound ammo_shock https://www.myinstants.com/en/instant/.... | mother screaming in shock")
         else:
             ACTIONS_EXTRA.append({"action": "sounds", "args": ["-f", "action=add", "-f", f"name={parts[1]}", "-f", f"value={parts[2]}"]})
             say(f"➕ Adding sound “{parts[1]}”… you'll hear it here when it's ready.")
