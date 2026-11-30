@@ -1,0 +1,488 @@
+{
+  "version": 2,
+  "date": "2026-11-30",
+  "title_si": "GPS එකට අභියෝග කරපු Driver 😳 | පැය 4ක් කැලේ!",
+  "title_en": "The driver who challenged the GPS and got lost for 4 hours",
+  "topic": "A proud van driver refuses GPS, gets everyone lost, then turns it into the best trip ever",
+  "format": "story",
+  "hook_type": "paradox",
+  "description": "GPS එක එපා කියපු සුනිල් අයියා මුළු van එකම කැලේ නැති කළා. ඊට පස්සේ වුණේ කවුරුත් බලාපොරොත්තු නොවුණ දෙයක් 😂 ඔයාලගේ trip එකේ මෙහෙම driver කෙනෙක් හිටියද?",
+  "hashtags": [
+    "#SriLanka",
+    "#සිංහල",
+    "#Ella",
+    "#travel",
+    "#storytime",
+    "#funny",
+    "#shorts"
+  ],
+  "cast": {
+    "sunil": {
+      "name": "Sunil Aiya",
+      "voice": "old_male",
+      "look": {
+        "shirt": "#f6e58d",
+        "pants": "#1e3799",
+        "bottom": "sarong",
+        "hair": "short",
+        "hairColor": "#3a3a3a",
+        "facial": "mustache",
+        "build": 1.2
+      }
+    },
+    "nimmi": {
+      "name": "Nimmi",
+      "voice": "female",
+      "look": {
+        "shirt": "#ff6b81",
+        "pants": "#2f3542",
+        "hair": "long",
+        "backpack": "#e67e22",
+        "glasses": true
+      }
+    },
+    "kasun": {
+      "name": "Kasun",
+      "voice": "male",
+      "look": {
+        "shirt": "#2e86de",
+        "pants": "#34495e",
+        "hat": "cap",
+        "hatColor": "#e74c3c",
+        "hair": "short"
+      }
+    },
+    "farmer": {
+      "name": "Seeya",
+      "voice": "old_male",
+      "look": {
+        "shirt": "#ffffff",
+        "pants": "#6d4c41",
+        "bottom": "sarong",
+        "hat": "straw",
+        "facial": "beard",
+        "hairColor": "#dddddd",
+        "build": 0.9
+      }
+    }
+  },
+  "beats": [
+    {
+      "arc": "hook",
+      "location": "country_road",
+      "time": "day",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "එක මනුස්සයෙක් GPS එකට අභියෝග කරලා, මුළු van එකම පැය හතරක් කැලේ නැති කළා."
+        }
+      ],
+      "actors": [
+        {
+          "id": "sunil",
+          "x": 0.0,
+          "pose": "hands_hips",
+          "expr": "smug",
+          "face": "camera"
+        }
+      ],
+      "props": [
+        {
+          "model": "van",
+          "x": 1.5,
+          "motion": "none",
+          "ry": 90
+        }
+      ],
+      "camera": {
+        "shot": "low",
+        "move": "push_in"
+      },
+      "fx": [
+        "flash"
+      ]
+    },
+    {
+      "arc": "rising",
+      "location": "country_road",
+      "time": "day",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "සුනිල් අයියා අවුරුදු තිහක් van එළවපු කෙනෙක්."
+        }
+      ],
+      "actors": [
+        {
+          "id": "sunil",
+          "x": -1.0,
+          "pose": "stand",
+          "expr": "neutral",
+          "face": "camera"
+        }
+      ],
+      "props": [
+        {
+          "model": "van",
+          "x": 3.0,
+          "motion": "drive_right"
+        }
+      ],
+      "camera": {
+        "shot": "wide",
+        "move": "pan_right"
+      },
+      "fx": []
+    },
+    {
+      "arc": "rising",
+      "location": "country_road",
+      "time": "day",
+      "lines": [
+        {
+          "speaker": "nimmi",
+          "text": "අයියා, GPS එක දාමුද?"
+        },
+        {
+          "speaker": "sunil",
+          "text": "GPS? මේ පාරවල් ඔක්කොම මගේ ඔලුවේ තියෙන්නේ!"
+        }
+      ],
+      "actors": [
+        {
+          "id": "nimmi",
+          "x": -1.1,
+          "pose": "phone",
+          "expr": "worried",
+          "face": "right"
+        },
+        {
+          "id": "sunil",
+          "x": 1.0,
+          "pose": "point",
+          "expr": "smug",
+          "face": "left"
+        }
+      ],
+      "camera": {
+        "shot": "two_shot",
+        "move": "push_in"
+      },
+      "props": [],
+      "fx": []
+    },
+    {
+      "arc": "rising",
+      "location": "tea_hills",
+      "time": "golden",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "එයා shortcut එකක් අරන් තේ වතු මැදින් ගියා. හැමෝම ලස්සනට photos ගත්තා."
+        }
+      ],
+      "actors": [
+        {
+          "id": "kasun",
+          "x": -1.2,
+          "pose": "phone",
+          "expr": "happy",
+          "face": "camera"
+        },
+        {
+          "id": "nimmi",
+          "x": 0.6,
+          "pose": "wave",
+          "expr": "happy",
+          "face": "camera"
+        }
+      ],
+      "camera": {
+        "shot": "wide",
+        "move": "orbit"
+      },
+      "fx": [
+        "sparkle"
+      ],
+      "props": []
+    },
+    {
+      "arc": "conflict",
+      "location": "campfire",
+      "time": "night",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "ඒත් පැයකින් පාර ඉවර වුණා. ඉස්සරහ තිබ්බේ ගඟක් විතරයි. Phone signal එකත් නෑ."
+        }
+      ],
+      "actors": [
+        {
+          "id": "sunil",
+          "x": 0.0,
+          "pose": "scared",
+          "expr": "shock",
+          "face": "camera"
+        }
+      ],
+      "camera": {
+        "shot": "closeup",
+        "move": "dolly_zoom",
+        "dutch": true
+      },
+      "fx": [
+        "exclaim"
+      ],
+      "props": []
+    },
+    {
+      "arc": "conflict",
+      "location": "campfire",
+      "time": "night",
+      "lines": [
+        {
+          "speaker": "kasun",
+          "text": "අයියා! ඔලුවේ තියෙන map එක දැන් කොහෙද?"
+        }
+      ],
+      "actors": [
+        {
+          "id": "kasun",
+          "x": -0.9,
+          "pose": "arms_up",
+          "expr": "furious",
+          "face": "right"
+        },
+        {
+          "id": "sunil",
+          "x": 1.0,
+          "pose": "facepalm",
+          "expr": "sad",
+          "face": "left"
+        }
+      ],
+      "camera": {
+        "shot": "over_shoulder",
+        "target": "kasun",
+        "move": "push_in"
+      },
+      "fx": [
+        "anger"
+      ],
+      "fx_target": "kasun",
+      "props": []
+    },
+    {
+      "arc": "comeback",
+      "location": "village",
+      "time": "golden",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "එතකොට කැලේ මැදින් ආවා වයසක සීයා කෙනෙක්."
+        }
+      ],
+      "actors": [
+        {
+          "id": "farmer",
+          "x": 3.0,
+          "to_x": 0.5,
+          "pose": "walk",
+          "expr": "neutral",
+          "face": "camera"
+        }
+      ],
+      "camera": {
+        "shot": "medium",
+        "move": "follow"
+      },
+      "fx": [
+        "question"
+      ],
+      "props": []
+    },
+    {
+      "arc": "comeback",
+      "location": "village",
+      "time": "golden",
+      "lines": [
+        {
+          "speaker": "farmer",
+          "text": "පුතේ, ගඟ පැන්නොත් එල්ලට පැයයි."
+        }
+      ],
+      "actors": [
+        {
+          "id": "farmer",
+          "x": 0.8,
+          "pose": "point",
+          "expr": "happy",
+          "face": "left"
+        },
+        {
+          "id": "sunil",
+          "x": -0.9,
+          "pose": "stand",
+          "expr": "worried",
+          "face": "right"
+        }
+      ],
+      "camera": {
+        "shot": "closeup",
+        "target": "farmer",
+        "move": "push_in"
+      },
+      "props": [],
+      "fx": []
+    },
+    {
+      "arc": "conflict",
+      "location": "country_road",
+      "time": "rain",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "ඒත් ගඟ පනිද්දී van එක මඩේ හිරවුණා. වැස්සත් පටන් ගත්තා."
+        }
+      ],
+      "actors": [
+        {
+          "id": "nimmi",
+          "x": -1.5,
+          "pose": "scared",
+          "expr": "cry",
+          "face": "camera"
+        },
+        {
+          "id": "kasun",
+          "x": 1.4,
+          "pose": "facepalm",
+          "expr": "sad",
+          "face": "camera"
+        }
+      ],
+      "props": [
+        {
+          "model": "van",
+          "x": 0.0,
+          "motion": "crash"
+        }
+      ],
+      "camera": {
+        "shot": "wide",
+        "move": "push_in",
+        "dutch": true
+      },
+      "fx": [
+        "rain",
+        "impact"
+      ]
+    },
+    {
+      "arc": "comeback",
+      "location": "country_road",
+      "time": "rain",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "සීයා ගෙදර ගිහින් ගෙනාවා එයාගේ පරණ tractor එක."
+        }
+      ],
+      "actors": [
+        {
+          "id": "farmer",
+          "x": -2.5,
+          "pose": "celebrate",
+          "expr": "laugh",
+          "face": "camera"
+        }
+      ],
+      "props": [
+        {
+          "model": "tractor",
+          "x": 2.0,
+          "motion": "drive_left"
+        }
+      ],
+      "camera": {
+        "shot": "low",
+        "move": "whip"
+      },
+      "fx": [
+        "speed_lines"
+      ]
+    },
+    {
+      "arc": "payoff",
+      "location": "mountain_top",
+      "time": "golden",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "එල්ලට ගියේ ඉර එනකොට. ඒ ජීවිතේ දැකපු ලස්සනම view එක."
+        }
+      ],
+      "actors": [
+        {
+          "id": "nimmi",
+          "x": -1.2,
+          "pose": "arms_up",
+          "expr": "happy",
+          "face": "camera"
+        },
+        {
+          "id": "kasun",
+          "x": 0.0,
+          "pose": "phone",
+          "expr": "happy",
+          "face": "camera"
+        },
+        {
+          "id": "sunil",
+          "x": 1.3,
+          "pose": "hands_hips",
+          "expr": "smug",
+          "face": "camera"
+        }
+      ],
+      "camera": {
+        "shot": "wide",
+        "move": "crane_down"
+      },
+      "fx": [
+        "sparkle"
+      ],
+      "props": []
+    },
+    {
+      "arc": "payoff",
+      "location": "mountain_top",
+      "time": "golden",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "ඊළඟ trip එකේදී, GPS එපා කිව්වේ tourists ලාමයි."
+        },
+        {
+          "speaker": "sunil",
+          "text": "මම කිව්වනේ, පාරවල් මගේ ඔලුවේ..."
+        }
+      ],
+      "actors": [
+        {
+          "id": "sunil",
+          "x": 0.0,
+          "pose": "shrug",
+          "expr": "smug",
+          "face": "camera"
+        }
+      ],
+      "camera": {
+        "shot": "extreme_closeup",
+        "move": "push_in"
+      },
+      "props": [],
+      "fx": []
+    }
+  ]
+}
