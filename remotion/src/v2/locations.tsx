@@ -157,6 +157,46 @@ const Room: React.FC<{ tod: TimeOfDay }> = ({ tod }) => (
   </group>
 );
 
+// Warm practical lights (lamps, lanterns, windows) + fireflies – make night scenes glow.
+const PRACTICALS: Partial<Record<LocationId, [number, number, number][]>> = {
+  town_street: [[-5, 5.2, -1.9], [7, 5.2, -1.9], [-17, 5.2, -1.9], [19, 5.2, -1.9]],
+  village: [[-9, 2.2, -9.3], [-3, 2.2, -9.3], [5, 2.2, -9.3], [11, 2.2, -9.3]],
+  country_road: [[-6.5, 2.4, -8.8], [5.5, 2.4, -8.8]],
+  beach: [[-3.5, 1.4, -2.5], [4.5, 1.4, -3.5]],
+  tea_hills: [[-4, 1.6, -5], [6, 1.6, -5]],
+};
+
+const Glow: React.FC<{ p: [number, number, number]; c?: string; i?: number; t: number; k: number }> = ({ p, c = '#ffb45a', i = 14, t, k }) => {
+  const f = 1 + Math.sin(t * 7 + k * 3) * 0.05;
+  return (
+    <group position={p}>
+      <pointLight color={c} intensity={i * f} distance={11} decay={1.6} />
+      <mesh>
+        <sphereGeometry args={[0.22, 12, 12]} />
+        <meshBasicMaterial color={new THREE.Color(c).multiplyScalar(3)} toneMapped={false} />
+      </mesh>
+    </group>
+  );
+};
+
+const Fireflies: React.FC<{ t: number }> = ({ t }) => (
+  <group>
+    {Array.from({ length: 26 }).map((_, i) => {
+      const r = rng(100 + i);
+      const x = (r() - 0.5) * 16;
+      const z = -1 - r() * 9;
+      const y = 0.6 + r() * 2.2;
+      const on = 0.5 + 0.5 * Math.sin(t * (1.5 + r() * 2) + i);
+      return (
+        <mesh key={i} position={[x + Math.sin(t * 0.6 + i) * 0.4, y + Math.sin(t * 0.9 + i * 2) * 0.25, z]}>
+          <sphereGeometry args={[0.045, 6, 6]} />
+          <meshBasicMaterial color={new THREE.Color('#d8ff6a').multiplyScalar(2 + on * 3)} toneMapped={false} />
+        </mesh>
+      );
+    })}
+  </group>
+);
+
 export const LocationView: React.FC<{ id: LocationId; kit: Kit; tod: TimeOfDay; t: number }> = ({ id, kit, tod, t }) => {
   const layout = useMemo(() => buildLayout(id), [id]);
   return (
@@ -168,6 +208,9 @@ export const LocationView: React.FC<{ id: LocationId; kit: Kit; tod: TimeOfDay; 
       {id === 'campfire' && <Campfire t={t} />}
       {id === 'living_room' && <Room tod={tod} />}
       {layout.extra}
+      {(tod === 'night' || (tod === 'golden' && id === 'town_street')) &&
+        (PRACTICALS[id] ?? []).map((pp, k) => <Glow key={k} p={pp} t={t} k={k} i={tod === 'night' ? 16 : 6} />)}
+      {tod === 'night' && ['country_road', 'village', 'tea_hills', 'campfire', 'beach'].includes(id) && <Fireflies t={t} />}
     </group>
   );
 };

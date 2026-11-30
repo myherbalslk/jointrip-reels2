@@ -8,7 +8,7 @@ import { Character3D } from './Character3D';
 import { actorPos, computeCamera, type CamState } from './camera';
 import { LOCATION_MODELS, LocationView, ROAD_Z } from './locations';
 import { Post } from './Post';
-import { Lighting, Model, Sky, type TimeOfDay } from './world';
+import { LOOK, Lighting, Model, Sky, type TimeOfDay } from './world';
 import type { Beat, BeatProp, Fx, ReelV2Props, TimedLineV2 } from './types';
 
 const FONT = 'NotoLatin, NotoSinhala, sans-serif';
@@ -268,7 +268,7 @@ export const ReelV2: React.FC<ReelV2Props> = ({ story, timeline, watermark }) =>
         >
           <CameraRig c={cam} shake={shake} f={frame} />
           <Sky tod={tod} time={t} />
-          <Lighting tod={tod} focus={[cam.look[0], 0, cam.look[2]]} />
+          <Lighting tod={tod} focus={[cam.look[0], 0, cam.look[2]]} cam={cam.pos} />
           <LocationView id={beat.location} kit={kit} tod={tod} t={t} />
           {(beat.props ?? []).map((pr, i) => {
             const tr = propTransform(pr, p, secs, laneZ);
@@ -317,7 +317,7 @@ export const ReelV2: React.FC<ReelV2Props> = ({ story, timeline, watermark }) =>
                 />
               );
             })}
-          <Post s={{ focusDistance: cam.focus, blur: cam.blur, bloom: tod === 'night' || beat.location === 'campfire' ? 0.8 : 0.4, warm: tod === 'golden' ? 0.05 : 0.02 }} />
+          <Post s={{ focusDistance: cam.focus, blur: cam.blur, bloom: LOOK[tod].bloom, warm: tod === 'golden' ? 0.04 : 0.015, sat: LOOK[tod].sat, contrast: LOOK[tod].contrast, shadowTint: LOOK[tod].shadowTint, highTint: LOOK[tod].highTint }} />
         </ThreeCanvas>
       )}
 

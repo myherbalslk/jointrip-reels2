@@ -14,17 +14,30 @@ export const rng = (seed: number) => {
 };
 
 // ------------------------------------------------------------------ lighting presets
-export const LOOK: Record<TimeOfDay, { top: string; horizon: string; sun: string; sunI: number; hemiSky: string; hemiGround: string; hemiI: number; fog: string; sunPos: [number, number, number]; exposure: number }> = {
-  day: { top: '#3e7fd2', horizon: '#bfd8f2', sun: '#fff1dc', sunI: 3.2, hemiSky: '#bcd8ff', hemiGround: '#7a6a4a', hemiI: 1.25, fog: '#c4dbf2', sunPos: [18, 30, 14], exposure: 1.0 },
-  golden: { top: '#5a6fb8', horizon: '#ffc47c', sun: '#ffb36b', sunI: 3.4, hemiSky: '#9aa6ff', hemiGround: '#6a4a3a', hemiI: 0.9, fog: '#f2c095', sunPos: [-30, 8, -20], exposure: 1.0 },
-  night: { top: '#050b1f', horizon: '#1d2b55', sun: '#9fb6ff', sunI: 0.9, hemiSky: '#3a4f8f', hemiGround: '#141420', hemiI: 0.55, fog: '#1a2448', sunPos: [10, 25, 10], exposure: 1.15 },
-  overcast: { top: '#8796a8', horizon: '#c9d0d8', sun: '#e8ecf0', sunI: 1.6, hemiSky: '#c0c8d4', hemiGround: '#6a665a', hemiI: 1.4, fog: '#c2c9d1', sunPos: [10, 30, 10], exposure: 1.0 },
-  rain: { top: '#3d4654', horizon: '#6e7886', sun: '#c8d2e0', sunI: 0.9, hemiSky: '#8792a5', hemiGround: '#3a3a3a', hemiI: 1.0, fog: '#5e6876', sunPos: [10, 30, 10], exposure: 1.05 },
+export interface LookDef {
+  top: string; horizon: string; glow: string; sun: string; sunI: number; hemiSky: string; hemiGround: string; hemiI: number;
+  fog: string; sunPos: [number, number, number]; exposure: number;
+  fill: string; fillI: number; rim: string; rimI: number;
+  shadowTint: string; highTint: string; sat: number; contrast: number; bloom: number;
+}
+// Vivid, "eye-candy" presets: saturated skies, warm key light, coloured (blue/purple) shadows,
+// a soft fill from the camera so characters pop, and a rim/back light for depth.
+export const LOOK: Record<TimeOfDay, LookDef> = {
+  day: { top: '#1c64d8', horizon: '#8fd3ff', glow: '#fff3c4', sun: '#ffe7bd', sunI: 3.8, hemiSky: '#8fc2ff', hemiGround: '#9a8640', hemiI: 1.15, fog: '#a9dcff', sunPos: [22, 28, 12], exposure: 1.0,
+    fill: '#cfe6ff', fillI: 0.9, rim: '#fff0c8', rimI: 1.6, shadowTint: '#3b4bd1', highTint: '#ffd27a', sat: 1.28, contrast: 0.16, bloom: 0.55 },
+  golden: { top: '#2e3a9c', horizon: '#ff8a3d', glow: '#ff5f7a', sun: '#ff9a45', sunI: 4.6, hemiSky: '#8f7bff', hemiGround: '#a2523a', hemiI: 0.95, fog: '#ff9f6b', sunPos: [-28, 9, -26], exposure: 1.02,
+    fill: '#ffb7c8', fillI: 0.8, rim: '#ffb14d', rimI: 3.2, shadowTint: '#5a2fb5', highTint: '#ffb347', sat: 1.32, contrast: 0.18, bloom: 0.8 },
+  night: { top: '#02061c', horizon: '#2a2878', glow: '#5b4bd6', sun: '#8fb4ff', sunI: 1.4, hemiSky: '#3c5ad0', hemiGround: '#1a1030', hemiI: 0.85, fog: '#1d1c55', sunPos: [12, 26, -8], exposure: 1.18,
+    fill: '#7f9dff', fillI: 0.7, rim: '#6fb0ff', rimI: 2.4, shadowTint: '#2a1a80', highTint: '#ffb35c', sat: 1.3, contrast: 0.2, bloom: 1.0 },
+  overcast: { top: '#5f7fa0', horizon: '#c9d8e2', glow: '#e9eef2', sun: '#eef2f6', sunI: 1.9, hemiSky: '#c0d0e0', hemiGround: '#6f6a50', hemiI: 1.5, fog: '#c2d0da', sunPos: [10, 30, 10], exposure: 1.02,
+    fill: '#dde8f2', fillI: 0.8, rim: '#ffffff', rimI: 0.8, shadowTint: '#2f5f7a', highTint: '#ffe0a8', sat: 1.18, contrast: 0.14, bloom: 0.45 },
+  rain: { top: '#26334a', horizon: '#5d7086', glow: '#8aa0b8', sun: '#bcd0e6', sunI: 1.2, hemiSky: '#7f96b5', hemiGround: '#303438', hemiI: 1.1, fog: '#4d5f75', sunPos: [10, 30, 10], exposure: 1.08,
+    fill: '#a8c0e0', fillI: 0.8, rim: '#9fd0ff', rimI: 1.6, shadowTint: '#1f3a6a', highTint: '#ffd08a', sat: 1.15, contrast: 0.2, bloom: 0.7 },
 };
 
 const skyVert = `varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`;
 const skyFrag = `
-uniform vec3 top; uniform vec3 horizon; uniform vec3 sunDir; uniform vec3 sunCol; uniform float clouds; uniform float time; uniform float night;
+uniform vec3 top; uniform vec3 horizon; uniform vec3 glow; uniform vec3 sunDir; uniform vec3 sunCol; uniform float clouds; uniform float time; uniform float night;
 varying vec3 vW;
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
 float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
@@ -32,15 +45,18 @@ float fbm(vec2 p){ float v=0., a=.5; for(int i=0;i<5;i++){ v+=a*n(p); p*=2.03; a
 void main(){
   vec3 d = normalize(vW - cameraPosition);
   float y = clamp(d.y, 0., 1.);
-  vec3 col = mix(horizon, top, pow(y, .55));
+  vec3 col = mix(horizon, top, pow(y, .5));
   float s = max(dot(d, normalize(sunDir)), 0.);
-  col += sunCol * (pow(s, 600.) * 4. + pow(s, 12.) * .25);
+  // coloured glow band above the horizon, stronger towards the sun
+  col = mix(col, glow, (1. - smoothstep(0., .22, y)) * (.25 + .55 * pow(s, 3.)));
+  col += sunCol * (pow(s, 900.) * 6. + pow(s, 40.) * .6 + pow(s, 6.) * .18);
   if (clouds > 0. && d.y > 0.02) {
     vec2 uv = d.xz / (d.y + .12) * 1.4 + vec2(time * .01, 0.);
     float c = smoothstep(.52, .78, fbm(uv));
-    vec3 cc = mix(vec3(1.), horizon * 1.05, .25) * (night > .5 ? .25 : 1.);
+    vec3 cc = mix(vec3(1.), horizon * 1.05, .25) * (night > .5 ? .3 : 1.);
     float shadeC = smoothstep(.55, .9, fbm(uv + .35));
-    cc *= 1. - shadeC * .22;
+    cc = mix(cc, top * .9 + glow * .15, shadeC * .45);          // cool cloud bellies
+    cc += sunCol * pow(s, 4.) * (1. - shadeC) * .6;              // warm sun-lit edges
     col = mix(col, cc, c * clouds * smoothstep(.02, .2, d.y));
   }
   if (night > .5 && d.y > 0.) {
@@ -64,6 +80,7 @@ export const Sky: React.FC<{ tod: TimeOfDay; time: number }> = ({ tod, time }) =
         uniforms: {
           top: { value: new THREE.Color() },
           horizon: { value: new THREE.Color() },
+          glow: { value: new THREE.Color() },
           sunDir: { value: new THREE.Vector3() },
           sunCol: { value: new THREE.Color() },
           clouds: { value: 1 },
@@ -75,6 +92,7 @@ export const Sky: React.FC<{ tod: TimeOfDay; time: number }> = ({ tod, time }) =
   );
   mat.uniforms.top.value.set(L.top);
   mat.uniforms.horizon.value.set(L.horizon);
+  mat.uniforms.glow.value.set(L.glow);
   mat.uniforms.sunDir.value.set(...L.sunPos);
   mat.uniforms.sunCol.value.set(tod === 'night' ? '#dfe6ff' : L.sun);
   mat.uniforms.clouds.value = tod === 'rain' || tod === 'overcast' ? 1.6 : tod === 'night' ? 0.4 : 0.85;
@@ -87,7 +105,7 @@ export const Sky: React.FC<{ tod: TimeOfDay; time: number }> = ({ tod, time }) =
   );
 };
 
-export const Lighting: React.FC<{ tod: TimeOfDay; focus?: [number, number, number] }> = ({ tod, focus = [0, 0, 0] }) => {
+export const Lighting: React.FC<{ tod: TimeOfDay; focus?: [number, number, number]; cam?: [number, number, number] }> = ({ tod, focus = [0, 0, 0], cam = [0, 2, 9] }) => {
   const L = LOOK[tod];
   const scene = useThree((s) => s.scene);
   const light = useMemo(() => {
@@ -123,7 +141,17 @@ export const Lighting: React.FC<{ tod: TimeOfDay; focus?: [number, number, numbe
     scene.fog = new THREE.Fog(L.fog, tod === 'night' ? 25 : 45, tod === 'rain' ? 120 : 260);
     scene.background = new THREE.Color(L.horizon);
   }, [scene, L.fog, L.horizon, tod]);
-  return <hemisphereLight args={[L.hemiSky, L.hemiGround, L.hemiI]} />;
+  // fill comes from the camera side (keeps faces bright), rim from behind the subject (edge glow on 3D objects)
+  const dx = cam[0] - focus[0];
+  const dz = cam[2] - focus[2];
+  const len = Math.hypot(dx, dz) || 1;
+  return (
+    <>
+      <hemisphereLight args={[L.hemiSky, L.hemiGround, L.hemiI]} />
+      <directionalLight position={[focus[0] + (dx / len) * 10 + 3, 6, focus[2] + (dz / len) * 10]} target-position={[focus[0], 1, focus[2]]} color={L.fill} intensity={L.fillI} />
+      <directionalLight position={[focus[0] - (dx / len) * 12, 7, focus[2] - (dz / len) * 12]} target-position={[focus[0], 1, focus[2]]} color={L.rim} intensity={L.rimI} />
+    </>
+  );
 };
 
 // ------------------------------------------------------------------ painted textures
@@ -145,7 +173,7 @@ function canvasTex(key: string, size: number, paint: (c: CanvasRenderingContext2
   return t;
 }
 
-export function grassTex(repeat: number, base = '#5d9e3a') {
+export function grassTex(repeat: number, base = '#4fae36') {
   return canvasTex(
     'grass' + base,
     512,

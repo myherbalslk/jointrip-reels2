@@ -49,14 +49,26 @@ class InkEffect extends Effect {
   }
 }
 
+// Cinematic grade: vibrance (boosts dull colours more than vivid ones), split toning
+// (cool/purple shadows + warm highlights) and a gentle S-curve.
 const gradeFrag = /* glsl */ `
 uniform float warm;
 uniform float sat;
+uniform float contrastS;
+uniform vec3 shadowTint;
+uniform vec3 highTint;
 void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor){
-  vec3 c = inputColor.rgb;
+  vec3 c = clamp(inputColor.rgb, 0., 1.);
   float l = dot(c, vec3(0.299, 0.587, 0.114));
-  c = mix(vec3(l), c, sat);
+  float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b));
+  float chroma = mx - mn;
+  c = mix(vec3(l), c, sat + (1.0 - chroma) * 0.25);
+  vec3 shadowW = vec3(1.0 - smoothstep(0.0, 0.5, l));
+  vec3 highW = vec3(smoothstep(0.45, 1.0, l));
+  c = mix(c, c * (shadowTint * 1.6), shadowW * 0.28);
+  c = mix(c, c * (highTint * 1.25) + highTint * 0.05, highW * 0.22);
   c += vec3(warm, warm * 0.4, -warm * 0.6) * (1.0 - l);
+  c = mix(c, c * c * (3.0 - 2.0 * c), contrastS);
   outputColor = vec4(c, inputColor.a);
 }`;
 
@@ -65,7 +77,10 @@ class GradeEffect extends Effect {
     super('GradeEffect', gradeFrag, {
       uniforms: new Map<string, THREE.Uniform>([
         ['warm', new THREE.Uniform(0.02)],
-        ['sat', new THREE.Uniform(1.12)],
+        ['sat', new THREE.Uniform(1.25)],
+        ['contrastS', new THREE.Uniform(0.15)],
+        ['shadowTint', new THREE.Uniform(new THREE.Color('#3b4bd1'))],
+        ['highTint', new THREE.Uniform(new THREE.Color('#ffd27a'))],
       ]),
     });
   }
@@ -76,6 +91,10 @@ export interface PostSettings {
   blur: number; // 0 = sharp
   bloom?: number;
   warm?: number;
+  sat?: number;
+  contrast?: number;
+  shadowTint?: string;
+  highTint?: string;
   exposure?: number;
 }
 
@@ -88,11 +107,11 @@ export const Post: React.FC<{ s: PostSettings }> = ({ s }) => {
     const ink = new InkEffect();
     composer.addPass(new EffectPass(camera, ink));
     const dof = new DepthOfFieldEffect(camera, { worldFocusDistance: 6, worldFocusRange: 4, bokehScale: 3, resolutionScale: 0.5 });
-    const bloom = new BloomEffect({ luminanceThreshold: 0.9, intensity: 0.45, mipmapBlur: true, radius: 0.6 });
+    const bloom = new BloomEffect({ luminanceThreshold: 0.72, luminanceSmoothing: 0.25, intensity: 0.55, mipmapBlur: true, radius: 0.7 });
     const tone = new ToneMappingEffect({ mode: ToneMappingMode.AGX });
     const grade = new GradeEffect();
-    const bc = new BrightnessContrastEffect({ brightness: 0.02, contrast: 0.12 });
-    const vig = new VignetteEffect({ offset: 0.32, darkness: 0.45, blendFunction: BlendFunction.NORMAL });
+    const bc = new BrightnessContrastEffect({ brightness: 0.02, contrast: 0.06 });
+    const vig = new VignetteEffect({ offset: 0.35, darkness: 0.38, blendFunction: BlendFunction.NORMAL });
     const dofPass = new EffectPass(camera, dof);
     composer.addPass(dofPass);
     composer.addPass(new EffectPass(camera, bloom, tone, grade, bc, vig));
@@ -112,6 +131,10 @@ export const Post: React.FC<{ s: PostSettings }> = ({ s }) => {
   dofPass.enabled = s.blur > 0.5; // skip the expensive blur on sharp (wide) shots
   bloom.intensity = s.bloom ?? 0.45;
   (grade.uniforms.get('warm') as THREE.Uniform).value = s.warm ?? 0.02;
+  (grade.uniforms.get('sat') as THREE.Uniform).value = s.sat ?? 1.25;
+  (grade.uniforms.get('contrastS') as THREE.Uniform).value = s.contrast ?? 0.15;
+  (grade.uniforms.get('shadowTint') as THREE.Uniform).value.set(s.shadowTint ?? '#3b4bd1');
+  (grade.uniforms.get('highTint') as THREE.Uniform).value.set(s.highTint ?? '#ffd27a');
   bc.brightness = (s.exposure ?? 1) - 1 + 0.02;
 
   useFrame(() => {
