@@ -1,0 +1,476 @@
+{
+  "title_si": "අතුරුදහන් වූ නැවේ අභිරහස",
+  "description": "1872 දී අත්ලාන්තික් සාගරයේදී මිනිසුන් දහදෙනෙකු නොමැතිව හමුවුණු මේරි සෙලෙස්ට් නැව ගැන ඔබ අසා තිබෙනවාද? ඒ අයට මොකද වුණේ කියලා ඔබ හිතන්නේ?",
+  "hashtags": [
+    "#SriLanka",
+    "#සිංහල",
+    "#Mystery",
+    "#MaryCeleste",
+    "#UnsolvedMystery",
+    "#TrueStory",
+    "#History",
+    "#Storytime"
+  ],
+  "genre": "Mystery",
+  "hook_type": "Mystery",
+  "captions": "word",
+  "music": "generated",
+  "voice": "Algenib",
+  "cast": {
+    "captain": {
+      "name": "Captain",
+      "name_si": "කපිතාන්වරයා",
+      "voice": "male",
+      "personality": "A responsible and experienced 19th century sailing ship captain.",
+      "look": {
+        "shirt": "#263B5A",
+        "pants": "#E5E0D5",
+        "bottom": "pants",
+        "hat": "beanie",
+        "hatColor": "#263B5A",
+        "hair": "short",
+        "hairColor": "#4A3428",
+        "facial": "mustache"
+      }
+    },
+    "wife": {
+      "name": "Captain's Wife",
+      "name_si": "කපිතාන්වරයාගේ බිරිඳ",
+      "voice": "female",
+      "personality": "A calm 19th century woman travelling with her family.",
+      "look": {
+        "shirt": "#8C4A66",
+        "pants": "#E9DCCB",
+        "bottom": "dress",
+        "hair": "bun",
+        "hairColor": "#38251F"
+      }
+    },
+    "sailor": {
+      "name": "Sailor",
+      "name_si": "නැවියා",
+      "voice": "male",
+      "personality": "A hardworking merchant ship sailor who discovers the abandoned vessel.",
+      "look": {
+        "shirt": "#B58B42",
+        "pants": "#344A3D",
+        "bottom": "pants",
+        "hair": "short",
+        "hairColor": "#39291F"
+      }
+    },
+    "child": {
+      "name": "Captain's Daughter",
+      "name_si": "කපිතාන්වරයාගේ දියණිය",
+      "voice": "kid",
+      "personality": "A two-year-old child travelling with her parents.",
+      "look": {
+        "shirt": "#D98B9D",
+        "pants": "#F1D9C8",
+        "bottom": "dress",
+        "hair": "short",
+        "hairColor": "#503A2D",
+        "height": 0.8
+      }
+    }
+  },
+  "beats": [
+    {
+      "arc": "hook",
+      "visual": "A lonely 19th century sailing ship drifting across a dark Atlantic ocean. No people are visible. Cinematic fog and dramatic waves.",
+      "emotion": "Mystery and immediate curiosity",
+      "location": "beach",
+      "time": "overcast",
+      "text_overlay": "නැවේ මිනිස්සු කෝ?",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "මුහුද මැද නැවක් හම්බුණා. නැවේ කෑම තිබුණා."
+        },
+        {
+          "speaker": "narrator",
+          "text": "බඩු තිබුණා. නැව මුහුදේ යාත්‍රා කරන්නත් පුළුවන් තත්ත්වයක තිබුණා."
+        }
+      ],
+      "actors": [],
+      "camera": {
+        "shot": "aerial",
+        "move": "crane_down",
+        "dutch": false
+      },
+      "fx": [
+        "question",
+        "rain"
+      ],
+      "sfx": [
+        "suspense"
+      ],
+      "props": []
+    },
+    {
+      "arc": "hook",
+      "visual": "An empty wooden ship deck with abandoned ropes and sails moving in the wind. Slowly reveal that nobody is aboard.",
+      "emotion": "Shock and suspense",
+      "location": "beach",
+      "time": "overcast",
+      "text_overlay": "දහදෙනාම අතුරුදහන්!",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "හැබැයි එක ප්‍රශ්නයක් තිබුණා..."
+        },
+        {
+          "speaker": "narrator",
+          "text": "නැවේ හිටපු දහදෙනාම අතුරුදහන්!"
+        }
+      ],
+      "actors": [],
+      "camera": {
+        "shot": "wide",
+        "move": "dolly_zoom",
+        "dutch": true
+      },
+      "fx": [
+        "question",
+        "flash"
+      ],
+      "sfx": [
+        "boom"
+      ],
+      "props": []
+    },
+    {
+      "arc": "rising",
+      "visual": "A historical reconstruction of the Mary Celeste sailing away from New York toward Italy, with an animated route across an old nautical map.",
+      "emotion": "Curiosity and historical context",
+      "location": "beach",
+      "time": "day",
+      "text_overlay": "MARY CELESTE — 1872",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "මේ තමයි 1872 දී අත්ලාන්තික් සාගරයේදී"
+        },
+        {
+          "speaker": "narrator",
+          "text": "අභිරහස් විදිහට සොයාගත් මේරි සෙලෙස්ට් නැව."
+        }
+      ],
+      "actors": [
+        {
+          "id": "captain",
+          "x": 0.0,
+          "pose": "stand",
+          "expr": "determined",
+          "face": "right"
+        },
+        {
+          "id": "sailor",
+          "x": 2.0,
+          "pose": "stand",
+          "expr": "neutral",
+          "face": "left"
+        }
+      ],
+      "camera": {
+        "shot": "aerial",
+        "move": "pan_right",
+        "dutch": false
+      },
+      "fx": [
+        "sparkle"
+      ],
+      "sfx": [
+        "whoosh"
+      ],
+      "props": []
+    },
+    {
+      "arc": "rising",
+      "visual": "The captain stands with his wife and young daughter aboard the historical sailing vessel. Other sailors work on deck.",
+      "emotion": "Human connection and anticipation",
+      "location": "beach",
+      "time": "day",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "නැව නිව්යෝර්ක්වලින් ඉතාලියට යාත්‍රා කළේ"
+        },
+        {
+          "speaker": "narrator",
+          "text": "කපිතාන්වරයා, ඔහුගේ බිරිඳ, අවුරුදු දෙකක දියණිය"
+        },
+        {
+          "speaker": "narrator",
+          "text": "සහ තවත් නැවියන් හත්දෙනෙක් එක්ක."
+        }
+      ],
+      "actors": [
+        {
+          "id": "captain",
+          "x": -1.0,
+          "pose": "stand",
+          "expr": "determined",
+          "face": "right"
+        },
+        {
+          "id": "wife",
+          "x": 0.0,
+          "pose": "stand",
+          "expr": "happy",
+          "face": "camera"
+        },
+        {
+          "id": "child",
+          "x": 1.0,
+          "pose": "wave",
+          "expr": "happy",
+          "face": "camera"
+        },
+        {
+          "id": "sailor",
+          "x": 2.0,
+          "pose": "stand",
+          "expr": "neutral",
+          "face": "left"
+        }
+      ],
+      "camera": {
+        "shot": "wide",
+        "move": "orbit",
+        "dutch": false
+      },
+      "fx": [],
+      "sfx": [],
+      "props": []
+    },
+    {
+      "arc": "conflict",
+      "visual": "Another 19th century sailing ship approaches the abandoned Mary Celeste. A sailor climbs aboard and looks across the empty deck.",
+      "emotion": "Suspense and discovery",
+      "location": "beach",
+      "time": "overcast",
+      "text_overlay": "1872 දෙසැම්බර් 4",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "දෙසැම්බර් 4 වැනිදා වෙනත් නැවක පිරිසක්"
+        },
+        {
+          "speaker": "narrator",
+          "text": "මේ නැව දැක්කා. ඒත් ඇතුළට ගිහින් බලද්දී"
+        },
+        {
+          "speaker": "narrator",
+          "text": "කවුරුත් හිටියේ නැහැ."
+        }
+      ],
+      "actors": [
+        {
+          "id": "sailor",
+          "x": 0.0,
+          "pose": "walk",
+          "expr": "confused",
+          "face": "right"
+        }
+      ],
+      "camera": {
+        "shot": "closeup",
+        "move": "follow",
+        "dutch": false
+      },
+      "fx": [
+        "question"
+      ],
+      "sfx": [
+        "suspense"
+      ],
+      "props": []
+    },
+    {
+      "arc": "conflict",
+      "visual": "Close view of an empty lifeboat mounting area on the abandoned sailing vessel, followed by a view of the empty ocean.",
+      "emotion": "Escalating mystery",
+      "location": "beach",
+      "time": "overcast",
+      "text_overlay": "ජීවිතාරක්ෂක බෝට්ටුවත් නැහැ!",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "ජීවිතාරක්ෂක බෝට්ටුවත් අතුරුදහන්."
+        }
+      ],
+      "actors": [],
+      "camera": {
+        "shot": "extreme_closeup",
+        "move": "pull_out",
+        "dutch": false
+      },
+      "fx": [
+        "question",
+        "flash"
+      ],
+      "sfx": [
+        "dun_dun"
+      ],
+      "props": []
+    },
+    {
+      "arc": "comeback",
+      "visual": "The sailor inspects the ship's cargo area. Food supplies and wooden barrels remain aboard, with no crew in sight.",
+      "emotion": "Surprise and renewed curiosity",
+      "location": "beach",
+      "time": "overcast",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "ඒත් පුදුම දේ තමයි, නැවේ තිබුණු බඩු"
+        },
+        {
+          "speaker": "narrator",
+          "text": "සහ ආහාර බොහොමයක් තවමත් තිබුණ එක."
+        }
+      ],
+      "actors": [
+        {
+          "id": "sailor",
+          "x": 0.0,
+          "pose": "think",
+          "expr": "confused",
+          "face": "camera"
+        }
+      ],
+      "camera": {
+        "shot": "closeup",
+        "move": "push_in",
+        "dutch": false
+      },
+      "fx": [
+        "question"
+      ],
+      "sfx": [
+        "riser"
+      ],
+      "props": []
+    },
+    {
+      "arc": "conflict",
+      "visual": "A dark cargo hold filled with alcohol barrels.",
+      "emotion": "Tension and uncertainty",
+      "location": "beach",
+      "time": "night",
+      "text_overlay": "පිපිරීමක් සිදුවෙයි කියලා බය වුණාද?",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "එහෙනම් මේ දහදෙනා නැවෙන් බැස්සේ ඇයි?"
+        },
+        {
+          "speaker": "narrator",
+          "text": "එක් අදහසකට අනුව, නැවේ මත්පැන් වාෂ්ප නිසා"
+        },
+        {
+          "speaker": "narrator",
+          "text": "පිපිරීමක් වෙයි කියලා කපිතාන්වරයා බය වෙන්න ඇති."
+        }
+      ],
+      "actors": [
+        {
+          "id": "captain",
+          "x": 0.0,
+          "pose": "think",
+          "expr": "worried",
+          "face": "right"
+        }
+      ],
+      "camera": {
+        "shot": "low",
+        "move": "dolly_zoom",
+        "dutch": true
+      },
+      "fx": [
+        "question",
+        "rain"
+      ],
+      "sfx": [
+        "suspense",
+        "riser"
+      ],
+      "props": []
+    },
+    {
+      "arc": "comeback",
+      "visual": "A small lifeboat is shown leaving the sailing vessel.",
+      "emotion": "Uncertainty and suspense",
+      "location": "beach",
+      "time": "night",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "තවත් අදහසක් තමයි නැව ගිලෙන්න යනවා කියලා"
+        },
+        {
+          "speaker": "narrator",
+          "text": "වැරදියට හිතලා හැමෝම බෝට්ටුවට බැස්සා වෙන්න"
+        },
+        {
+          "speaker": "narrator",
+          "text": "පුළුවන් කියන එක. හැබැයි ඒ කිසිම අදහසක්"
+        },
+        {
+          "speaker": "narrator",
+          "text": "තහවුරු වෙලා නැහැ."
+        }
+      ],
+      "actors": [],
+      "camera": {
+        "shot": "high",
+        "move": "pan_left",
+        "dutch": false
+      },
+      "fx": [
+        "rain",
+        "question"
+      ],
+      "sfx": [
+        "whoosh"
+      ],
+      "props": []
+    },
+    {
+      "arc": "payoff",
+      "visual": "The abandoned Mary Celeste drifts into the distance.",
+      "emotion": "Haunting mystery and unresolved curiosity",
+      "location": "beach",
+      "time": "night",
+      "text_overlay": "ඒ දහදෙනාට මොකද වුණේ?",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "නැව හම්බුණා. නමුත් ඒ දහදෙනාට මොකද වුණේ"
+        },
+        {
+          "speaker": "narrator",
+          "text": "කියන ප්‍රශ්නයට අදටත් නිශ්චිත පිළිතුරක් නැහැ."
+        }
+      ],
+      "actors": [],
+      "camera": {
+        "shot": "wide",
+        "move": "pull_out",
+        "dutch": false
+      },
+      "fx": [
+        "question"
+      ],
+      "sfx": [
+        "boom"
+      ],
+      "props": []
+    }
+  ],
+  "version": 2,
+  "id": "2026-11-30-test-mary",
+  "date": "2026-11-30",
+  "format": "manual"
+}

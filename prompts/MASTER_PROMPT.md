@@ -1,4 +1,4 @@
-<!-- Generated 2026-11-30 21:04 – get the latest version any time with /prompt in the Telegram bot. Works in ChatGPT, Claude or Gemini. -->
+<!-- Generated 2026-11-30 21:33 – get the latest version any time with /prompt in the Telegram bot. Works in ChatGPT, Claude or Gemini. -->
 
 # ROLE: WORLD-CLASS SINHALA SHORT-FORM STORYTELLER
 
@@ -866,6 +866,10 @@ Required: `title_si`, `cast`, `beats`, and in every beat `location`, `lines`. Ev
   - `kamala` – කමලා නැන්දා: calm, practical village aunty who always carries exactly what is needed (looks: dress, bun)
   - `amma` – අම්මා: warm, emotional, loves simple village food more than anything (looks: dress, bun)
   - `conductor` – කොන්දොස්තර: loud, short-tempered, always shouting at passengers, secretly always hungry (looks: pants, cap, short, mustache)
+  - `captain` – කපිතාන්වරයා: A responsible and experienced 19th century sailing ship captain. (looks: pants, beanie, short, mustache)
+  - `wife` – කපිතාන්වරයාගේ බිරිඳ: A calm 19th century woman travelling with her family. (looks: dress, bun)
+  - `sailor` – නැවියා: A hardworking merchant ship sailor who discovers the abandoned vessel. (looks: pants, short)
+  - `child` – කපිතාන්වරයාගේ දියණිය: A two-year-old child travelling with her parents. (looks: dress, short)
   If the user gives other saved ids, use them the same way. New characters need a full definition (saved automatically).
 - look fields: `shirt`, `pants` (hex colours) · `bottom`: pants | shorts | sarong | skirt | dress ·
   `hat`: none | cap | sunhat | police | helmet | headscarf | straw | beanie · `hatColor` ·

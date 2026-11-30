@@ -176,5 +176,77 @@
     "appearances": [
       "2026-11-30"
     ]
+  },
+  "captain": {
+    "name": "Captain",
+    "name_si": "කපිතාන්වරයා",
+    "look": {
+      "shirt": "#263B5A",
+      "pants": "#E5E0D5",
+      "bottom": "pants",
+      "hat": "beanie",
+      "hatColor": "#263B5A",
+      "hair": "short",
+      "hairColor": "#4A3428",
+      "facial": "mustache"
+    },
+    "voice": "male",
+    "personality": "A responsible and experienced 19th century sailing ship captain.",
+    "first_episode": "2026-11-30",
+    "appearances": [
+      "2026-11-30"
+    ]
+  },
+  "wife": {
+    "name": "Captain's Wife",
+    "name_si": "කපිතාන්වරයාගේ බිරිඳ",
+    "look": {
+      "shirt": "#8C4A66",
+      "pants": "#E9DCCB",
+      "bottom": "dress",
+      "hair": "bun",
+      "hairColor": "#38251F"
+    },
+    "voice": "female",
+    "personality": "A calm 19th century woman travelling with her family.",
+    "first_episode": "2026-11-30",
+    "appearances": [
+      "2026-11-30"
+    ]
+  },
+  "sailor": {
+    "name": "Sailor",
+    "name_si": "නැවියා",
+    "look": {
+      "shirt": "#B58B42",
+      "pants": "#344A3D",
+      "bottom": "pants",
+      "hair": "short",
+      "hairColor": "#39291F"
+    },
+    "voice": "male",
+    "personality": "A hardworking merchant ship sailor who discovers the abandoned vessel.",
+    "first_episode": "2026-11-30",
+    "appearances": [
+      "2026-11-30"
+    ]
+  },
+  "child": {
+    "name": "Captain's Daughter",
+    "name_si": "කපිතාන්වරයාගේ දියණිය",
+    "look": {
+      "shirt": "#D98B9D",
+      "pants": "#F1D9C8",
+      "bottom": "dress",
+      "hair": "short",
+      "hairColor": "#503A2D",
+      "height": 0.8
+    },
+    "voice": "kid",
+    "personality": "A two-year-old child travelling with her parents.",
+    "first_episode": "2026-11-30",
+    "appearances": [
+      "2026-11-30"
+    ]
   }
 }
