@@ -8,6 +8,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from common import log, read_json, write_json  # noqa: E402
+from memory import merge_cast  # noqa: E402
 
 LOCS = {"country_road", "town_street", "village", "beach", "tea_hills", "mountain_top", "campfire", "living_room"}
 TIMES = {"day", "golden", "night", "overcast", "rain"}
@@ -19,7 +20,11 @@ MOVES = {"static", "push_in", "pull_out", "pan_left", "pan_right", "orbit", "cra
 FX = {"impact", "flash", "exclaim", "question", "anger", "sweat", "sparkle", "hearts", "zzz", "speed_lines", "rain", "dust", "money", "idea"}
 PROPS = {"car", "car_sports", "suv", "taxi", "police_car", "van", "truck", "delivery", "ambulance", "firetruck", "garbage_truck", "tractor", "cone", "box", "tire", "bench", "dumpster", "trash", "rock"}
 MOTIONS = {"none", "drive_left", "drive_right", "crash", "fall", "bounce", "spin"}
-VOICES = {"male", "female", "old_male", "old_female", "kid"}
+VOICES = {"male", "female", "old_male", "old_female", "kid",
+          # Google Gemini voice names may be used directly
+          "Zephyr", "Puck", "Charon", "Kore", "Fenrir", "Leda", "Orus", "Aoede", "Callirrhoe", "Autonoe", "Enceladus",
+          "Iapetus", "Umbriel", "Algieba", "Despina", "Erinome", "Rasalgethi", "Laomedeia", "Achernar", "Alnilam",
+          "Schedar", "Gacrux", "Pulcherrima", "Achird", "Zubenelgenubi", "Vindemiatrix", "Sadachbia", "Sadaltager", "Sulafat"}
 HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
 LOOK_ENUMS = {
     "bottom": {"pants", "shorts", "sarong", "skirt", "dress"},
@@ -42,6 +47,9 @@ def fix(story: dict) -> list[str]:
     story["version"] = 2
     for k in ("title_si", "description"):
         story.setdefault(k, "")
+    # long-term memory: known characters keep their saved design, new ones are registered
+    for note in merge_cast(story, story.get("date", "")):
+        probs.append(note)
     cast = story.get("cast") or {}
     for cid, c in list(cast.items()):
         look = c.setdefault("look", {})
@@ -99,7 +107,10 @@ def fix(story: dict) -> list[str]:
             if sp != "narrator" and sp not in seen and len(actors) < 4:
                 actors.append({"id": sp, "x": 0, "pose": "stand", "expr": "neutral", "face": "camera"})
                 seen.add(sp)
-            lines.append({"speaker": sp, "text": text})
+            item = {"speaker": sp, "text": text}
+            if ln.get("mood"):
+                item["mood"] = str(ln["mood"])[:60]
+            lines.append(item)
         if not lines:
             probs.append(f"beat {i}: no lines – dropped")
             continue

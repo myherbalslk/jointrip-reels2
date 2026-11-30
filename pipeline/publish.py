@@ -16,6 +16,7 @@ import requests
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from common import POSTS_FILE, env, log, read_json, write_json  # noqa: E402
+from memory import add_episode  # noqa: E402
 
 GRAPH = "https://graph.facebook.com/v23.0"
 
@@ -198,6 +199,7 @@ def main(day: str) -> None:
     if env("DRY_RUN", "false").lower() == "true":
         log("[publish] DRY_RUN=true – not uploading")
         write_json(d / "publish.json", {"dry_run": True})
+        add_episode(story, d.name)  # still remembered so the next story continues from it
         return
 
     results, errors = {}, {}
@@ -230,6 +232,7 @@ def main(day: str) -> None:
         }
     )
     write_json(POSTS_FILE, posts)
+    add_episode(story, d.name, results)
     if errors and not results:
         raise SystemExit("all uploads failed")
 

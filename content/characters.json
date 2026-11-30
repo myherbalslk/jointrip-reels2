@@ -1,0 +1,78 @@
+{
+  "sunil": {
+    "name": "Sunil Aiya",
+    "look": {
+      "shirt": "#f6e58d",
+      "pants": "#1e3799",
+      "bottom": "sarong",
+      "hair": "short",
+      "hairColor": "#3a3a3a",
+      "facial": "mustache",
+      "build": 1.2
+    },
+    "voice": "Algieba",
+    "personality": "proud van driver, 30 years on the road, refuses GPS, stubborn but lovable",
+    "catchphrase": "පාරවල් මගේ ඔලුවේ!",
+    "role": "driver",
+    "first_episode": "2026-11-30",
+    "appearances": [
+      "2026-11-30"
+    ]
+  },
+  "nimmi": {
+    "name": "Nimmi",
+    "look": {
+      "shirt": "#ff6b81",
+      "pants": "#2f3542",
+      "hair": "long",
+      "backpack": "#e67e22",
+      "glasses": true
+    },
+    "voice": "Kore",
+    "personality": "careful planner, always checks the phone, worried but brave",
+    "catchphrase": "අයියා, GPS එක දාමුද?",
+    "role": "traveller",
+    "first_episode": "2026-11-30",
+    "appearances": [
+      "2026-11-30"
+    ]
+  },
+  "kasun": {
+    "name": "Kasun",
+    "look": {
+      "shirt": "#2e86de",
+      "pants": "#34495e",
+      "hat": "cap",
+      "hatColor": "#e74c3c",
+      "hair": "short"
+    },
+    "voice": "Puck",
+    "personality": "hot-headed young traveller, loud, funny overreactions",
+    "catchphrase": "ඔලුවේ map එක දැන් කොහෙද?",
+    "role": "traveller",
+    "first_episode": "2026-11-30",
+    "appearances": [
+      "2026-11-30"
+    ]
+  },
+  "farmer": {
+    "name": "Seeya",
+    "look": {
+      "shirt": "#ffffff",
+      "pants": "#6d4c41",
+      "bottom": "sarong",
+      "hat": "straw",
+      "facial": "beard",
+      "hairColor": "#dddddd",
+      "build": 0.9
+    },
+    "voice": "Charon",
+    "personality": "wise old village grandpa, calm, knows secret shortcuts, has an old tractor",
+    "catchphrase": "පුතේ, කලබල වෙන්න එපා",
+    "role": "helper",
+    "first_episode": "2026-11-30",
+    "appearances": [
+      "2026-11-30"
+    ]
+  }
+}

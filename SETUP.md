@@ -44,6 +44,12 @@ Bot commands you can send any time:
 
 (Commands are read when the workflow runs: 8:30 AM and 6 PM.)
 
+## 2b. Google Gemini voice (Sinhala narrator) – required for the good voice
+https://aistudio.google.com/apikey → Create API key → secret **`GEMINI_API_KEY`**.
+Narrator = **Algenib** on `gemini-2.5-flash-preview-tts` (chosen in the voice lab). Change with repository variables
+`NARRATOR_VOICE` / `GEMINI_TTS_MODEL`. If Gemini fails, the Microsoft voice is used automatically for that line.
+Compare voices any time: Actions → **Voice lab** → Run workflow.
+
 ## 3. First test (before connecting social media)
 GitHub → **Actions** tab → **Daily reel** → **Run workflow** → tick **dry_run** → Run.
 After ~10 minutes the video arrives in Telegram. Tick **skip_claude** too if you only want to test rendering.
@@ -98,6 +104,8 @@ If you skip TikTok API: the video + caption come to Telegram every day → save 
 - **Repository variables** (Settings → Variables): `YT_PRIVACY` (public/unlisted/private), `TTS_ENGINE` (edge/piper), `TIKTOK_MODE`.
 - **Change posting time**: edit the `cron` line in `.github/workflows/daily-reel.yml` (times are UTC; SL = UTC+5:30).
 - **Change the brand/story rules**: edit `prompts/daily_story.md` – that is Claude's whole brief.
+- **Characters & memory**: `content/characters.json` (permanent cast – edit looks/voices/personalities here) and
+  `content/episodes.json` (what happened in every episode). Both update automatically each day.
 - **Preview animation locally**: `cd remotion && npm i && npm run studio`.
 
 ## Cost

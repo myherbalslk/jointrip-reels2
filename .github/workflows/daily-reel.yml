@@ -31,7 +31,7 @@ jobs:
   # ---------------------------------------------------------------- 1. story + voice
   prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     outputs:
       date: ${{ steps.state.outputs.date }}
       paused: ${{ steps.state.outputs.paused }}
@@ -46,7 +46,10 @@ jobs:
       TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
       TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
       TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
-      TTS_ENGINE: ${{ vars.TTS_ENGINE || 'edge' }}
+      TTS_ENGINE: ${{ vars.TTS_ENGINE || 'gemini' }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_MODEL || 'gemini-2.5-flash-preview-tts' }}
+      NARRATOR_VOICE: ${{ vars.NARRATOR_VOICE || 'Algenib' }}
       WATERMARK: ${{ vars.WATERMARK || 'JoinTrip.lk' }}
     steps:
       - uses: actions/checkout@v4

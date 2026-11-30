@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import base64
 import pathlib
 import random
 import shutil
@@ -17,7 +18,82 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from common import OUT, ROOT, RUN_PUBLIC, env, log, read_json, write_json  # noqa: E402
 
-# One fast, steady narrator (the style of story channels) + character voices.
+# ---- Google Gemini TTS (chosen in the voice lab: narrator = Algenib on gemini-2.5-flash-preview-tts)
+GEMINI_MODEL = env("GEMINI_TTS_MODEL", "gemini-2.5-flash-preview-tts")
+GEMINI_FALLBACK_MODELS = [m for m in env("GEMINI_TTS_FALLBACK", "gemini-3.8-flash-tts,gemini-2.5-pro-preview-tts").split(",") if m]
+NARRATOR_VOICE = env("NARRATOR_VOICE", "Algenib")
+# voice category -> Gemini prebuilt voice (a cast member may also name a Gemini voice directly)
+GEMINI_VOICE = {
+    "narrator": NARRATOR_VOICE,
+    "male": "Puck",
+    "old_male": "Charon",
+    "female": "Kore",
+    "old_female": "Aoede",
+    "kid": "Leda",
+}
+GEMINI_NAMES = {"Zephyr", "Puck", "Charon", "Kore", "Fenrir", "Leda", "Orus", "Aoede", "Callirrhoe", "Autonoe", "Enceladus",
+                "Iapetus", "Umbriel", "Algieba", "Despina", "Erinome", "Algenib", "Rasalgethi", "Laomedeia", "Achernar",
+                "Alnilam", "Schedar", "Gacrux", "Pulcherrima", "Achird", "Zubenelgenubi", "Vindemiatrix", "Sadachbia",
+                "Sadaltager", "Sulafat"}
+NARRATOR_STYLE = ("Read this Sinhala story aloud like an energetic, warm Sri Lankan YouTube storyteller. "
+                  "Natural spoken Sinhala, clear pronunciation, fast but clear pace, slight excitement:")
+
+
+def character_style(name: str, personality: str, mood: str) -> str:
+    return (f"You are a Sri Lankan voice actor playing {name}" + (f" ({personality})" if personality else "") +
+            f". Say this short Sinhala line naturally in colloquial Sri Lankan Sinhala, {mood}, with real emotion:")
+
+
+def gemini_line(text: str, voice: str, style: str, wav: pathlib.Path) -> bool:
+    import requests
+
+    key = env("GEMINI_API_KEY")
+    if not key:
+        return False
+    body = {
+        "contents": [{"parts": [{"text": f"{style}\n{text}"}]}],
+        "generationConfig": {"responseModalities": ["AUDIO"],
+                             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}},
+    }
+    import time
+
+    for model in [GEMINI_MODEL] + GEMINI_FALLBACK_MODELS:
+        for attempt in range(4):
+            try:
+                r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                                  params={"key": key}, json=body, timeout=(20, 240))
+            except requests.RequestException as e:
+                log(f"[gemini] network error {type(e).__name__}, retry")
+                time.sleep(8 + attempt * 10)
+                continue
+            if r.status_code in (429, 500, 502, 503, 504):
+                log(f"[gemini] {model} {r.status_code}, retry")
+                time.sleep(15 + attempt * 20)
+                continue
+            if not r.ok:
+                log(f"[gemini] {model} {r.status_code}: {r.text[:200]}")
+                break
+            try:
+                data = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]
+            except (KeyError, IndexError):
+                log(f"[gemini] no audio from {model}")
+                break
+            pcm = wav.with_suffix(".pcm")
+            pcm.write_bytes(base64.b64decode(data))
+            # trim leading/trailing silence so word timings line up
+            sh("ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", pcm,
+               "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse",
+               "-ar", SR, "-ac", "1", wav)
+            pcm.unlink()
+            if duration(wav) < 0.3:  # trimming ate everything -> keep raw
+                pcm.write_bytes(base64.b64decode(data))
+                sh("ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", pcm, "-ar", SR, "-ac", "1", wav)
+                pcm.unlink()
+            return True
+    return False
+
+
+# Microsoft edge-tts voices (fallback if Gemini is unavailable)
 VOICE = {
     "narrator": ("si-LK-SameeraNeural", "+0Hz", "+12%"),
     "male": ("si-LK-SameeraNeural", "+12Hz", "+10%"),
@@ -26,8 +102,8 @@ VOICE = {
     "old_female": ("si-LK-ThiliniNeural", "-10Hz", "+2%"),
     "kid": ("si-LK-ThiliniNeural", "+28Hz", "+14%"),
 }
-GAP = 0.06
-BEAT_PAD = 0.12
+GAP = 0.14
+BEAT_PAD = 0.22
 TAIL = 0.6
 SR = 44100
 
@@ -110,7 +186,7 @@ def split_words(text: str, start: float, end: float):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("story")
-    ap.add_argument("--engine", default=env("TTS_ENGINE", "edge"), choices=["edge", "silent"])
+    ap.add_argument("--engine", default=env("TTS_ENGINE", "gemini" if env("GEMINI_API_KEY") else "edge"), choices=["gemini", "edge", "silent"])
     args = ap.parse_args()
     sp = pathlib.Path(args.story)
     story = read_json(sp)
@@ -143,15 +219,29 @@ def main():
         for li, line in enumerate(beat["lines"]):
             spk = line["speaker"]
             vkey = "narrator" if spk == "narrator" else cast.get(spk, {}).get("voice", "male")
+            if vkey in GEMINI_NAMES:  # cast member names a Gemini voice directly -> map to a Microsoft fallback
+                vkey = "female" if vkey in {"Kore", "Aoede", "Leda", "Zephyr", "Despina", "Erinome", "Laomedeia", "Achernar", "Pulcherrima", "Vindemiatrix", "Sulafat", "Callirrhoe", "Autonoe", "Gacrux"} else "male"
             voice = VOICE.get(vkey, VOICE["male"])
             raw = work / f"l{n:03d}.mp3"
             wav = work / f"l{n:03d}.wav"
             n += 1
             words = None
-            if args.engine == "edge":
+            member = cast.get(spk, {})
+            done = False
+            if args.engine == "gemini":
+                gv = member.get("voice") if member.get("voice") in GEMINI_NAMES else GEMINI_VOICE.get(vkey, "Puck")
+                if spk == "narrator":
+                    gv, style = NARRATOR_VOICE, NARRATOR_STYLE
+                else:
+                    style = character_style(member.get("name", spk), member.get("personality", ""), line.get("mood", "expressive"))
+                done = gemini_line(line["text"], gv, style, wav)
+                if not done:
+                    log(f"[voice] gemini failed for line {n}, using Microsoft voice")
+            if not done and args.engine in ("gemini", "edge"):
                 words = asyncio.run(edge_line(line["text"], voice, raw))
                 sh("ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-ar", SR, "-ac", "1", wav)
-            else:
+                done = True
+            if not done:
                 sh("ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"sine=f=170:sample_rate={SR}", "-af", "volume=0.04", "-t", f"{max(1.0, len(line['text']) * 0.062):.3f}", wav)
             d = duration(wav)
             if words:
@@ -213,7 +303,7 @@ def main():
     timeline = {"audio": "run/mix.mp3", "music": music.name if music else None, "sfx": sfx_events, "duration": round(t, 3), "beats": beats_t, "lines": lines_t}
     write_json(sp.parent / "timeline.json", timeline)
     write_json(OUT / "props.json", {"story": story, "timeline": timeline, "watermark": env("WATERMARK", "JoinTrip.lk")})
-    log(f"[voice] {args.engine}: {t:.1f}s, {len(lines_t)} lines, {len(sfx_events)} sfx, music={bool(music)}")
+    log(f"[voice] engine={args.engine} narrator={NARRATOR_VOICE} model={GEMINI_MODEL}: {t:.1f}s, {len(lines_t)} lines, {len(sfx_events)} sfx, music={bool(music)}")
 
 
 if __name__ == "__main__":

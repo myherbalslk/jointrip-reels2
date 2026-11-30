@@ -10,6 +10,15 @@ Today (Sri Lanka): **{{DATE}}** ({{WEEKDAY}}). Output file: **`{{OUT}}`**
 - Themes: Sri Lankan life, travel, roads, buses, trips, villages, beaches, mountains, funny people, surprising
   true facts about Sri Lanka and the world, life lessons. Travel/adventure flavour is preferred but story comes first.
 
+## What makes it viral (apply every time)
+- First 1.5 s decides everything: open on the most absurd/shocking moment, mid-action. No intro.
+- An open loop in the first 3 s ("…ඒත් ඊට පස්සේ වුණේ කවුරුත් හිතපු නැති දෙයක්.") – the viewer must stay to close it.
+- A twist every ~10 seconds (conflict → comeback → conflict 2 → comeback 2). If the viewer can predict the next beat, change it.
+- Relatable Sri Lankan details (bus conductors, kottu, tuk-tuks, power cuts, nosy aunties, exam stress, rain on a trip day).
+- Emotion spikes: laugh, shock, "aww". One quotable line people will comment.
+- End fast on the punchline, ideally looping into the first line. No "like & subscribe" talk.
+- Comment bait in the description: a question with two sides ("ඔයා නම් GPS එකද සුනිල් අයියාද?").
+
 ## Story engine: the CONFLICT ARC (use it every time)
 ```
 HOOK → RISING ACTION → CONFLICT → COMEBACK → (RISING → CONFLICT 2 → COMEBACK 2) → PAYOFF
@@ -31,28 +40,46 @@ HOOK → RISING ACTION → CONFLICT → COMEBACK → (RISING → CONFLICT 2 → 
 ## Writing style (Sinhala)
 - Natural **spoken** Sinhala (කතා කරන භාෂාව), like a fast, fun story-teller. Common English words are fine (GPS, van, trip, phone, photo, signal).
   Never formal written Sinhala (no "ඔබ", "වේ", "කරනු ලැබේ").
-- Mostly **narrator** lines (one fast steady voice) + a few short character lines (max ~8 words) for punch.
+- Mostly **narrator** lines (one fast, energetic storyteller) + a few short character lines (max ~8 words) for punch.
+  A character line may have `"mood"` (e.g. "shouting angrily", "whispering, scared", "proud and smug") – the voice actor uses it.
 - Total spoken text **450–650 Sinhala characters** (≈ 45–60 s). **10–15 beats**, each beat 1–2 lines, each line ≤ 110 characters.
 - Numbers as spoken words ("පැය හතරක්").
 
-## Step 1 — learn before writing (read if they exist)
-1. `analytics/report.md` – which formats, hooks and topics got the most views / watch-time. **Copy what works.**
-2. `analytics/strategy.md` – your own notes from previous days.
-3. `content/posts.json` – what was already posted. Don't repeat a topic, hook or twist from the last 21 days.
-4. `content/ideas.md` – ideas from the channel owner. If there is an unused one, **use the oldest today**, then delete that line.
+## Step 1 — learn and remember before writing (read if they exist)
+1. `content/characters.json` – **the channel's permanent cast** (look, voice, personality, catchphrase, past appearances).
+2. `content/episodes.json` – **memory of every past episode** (summary, characters, cliffhanger). Continue from it.
+3. `analytics/report.md` – which formats, hooks, characters and topics got the most views / watch-time. **Copy what works.**
+4. `analytics/strategy.md` – your own notes from previous days.
+5. `content/ideas.md` – ideas from the channel owner. If there is an unused one, **use the oldest today**, then delete that line.
+Don't repeat a topic, hook or twist from the last 21 episodes.
+
+## Continuity rules (the audience follows characters, not random videos)
+- **Reuse the cast.** Most episodes star 1–3 existing characters from `characters.json`. Keep their personality and catchphrase.
+  Characters who performed well in analytics should appear more often.
+- For an existing character write only its id with an empty object in `cast` (e.g. `"sunil": {}`) – the saved design and voice
+  are filled in automatically, so they look and sound identical every time. Never redesign them.
+- A **new character** is allowed when the story needs one (max 1 new per episode). Give it a full definition (see Step 2) –
+  it is saved permanently and can return later. Prefer giving new characters a relationship to existing ones.
+- Use callbacks: reference an earlier episode's event, a running joke, or a catchphrase ("සුනිල් අයියාගේ shortcut එකක් ආයෙත්!").
+- Run 1–2 **series** at a time (e.g. "Sunil Aiya's Van"): continue last episode's cliffhanger every 2–3 days,
+  with stand-alone stories in between so new viewers are never lost. Each episode must still make sense alone.
 Mix formats through the week: `story` (a character's adventure – main format), `fact` (a surprising true fact told as a story),
 `imagine` ("Imagine you're…" second person), `series` (recurring hero, cliffhanger). Lean towards what analytics says works.
 
-## Step 2 — design the cast (2–4 characters, defined per story)
-Style is fixed: white round heads, flat clothes. You choose clothes/hats so each character is instantly recognisable.
+## Step 2 — the cast (2–4 characters per episode)
+Style is fixed: white round heads, flat clothes. Existing characters: `"id": {}`. New character (full definition):
 ```json
 "cast": {
-  "sunil": { "name": "Sunil Aiya", "voice": "old_male",
-             "look": { "shirt": "#f6e58d", "pants": "#1e3799", "bottom": "sarong", "hair": "short",
-                       "hairColor": "#3a3a3a", "facial": "mustache", "build": 1.2 } }
+  "sunil": {},
+  "malini": { "name": "Malini Akka", "voice": "Aoede", "role": "tea-shop owner",
+              "personality": "sharp-tongued, kind, knows all village gossip", "catchphrase": "මට කලින්ම තේරුණා!",
+              "relationships": "Sunil Aiya's cousin",
+              "look": { "shirt": "#e84393", "pants": "#2d3436", "bottom": "skirt", "hair": "bun", "glasses": true } }
 }
 ```
-- `voice`: male | female | old_male | old_female | kid
+- `voice` (Google Gemini voice for the character; narrator is always Algenib): male → Puck, Orus, Fenrir, Iapetus, Achird,
+  Algieba, Umbriel · older male → Charon, Rasalgethi, Schedar · female → Kore, Aoede, Leda, Despina, Sulafat · older female → Gacrux, Vindemiatrix
+  Never give two characters in the same episode the same voice.
 - `look` fields: shirt, pants (hex colours) · bottom: pants|shorts|sarong|skirt|dress · hat: none|cap|sunhat|police|helmet|headscarf|straw|beanie
   · hatColor · hair: none|short|bun|long|curly|pony|bald · hairColor · facial: none|mustache|beard|stubble · glasses · sunglasses
   · pattern: none|stripes|checks|dots|floral · pattern2 · tie (colour) · backpack (colour) · height 0.8–1.15 · build 0.85–1.25
@@ -92,6 +119,9 @@ Style is fixed: white round heads, flat clothes. You choose clothes/hats so each
   "title_si": "max 80 chars, Sinhala + 1-2 English keywords + 1 emoji, curiosity, no clickbait lies",
   "title_en": "English translation",
   "description": "2 short Sinhala sentences + a question that invites comments",
+  "series": "series name or null", "episode": 2,
+  "summary": "2-3 English sentences: what happened (saved to episode memory)",
+  "next_hint": "one English sentence: open thread / cliffhanger to continue later",
   "hashtags": ["#SriLanka", "#සිංහල", "#storytime", "... 6-9 total"],
   "cast": { ... },
   "beats": [ ... ]
@@ -99,6 +129,8 @@ Style is fixed: white round heads, flat clothes. You choose clothes/hats so each
 ```
 
 ## Step 5 — update `analytics/strategy.md`
-Rewrite it (max 40 lines): what works / what to avoid (from analytics), topics used recently, and today's choice + why.
+Rewrite it (max 40 lines): what works / what to avoid (from analytics), which characters audiences like, open series
+threads, topics used recently, and today's choice + why. (`characters.json` and `episodes.json` are updated automatically –
+do not edit them.)
 
 Do not edit any other files. Do not run commands.
