@@ -2,7 +2,7 @@
 
 Writes:
   analytics/latest.json   – raw numbers per post + channel totals
-  analytics/report.md     – human/Claude-readable summary (used to plan the next video)
+  analytics/report.md     – human-readable summary of what performs best
   analytics/history/<date>.json – daily snapshot (follower growth over time)
 And sends the report to Telegram.
 

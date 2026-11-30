@@ -20,17 +20,6 @@ Do the steps in this order. Each platform is optional: if its secrets are missin
 
 ---
 
-## 1. Claude (writes the stories) – required
-On your computer (needs Node.js 18+):
-```bash
-npm install -g @anthropic-ai/claude-code
-```
-```bash
-claude setup-token
-```
-Log in with your Claude Pro account. Copy the token it prints → secret **`CLAUDE_CODE_OAUTH_TOKEN`**.
-(1 story per day uses a small part of your Pro limit.)
-
 ## 2. Telegram (reports + video + control) – required
 1. In Telegram open **@BotFather** → `/newbot` → pick a name → copy the token → secret **`TELEGRAM_BOT_TOKEN`**.
 2. Send any message (e.g. "hi") to your new bot.
@@ -59,7 +48,7 @@ Compare voices any time: Actions → **Voice lab** → Run workflow.
 
 ## 3. First test (before connecting social media)
 GitHub → **Actions** tab → **Daily reel** → **Run workflow** → tick **dry_run** → Run.
-After ~10 minutes the video arrives in Telegram. Tick **skip_claude** too if you only want to test rendering.
+After ~10 minutes the video arrives in Telegram. 
 
 ## 4. YouTube
 1. https://console.cloud.google.com → create project "jointrip-reels".
@@ -110,7 +99,6 @@ If you skip TikTok API: the video + caption come to Telegram every day → save 
 - **Background music**: put royalty-free mp3s (YouTube Studio → Audio Library) in `assets/music/`. One is picked at random at 10% volume.
 - **Repository variables** (Settings → Variables): `YT_PRIVACY` (public/unlisted/private), `TTS_ENGINE` (edge/piper), `TIKTOK_MODE`.
 - **Change posting time**: edit the `cron` line in `.github/workflows/daily-reel.yml` (times are UTC; SL = UTC+5:30).
-- **Change the brand/story rules**: edit `prompts/daily_story.md` – that is Claude's whole brief.
 - **Characters & memory**: `content/characters.json` (permanent cast – edit looks/voices/personalities here) and
   `content/episodes.json` (what happened in every episode). Both update automatically each day.
 - **Preview animation locally**: `cd remotion && npm i && npm run studio`.
@@ -119,7 +107,6 @@ If you skip TikTok API: the video + caption come to Telegram every day → save 
 | Item | Cost |
 |---|---|
 | GitHub Actions | free. Public repo = unlimited minutes. Private repo = 2,000 min/month free; this uses ~40–60 min/day (4 parallel render jobs), so a **public repo is recommended** (your keys stay secret in GitHub Secrets either way). |
-| Claude | your existing Pro plan |
 | Sinhala voices (edge-tts) + synthesized sound effects | free |
 | 3D models (Kenney, KayKit) | CC0 – free for commercial use |
 | Rendering (Remotion, open source) | free for individuals and companies up to 3 people – check remotion.dev/license if your team grows |

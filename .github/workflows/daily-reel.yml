@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "approved = render the approved script · claude = write + render without approval (test) · example = demo story (test)"
+        description: "approved = render the script you sent to the Telegram bot · example = demo story (test)"
         type: choice
-        options: [approved, claude, example]
+        options: [approved, example]
         default: approved
       date:
         description: "Reel id (folder in content/) for mode=approved"
@@ -80,19 +80,6 @@ jobs:
           if [ -f content/PAUSED ]; then echo "paused=true" >> "$GITHUB_OUTPUT"; else echo "paused=false" >> "$GITHUB_OUTPUT"; fi
           if [ "${{ inputs.mode }}" = "approved" ] && [ ! -s content/$D/story.json ]; then echo "::error::No script for $D – approve one in Telegram first"; exit 1; fi
           if [ -f content/DRYRUN ] || [ "${{ inputs.dry_run }}" = "true" ]; then echo "dry=true" >> "$GITHUB_OUTPUT"; else echo "dry=false" >> "$GITHUB_OUTPUT"; fi
-
-      - name: Analytics (learn from previous videos)
-        if: steps.state.outputs.paused == 'false' && inputs.mode == 'claude'
-        continue-on-error: true
-        run: python pipeline/analytics.py --no-telegram
-
-      - name: Claude writes today's story (test mode, no approval)
-        if: steps.state.outputs.paused == 'false' && inputs.mode == 'claude'
-        env:
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL || 'claude-opus-5-5' }}
-          CLAUDE_EFFORT: ${{ vars.CLAUDE_EFFORT || 'medium' }}
-        run: bash tools/write_story.sh ${{ steps.state.outputs.date }} new
 
       - name: Use example story (test mode)
         if: steps.state.outputs.paused == 'false' && inputs.mode == 'example'

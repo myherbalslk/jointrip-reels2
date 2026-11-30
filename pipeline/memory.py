@@ -3,7 +3,7 @@
 content/characters.json – every character ever used (look, voice, personality, catchphrase, appearances).
                           Existing characters are ALWAYS drawn the same way; new ones are saved for later.
 content/episodes.json   – one short entry per published episode (summary, characters, cliffhanger),
-                          so Claude can continue stories, call back to old jokes and avoid repeats.
+                          (history of every reel).
 """
 from __future__ import annotations
 
