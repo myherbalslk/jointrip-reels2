@@ -1,16 +1,26 @@
-name: Voice samples (compare Sinhala voices)
+name: Voice lab (Sinhala voice samples + AI pronunciation check)
 
 on:
   workflow_dispatch:
+    inputs:
+      tts_model:
+        description: "Force a TTS model (empty = best available)"
+        required: false
+        default: ""
+      quick:
+        description: "Also send Microsoft (edge) samples"
+        type: boolean
+        default: false
 
 jobs:
   samples:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     env:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_TTS_MODEL: ${{ inputs.tts_model }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,8 +30,14 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           pip install -q -r requirements.txt
-      - run: python pipeline/voice_samples.py
+      - name: Gemini voices + AI listening test
+        run: python pipeline/voice_lab.py
+      - name: Microsoft voices (optional)
+        if: inputs.quick
+        run: python pipeline/voice_samples.py
       - uses: actions/upload-artifact@v4
         with:
           name: voice-samples
-          path: voice_samples/*.mp3
+          path: |
+            voice_samples/*.mp3
+            voice_samples/report.json
