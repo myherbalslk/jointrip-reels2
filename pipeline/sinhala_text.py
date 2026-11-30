@@ -32,13 +32,17 @@ def num_si(n: int) -> str:
     if n < 100:
         t, o = divmod(n, 10)
         return tens_pref[t] + ONES[o]
+    pre = {1: "එක්", 2: "දෙ", 3: "තුන්", 4: "හාර", 5: "පන්", 6: "හය", 7: "හත්", 8: "අට", 9: "නව", 10: "දස"}
     if n < 1000:
         h, r = divmod(n, 100)
-        pref = "එකසිය" if h == 1 else ONES[h] + "සිය"
-        return pref + (" " + num_si(r) if r else "ය")
+        hp = "එකසිය" if h == 1 else pre[h] + "සිය"
+        return hp + (" " + num_si(r) if r else "ය")
     th, r = divmod(n, 1000)
-    pref = "දාහ" if th == 1 else (num_si(th) if th < 10 else num_si(th)) + " දහස"
-    return pref + (" " + num_si(r) if r else "")
+    if th in pre:
+        tp = "දාහ" if (th == 1 and not r) else pre[th] + ("දහස්" if r else "දහස")
+    else:
+        tp = num_si(th) + (" දහස්" if r else " දහස")
+    return tp + (" " + num_si(r) if r else "")
 
 
 def to_sinhala_script(text: str) -> str:
