@@ -29,7 +29,6 @@ concurrency:
 env:
   TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
   TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-  RENDER_PARTS: 4
 
 jobs:
   # ---------------------------------------------------------------- 1. story + voice
@@ -41,6 +40,8 @@ jobs:
       paused: ${{ steps.state.outputs.paused }}
       dry: ${{ steps.state.outputs.dry }}
       frames: ${{ steps.frames.outputs.frames }}
+      nparts: ${{ steps.frames.outputs.nparts }}
+      parts: ${{ steps.frames.outputs.parts }}
     env:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -96,10 +97,35 @@ jobs:
           python pipeline/sounds.py fetch content/$D/story.json || echo "::warning::some meme sounds could not be downloaded"
           python pipeline/voice_v2.py content/$D/story.json
 
-      - name: Frame count
+      - name: Frame count + how many parallel render jobs
         id: frames
         if: steps.state.outputs.paused == 'false'
-        run: echo "frames=$(python -c "import json,math;print(math.ceil(json.load(open('remotion/out/props.json'))['timeline']['duration']*30))")" >> "$GITHUB_OUTPUT"
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, math
+          f = math.ceil(json.load(open('remotion/out/props.json'))['timeline']['duration'] * 30)
+          n = max(2, min(16, math.ceil(f / 150)))   # ~5 s of video per job, max 16 jobs at once
+          print(f"frames={f}"); print(f"nparts={n}"); print(f"parts={json.dumps(list(range(n)))}")
+          PY
+
+      - uses: actions/setup-node@v4
+        if: steps.state.outputs.paused == 'false'
+        with:
+          node-version: "22"
+      - name: Cached node_modules (packages + headless browser)
+        if: steps.state.outputs.paused == 'false'
+        id: nm
+        uses: actions/cache@v4
+        with:
+          path: remotion/node_modules
+          key: nm-${{ runner.os }}-${{ hashFiles('remotion/package-lock.json') }}
+      - name: Build the video project once (all render jobs reuse it)
+        if: steps.state.outputs.paused == 'false'
+        run: |
+          cd remotion
+          [ -d node_modules ] || npm ci --no-audit --no-fund
+          npx remotion browser ensure >/dev/null
+          npx remotion bundle src/index.ts --out-dir build --log=error
 
       - uses: actions/upload-artifact@v4
         if: steps.state.outputs.paused == 'false'
@@ -112,6 +138,7 @@ jobs:
             analytics/
             remotion/out/props.json
             remotion/public/run/
+            remotion/build/
 
       - name: Commit inbox state while paused
         if: steps.state.outputs.paused == 'true'
@@ -127,30 +154,38 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: true
+      max-parallel: 16
       matrix:
-        part: [0, 1, 2, 3]
+        part: ${{ fromJson(needs.prepare.outputs.parts) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: npm
-          cache-dependency-path: remotion/package-lock.json
-      - name: Install
+      - name: Cached node_modules (packages + headless browser)
+        id: nm
+        uses: actions/cache@v4
+        with:
+          path: remotion/node_modules
+          key: nm-${{ runner.os }}-${{ hashFiles('remotion/package-lock.json') }}
+      - name: Install (only if not cached)
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji > /dev/null
-          cd remotion && npm ci --no-audit --no-fund
+          (sudo apt-get install -y -qq --no-install-recommends fonts-noto-color-emoji > /dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji > /dev/null)) &
+          cd remotion
+          [ -d node_modules ] || npm ci --no-audit --no-fund
+          npx remotion browser ensure >/dev/null
+          wait
       - uses: actions/download-artifact@v4
         with:
           name: prep
           path: .
       - name: Render part ${{ matrix.part }}
         run: |
-          F=${{ needs.prepare.outputs.frames }}; N=$RENDER_PARTS; P=${{ matrix.part }}
+          F=${{ needs.prepare.outputs.frames }}; N=${{ needs.prepare.outputs.nparts }}; P=${{ matrix.part }}
           S=$(( F * P / N )); E=$(( F * (P + 1) / N - 1 ))
           echo "frames $S-$E of $F"
           cd remotion
-          npx remotion render src/index.ts ReelV2 out/part_$P.mp4 --props=out/props.json \
+          npx remotion render build ReelV2 out/part_$P.mp4 --props=out/props.json \
             --frames=$S-$E --muted --gl=swangle --scale=0.6666666666666666 --concurrency=2 --log=info
       - uses: actions/upload-artifact@v4
         with:
@@ -198,7 +233,7 @@ jobs:
         run: |
           D=${{ needs.prepare.outputs.date }}
           ls parts
-          for i in $(seq 0 $((RENDER_PARTS-1))); do echo "file 'part_$i.mp4'" >> parts/list.txt; done
+          for i in $(seq 0 $(( ${{ needs.prepare.outputs.nparts }} - 1 ))); do echo "file 'part_$i.mp4'" >> parts/list.txt; done
           ffmpeg -y -loglevel error -f concat -safe 0 -i parts/list.txt -i remotion/public/run/mix.mp3 \
             -map 0:v:0 -map 1:a:0 -vf "scale=1080:1920:flags=lanczos" -c:v libx264 -preset medium -crf 19 \
             -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart content/$D/reel.mp4

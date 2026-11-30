@@ -6,3 +6,4 @@ content/*/reel.mp4
 __pycache__/
 client_secret.json
 tiktok_refresh_token.txt
+remotion/build/
