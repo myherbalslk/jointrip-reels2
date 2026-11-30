@@ -200,6 +200,163 @@ def split_words(text: str, start: float, end: float):
     return out
 
 
+# ---------------------------------------------------------------------------------------------
+# ONE Gemini request for the whole script (fits the free tier: ~1 request per video), then the
+# audio is cut back into lines at the pauses closest to where each line should end.
+FULL_STYLE = (
+    "You are one energetic, warm Sri Lankan YouTube storyteller narrating a funny Sinhala animated short. "
+    "Read the WHOLE text below aloud in natural colloquial Sri Lankan Sinhala, fast but clear. "
+    "Lines in quotes are characters: act them in your own voice with the emotion given in brackets, "
+    "but NEVER read the bracket words aloud. Make a clear short pause (about half a second) between lines. Text:"
+)
+
+
+def gemini_request(prompt: str, voice: str) -> bytes | None:
+    import time
+
+    import requests
+
+    global GEMINI_ERROR
+    key = env("GEMINI_API_KEY")
+    if not key:
+        GEMINI_ERROR = "GEMINI_API_KEY secret is missing"
+        return None
+    body = {"contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+    for model in [GEMINI_MODEL] + GEMINI_FALLBACK_MODELS:
+        for attempt in range(5):
+            try:
+                r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                                  params={"key": key}, json=body, timeout=(20, 420))
+            except requests.RequestException as e:
+                log(f"[gemini] network error {type(e).__name__}, retry")
+                time.sleep(10 + attempt * 15)
+                continue
+            if r.status_code == 429:
+                GEMINI_ERROR = "free-tier quota reached (429): " + r.text[:200]
+                log(f"[gemini] {model} 429 quota, waiting")
+                time.sleep(35 + attempt * 25)
+                continue
+            if r.status_code in (500, 502, 503, 504):
+                time.sleep(15 + attempt * 15)
+                continue
+            if not r.ok:
+                GEMINI_ERROR = f"{model} {r.status_code}: {r.text[:300]}"
+                log("[gemini]", GEMINI_ERROR)
+                if r.status_code in (401, 402, 403):
+                    return None
+                break
+            try:
+                return base64.b64decode(r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+            except (KeyError, IndexError):
+                GEMINI_ERROR = f"{model} returned no audio"
+                break
+    return None
+
+
+def silences(wav: pathlib.Path) -> list[tuple[float, float]]:
+    import re as _re
+
+    out = subprocess.run(["ffmpeg", "-i", str(wav), "-af", "silencedetect=noise=-38dB:d=0.12", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    starts = [float(x) for x in _re.findall(r"silence_start: ([\d.]+)", out)]
+    ends = [float(x) for x in _re.findall(r"silence_end: ([\d.]+)", out)]
+    return list(zip(starts, ends))
+
+
+def gemini_full_script(story: dict, cast: dict, work: pathlib.Path) -> list[pathlib.Path] | None:
+    items = []
+    for b in story["beats"]:
+        for l in b["lines"]:
+            if l["speaker"] == "narrator":
+                items.append(l["text"])
+            else:
+                c = cast.get(l["speaker"], {})
+                mood = l.get("mood") or "expressive"
+                who = c.get("personality", "")
+                items.append(f"[{mood}{', ' + who[:60] if who else ''}] \u201c{l['text']}\u201d")
+    prompt = FULL_STYLE + "\n\n" + "\n\n".join(items)  # blank line = clear pause between lines (helps cutting)
+    pcm = gemini_request(prompt, NARRATOR_VOICE)
+    if not pcm:
+        return None
+    raw = work / "full.pcm"
+    raw.write_bytes(pcm)
+    full = work / "full.wav"
+    sh("ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", raw, "-ar", SR, "-ac", "1", full)
+    total = duration(full)
+    texts = [l["text"] for b in story["beats"] for l in b["lines"]]
+    sil = silences(full)
+    # speech region (ignore leading / trailing silence)
+    s0 = sil[0][1] if sil and sil[0][0] < 0.05 else 0.0
+    s1 = sil[-1][0] if sil and sil[-1][1] >= total - 0.05 else total
+    expected_chars = sum(len(t) for t in texts) or 1
+    if total < expected_chars * 0.025:  # far too short -> model skipped text
+        global GEMINI_ERROR
+        GEMINI_ERROR = f"audio too short ({total:.1f}s) for {expected_chars} characters"
+        return None
+    mids = [((a + b) / 2, b - a) for a, b in sil if a > s0 + 0.2 and b < s1 - 0.2]
+    K = len(texts) - 1
+    avg = (s1 - s0) / max(1, len(texts))
+    exps, acc = [], 0
+    for t in texts[:-1]:
+        acc += len(t)
+        exps.append(s0 + (s1 - s0) * acc / expected_chars)
+    # Global choice (dynamic programming): pick K pauses in order that best match the expected line ends,
+    # rewarding longer pauses (pauses between lines are longer than pauses inside a sentence).
+    M = len(mids)
+    INF = float("inf")
+
+    def cost(i, j):
+        m, w = mids[j]
+        return ((m - exps[i]) / avg) ** 2 * 1.2 - min(w, 0.8) * 5.0
+
+    SKIP = 1.5  # no pause found for this line end -> cut at the expected time
+    best = [[INF] * (M + 1) for _ in range(K + 1)]  # best[i][j]: first i cuts placed, last used candidate < j
+    choice = [[None] * (M + 1) for _ in range(K + 1)]
+    for j in range(M + 1):
+        best[0][j] = 0.0
+    for i in range(1, K + 1):
+        for j in range(M + 1):
+            # option 1: cut i uses no candidate
+            v = best[i - 1][j] + SKIP
+            c = ("skip", j)
+            # option 2: cut i uses candidate jj < j
+            for jj in range(j):
+                if best[i - 1][jj] < INF:
+                    val = best[i - 1][jj] + cost(i - 1, jj)
+                    if val < v:
+                        v, c = val, ("use", jj)
+            best[i][j] = v
+            choice[i][j] = c
+    cuts, j = [None] * K, M
+    for i in range(K, 0, -1):
+        kind, jj = choice[i][j]
+        cuts[i - 1] = mids[jj][0] if kind == "use" else None
+        j = jj
+    used = set(c for c in cuts if c is not None)
+    last = s0
+    for i in range(K):
+        if cuts[i] is None or cuts[i] <= last + 0.25:
+            cuts[i] = max(exps[i], last + 0.3)
+        last = cuts[i]
+    bounds = [s0] + cuts + [s1]
+    if env("DEBUG_CUTS"):
+        log("[gemini] cuts " + " ".join(f"{c:.2f}" for c in cuts))
+    clips = []
+    for i in range(len(texts)):
+        a, b = bounds[i], bounds[i + 1]
+        out = work / f"g{i:03d}.wav"
+        sh("ffmpeg", "-y", "-loglevel", "error", "-i", full, "-ss", f"{a:.3f}", "-to", f"{b:.3f}",
+           "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse",
+           "-ar", SR, "-ac", "1", out)
+        if duration(out) < 0.2:
+            sh("ffmpeg", "-y", "-loglevel", "error", "-i", full, "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-ar", SR, "-ac", "1", out)
+        clips.append(out)
+    log(f"[gemini] one request: {total:.1f}s audio, {len(texts)} lines, {len(used)}/{len(texts) - 1} cuts on real pauses")
+    return clips
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("story")
@@ -228,6 +385,21 @@ def main():
         return f
 
     prev_loc = None
+    pre: list[pathlib.Path] | None = None
+    if args.engine == "gemini" and env("GEMINI_MODE", "full") == "full":
+        pre = gemini_full_script(story, cast, work)
+        if pre is None and env("VOICE_FALLBACK", "fail") != "edge":
+            from common import tg_message
+
+            reason = GEMINI_ERROR or "no audio"
+            hint = ""
+            if "402" in reason or "prepayment" in reason:
+                hint = "\n👉 This API key belongs to a project with billing and no credits. Create a FREE key in a NEW project (see SETUP: Gemini free key)."
+            elif "429" in reason:
+                hint = "\n👉 Free daily quota reached. It resets after midnight (US Pacific time). Approve again later."
+            tg_message(f"❌ Video STOPPED – the Gemini Sinhala voice failed.\nReason: {reason[:300]}{hint}")
+            raise SystemExit(f"Gemini voice failed: {reason[:300]}")
+    k = 0
     prev_arc = None
     for bi, beat in enumerate(story["beats"]):
         b_start = t
@@ -255,7 +427,11 @@ def main():
             words = None
             member = cast.get(spk, {})
             done = False
-            if args.engine == "gemini":
+            if pre is not None:
+                shutil.copy(pre[k], wav)
+                done = True
+            k += 1
+            if args.engine == "gemini" and not done:
                 gv = NARRATOR_VOICE  # single voice for everything (owner's choice), characters are acted
                 if spk == "narrator":
                     style = NARRATOR_STYLE

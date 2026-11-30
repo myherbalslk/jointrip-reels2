@@ -53,6 +53,7 @@ jobs:
       TTS_ENGINE: ${{ vars.TTS_ENGINE || 'gemini' }}
       MUSIC: ${{ vars.MUSIC || 'generated' }}
       VOICE_FALLBACK: ${{ vars.VOICE_FALLBACK || 'fail' }}
+      GEMINI_MODE: ${{ vars.GEMINI_MODE || 'full' }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_MODEL || 'gemini-2.5-flash-preview-tts' }}
       NARRATOR_VOICE: ${{ vars.NARRATOR_VOICE || 'Algenib' }}

@@ -55,8 +55,13 @@ Bot commands you can send any time:
 
 (Commands are read when the workflow runs: 8:30 AM and 6 PM.)
 
-## 2b. Google Gemini voice (Sinhala narrator) – required for the good voice
-https://aistudio.google.com/apikey → Create API key → secret **`GEMINI_API_KEY`**.
+## 2b. Google Gemini voice (Sinhala narrator) – FREE
+The voice uses Gemini's **free tier** (no card needed). The whole script is spoken in ONE request per video, so the free
+daily limit is enough. The key must come from a project **without billing** (a billing project with no credits fails with "402"):
+1. https://aistudio.google.com/apikey → **Create API key** → choose **"Create API key in new project"**.
+2. Do NOT add billing to that project.
+3. Put the key in the secret **`GEMINI_API_KEY`** (replace the old one).
+Don't run the Voice lab often on a free key – it uses ~40 requests.
 Narrator = **Algenib** on `gemini-2.5-flash-preview-tts` (chosen in the voice lab). Change with repository variables
 `NARRATOR_VOICE` / `GEMINI_TTS_MODEL`. If Gemini fails, the Microsoft voice is used automatically for that line.
 Compare voices any time: Actions → **Voice lab** → Run workflow.
