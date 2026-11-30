@@ -193,7 +193,7 @@ def main():
             continue
         if text.startswith("/"):
             cmd(text)
-        elif text.lstrip("`").lstrip("json").strip().startswith("{"):
+        elif "{" in text and "}" in text and ('"beats"' in text or '"cast"' in text or "“beats”" in text):
             handle_script(text)
         else:
             say("Send me a reel script as JSON (a .json file is best). /template gives you an example, /help explains everything.")

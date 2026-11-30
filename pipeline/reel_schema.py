@@ -20,7 +20,12 @@ SFX = {"boom", "scratch", "slide_down", "slide_up", "drumroll", "sparkle", "boin
 
 def parse(text: str):
     t = text.strip()
-    t = re.sub(r"^```(?:json)?\s*|\s*```$", "", t)
+    # accept a whole chat answer: take the ```json block, or the outermost { … }
+    m = re.search(r"```(?:json)?\s*(\{.*\})\s*```", t, re.S)
+    if m:
+        t = m.group(1)
+    elif not t.startswith("{") and "{" in t and "}" in t:
+        t = t[t.index("{"): t.rindex("}") + 1]
     t = t.replace("“", '"').replace("”", '"').replace("„", '"').replace("‘", "'").replace("’", "'")
     try:
         data = json.loads(t)

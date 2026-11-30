@@ -1,5 +1,9 @@
 # Reel script JSON – complete guide
 
+**Fastest way:** paste [`prompts/MASTER_PROMPT.md`](../prompts/MASTER_PROMPT.md) into Claude (claude.ai) as the first message
+(or as a Project's instructions), give it your story idea, approve the script, and it outputs the reel JSON.
+Copy that answer (or save it as reel.json) and send it to the Telegram bot.
+
 You write one JSON file per reel and send it to the Telegram bot (as a **.json file**, or paste the text).
 The bot checks it, then you press **🎬 Generate reel**.
 
