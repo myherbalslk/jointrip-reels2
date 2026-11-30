@@ -244,7 +244,7 @@ def build_report(rows: list[dict], channels: dict, prev: dict | None) -> str:
                 g[v or "?"].append(r["score"])
         return sorted(((k, statistics.mean(v), len(v)) for k, v in g.items()), key=lambda x: -x[1])
 
-    for title, key in (("Pillars", "pillar"), ("Hook types", "hook_type"), ("Sets", "sets"), ("Characters", "characters")):
+    for title, key in (("Formats", "pillar"), ("Hook types", "hook_type"), ("Locations", "sets"), ("Characters", "characters")):
         lines.append("")
         lines.append(f"📈 {title} (avg score, n)")
         for k, avg, n in group(key)[:8]:
@@ -279,7 +279,7 @@ def main() -> None:
         total = {k: sum(_num(m.get(k)) for m in per.values()) for k in ("views", "likes", "comments", "shares")}
         if per.get("youtube", {}).get("avg_view_pct"):
             total["avg_view_pct"] = per["youtube"]["avg_view_pct"]
-        row = {**{k: p.get(k) for k in ("date", "title", "pillar", "hook_type", "hook_text", "sets", "characters", "duration", "series_episode")}, "platforms": per, "total": total}
+        row = {**{k: p.get(k) for k in ("date", "title", "pillar", "topic", "hook_type", "hook_text", "sets", "characters", "duration", "beats", "series_episode")}, "platforms": per, "total": total}
         row["score"] = score(total)
         rows.append(row)
 

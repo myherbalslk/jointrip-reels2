@@ -7,9 +7,10 @@
     "render": "remotion render src/index.ts Reel out/reel.mp4"
   },
   "dependencies": {
-    "@react-three/fiber": "9.3.0",
+    "@react-three/fiber": "9.7.0",
     "@remotion/cli": "4.0.547",
     "@remotion/three": "4.0.547",
+    "postprocessing": "6.39.6",
     "react": "19.1.1",
     "react-dom": "19.1.1",
     "remotion": "4.0.547",

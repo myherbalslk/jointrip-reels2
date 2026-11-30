@@ -10,7 +10,7 @@ story = read_json(d / "story.json", {})
 pub = read_json(d / "publish.json", {}) or {}
 res, err = pub.get("results", {}), pub.get("errors", {})
 
-lines = [f"🎬 {story.get('title_si', '')}", f"Pillar: {story.get('pillar')} · Hook: {story.get('hook_type')}", ""]
+lines = [f"🎬 {story.get('title_si', '')}", f"Format: {story.get('format')} · Hook: {story.get('hook_type')} · {len(story.get('beats', []))} beats", ""]
 if pub.get("dry_run"):
     lines.append("🧪 Dry-run: nothing uploaded.")
 for name in ("youtube", "facebook", "tiktok"):

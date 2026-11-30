@@ -3,13 +3,13 @@
 Everything runs free on **GitHub Actions**. Every day:
 
 ```
-6:00 PM SL  ─► Telegram inbox (your ideas / commands)
-            ─► analytics from YouTube + Facebook + TikTok
-            ─► Claude (your Pro plan) writes a new Sinhala story using what worked best
-            ─► Sinhala voices (Microsoft Edge neural voices, free)
-            ─► 3D animation render (Remotion + three.js, ~3–6 min)
-            ─► upload: YouTube Shorts + Facebook Reels + TikTok
-            ─► video + links + caption sent to your Telegram
+5:15 PM SL ─► Telegram inbox (your ideas / commands)
+           ─► analytics from YouTube + Facebook + TikTok
+           ─► Claude (your Pro plan) writes a new conflict-arc story using what worked best
+           ─► Sinhala narrator + character voices (free), sound effects, music, -14 LUFS mix
+           ─► 3D render split over 4 parallel jobs (~8–15 min)
+           ─► upload: YouTube Shorts + Facebook Reels + TikTok (≈ 6 PM)
+           ─► video + links + caption sent to your Telegram
 8:30 AM SL  ─► daily analytics report to Telegram
 ```
 
@@ -103,8 +103,9 @@ If you skip TikTok API: the video + caption come to Telegram every day → save 
 ## Cost
 | Item | Cost |
 |---|---|
-| GitHub Actions | free (private repo: 2,000 min/month; this uses ~400) |
+| GitHub Actions | free. Public repo = unlimited minutes. Private repo = 2,000 min/month free; this uses ~40–60 min/day (4 parallel render jobs), so a **public repo is recommended** (your keys stay secret in GitHub Secrets either way). |
 | Claude | your existing Pro plan |
-| Sinhala voices (edge-tts) | free |
+| Sinhala voices (edge-tts) + synthesized sound effects | free |
+| 3D models (Kenney, KayKit) | CC0 – free for commercial use |
 | Rendering (Remotion, open source) | free for individuals and companies up to 3 people – check remotion.dev/license if your team grows |
 | YouTube / Facebook / TikTok / Telegram APIs | free |

@@ -2,8 +2,8 @@ name: Daily reel
 
 on:
   schedule:
-    # 12:30 UTC = 6:00 PM Sri Lanka. Video is posted ~30-45 min later (evening peak).
-    - cron: "30 12 * * *"
+    # 11:45 UTC = 5:15 PM Sri Lanka -> video is online around 6 PM (evening peak)
+    - cron: "45 11 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -11,7 +11,7 @@ on:
         type: boolean
         default: false
       skip_claude:
-        description: "Use content/_example/story.json instead of asking Claude (test)"
+        description: "Use content/_example_v2/story.json instead of asking Claude (test)"
         type: boolean
         default: false
 
@@ -22,52 +22,50 @@ concurrency:
   group: daily-reel
   cancel-in-progress: false
 
+env:
+  TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+  RENDER_PARTS: 4
+
 jobs:
-  reel:
+  # ---------------------------------------------------------------- 1. story + voice
+  prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 40
+    outputs:
+      date: ${{ steps.state.outputs.date }}
+      paused: ${{ steps.state.outputs.paused }}
+      dry: ${{ steps.state.outputs.dry }}
+      frames: ${{ steps.frames.outputs.frames }}
     env:
-      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-      YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
       FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
       FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
       TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
       TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
       TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
-      TIKTOK_MODE: ${{ vars.TIKTOK_MODE || 'inbox' }}
       TTS_ENGINE: ${{ vars.TTS_ENGINE || 'edge' }}
+      WATERMARK: ${{ vars.WATERMARK || 'JoinTrip.lk' }}
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: npm
-          cache-dependency-path: remotion/package-lock.json
-
-      - name: Install system packages (ffmpeg, emoji + Sinhala fonts)
+      - name: Install
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji fonts-noto-core > /dev/null
-
-      - name: Install Python + Node deps
-        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           pip install -q -r requirements.txt
-          cd remotion && npm ci --no-audit --no-fund
 
       - name: Telegram inbox (ideas, /pause, /dryrun)
         run: python pipeline/telegram_inbox.py
 
-      - name: Check paused
+      - name: State
         id: state
         run: |
           echo "date=$(TZ=Asia/Colombo date +%F)" >> "$GITHUB_OUTPUT"
@@ -91,7 +89,7 @@ jobs:
           claude -p "$(cat /tmp/prompt.md)" \
             --allowedTools "Read,Write,Edit,Glob,Grep" \
             --permission-mode acceptEdits \
-            --max-turns 30 > /tmp/claude.log 2>&1 || (cat /tmp/claude.log; exit 1)
+            --max-turns 40 > /tmp/claude.log 2>&1 || (cat /tmp/claude.log; exit 1)
           tail -20 /tmp/claude.log
           test -s content/$D/story.json
 
@@ -100,37 +98,130 @@ jobs:
         run: |
           D=${{ steps.state.outputs.date }}
           mkdir -p content/$D
-          sed "s/\"date\": \"[0-9-]*\"/\"date\": \"$D\"/" content/_example/story.json > content/$D/story.json
+          sed "s/\"date\": \"[0-9-]*\"/\"date\": \"$D\"/" content/_example_v2/story.json > content/$D/story.json
 
-      - name: Validate story
-        if: steps.state.outputs.paused == 'false'
-        run: python pipeline/validate_story.py content/${{ steps.state.outputs.date }}/story.json
-
-      - name: Sinhala voice-over
-        if: steps.state.outputs.paused == 'false'
-        run: python pipeline/tts.py content/${{ steps.state.outputs.date }}/story.json
-
-      - name: Render 3D video
+      - name: Validate story + Sinhala voice + sound
         if: steps.state.outputs.paused == 'false'
         run: |
-          cd remotion
-          npx remotion render src/index.ts Reel out/reel.mp4 --props=out/props.json --gl=swangle --concurrency=4 --log=info
-          cp out/reel.mp4 ../content/${{ steps.state.outputs.date }}/reel.mp4
+          D=${{ steps.state.outputs.date }}
+          python pipeline/validate_v2.py content/$D/story.json
+          python pipeline/voice_v2.py content/$D/story.json
 
-      - name: Upload video as workflow artifact
+      - name: Frame count
+        id: frames
         if: steps.state.outputs.paused == 'false'
-        uses: actions/upload-artifact@v4
+        run: echo "frames=$(python -c "import json,math;print(math.ceil(json.load(open('remotion/out/props.json'))['timeline']['duration']*30))")" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        if: steps.state.outputs.paused == 'false'
         with:
-          name: reel-${{ steps.state.outputs.date }}
-          path: content/${{ steps.state.outputs.date }}/reel.mp4
+          name: prep
+          retention-days: 3
+          include-hidden-files: true
+          path: |
+            content/
+            analytics/
+            remotion/out/props.json
+            remotion/public/run/
+
+      - name: Commit inbox state while paused
+        if: steps.state.outputs.paused == 'true'
+        run: |
+          git config user.name "jointrip-bot"; git config user.email "actions@users.noreply.github.com"
+          git add content; git diff --cached --quiet || git commit -qm "inbox"; git push -q || true
+
+  # ---------------------------------------------------------------- 2. render in parallel
+  render:
+    needs: prepare
+    if: needs.prepare.outputs.paused == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: true
+      matrix:
+        part: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji > /dev/null
+          cd remotion && npm ci --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with:
+          name: prep
+          path: .
+      - name: Render part ${{ matrix.part }}
+        run: |
+          F=${{ needs.prepare.outputs.frames }}; N=$RENDER_PARTS; P=${{ matrix.part }}
+          S=$(( F * P / N )); E=$(( F * (P + 1) / N - 1 ))
+          echo "frames $S-$E of $F"
+          cd remotion
+          npx remotion render src/index.ts ReelV2 out/part_$P.mp4 --props=out/props.json \
+            --frames=$S-$E --muted --gl=swangle --scale=0.6666666666666666 --concurrency=2 --log=info
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: remotion/out/part_${{ matrix.part }}.mp4
+          retention-days: 2
+
+  # ---------------------------------------------------------------- 3. join, publish, report
+  publish:
+    needs: [prepare, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+      TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+      TIKTOK_MODE: ${{ vars.TIKTOK_MODE || 'inbox' }}
+      TIKTOK_PRIVACY: ${{ vars.TIKTOK_PRIVACY || 'SELF_ONLY' }}
+      DRY_RUN: ${{ needs.prepare.outputs.dry }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: prep
+          path: .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: parts
+          merge-multiple: true
+      - name: Join parts + audio, upscale to 1080x1920
+        run: |
+          D=${{ needs.prepare.outputs.date }}
+          ls parts
+          for i in $(seq 0 $((RENDER_PARTS-1))); do echo "file 'part_$i.mp4'" >> parts/list.txt; done
+          ffmpeg -y -loglevel error -f concat -safe 0 -i parts/list.txt -i remotion/public/run/mix.mp3 \
+            -map 0:v:0 -map 1:a:0 -vf "scale=1080:1920:flags=lanczos" -c:v libx264 -preset medium -crf 19 \
+            -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart content/$D/reel.mp4
+          ls -la content/$D/reel.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ needs.prepare.outputs.date }}
+          path: content/${{ needs.prepare.outputs.date }}/reel.mp4
           retention-days: 30
-
       - name: Publish to YouTube / Facebook / TikTok
-        if: steps.state.outputs.paused == 'false'
-        env:
-          DRY_RUN: ${{ steps.state.outputs.dry }}
-        run: python pipeline/publish.py content/${{ steps.state.outputs.date }}
-
+        run: python pipeline/publish.py content/${{ needs.prepare.outputs.date }}
       - name: Update rotated TikTok refresh token
         if: always() && hashFiles('tiktok_refresh_token.txt') != ''
         env:
@@ -138,21 +229,21 @@ jobs:
         run: |
           if [ -n "$GH_TOKEN" ]; then gh secret set TIKTOK_REFRESH_TOKEN < tiktok_refresh_token.txt && echo "updated"; else echo "::warning::TikTok rotated its refresh token but GH_PAT is not set"; fi
           rm -f tiktok_refresh_token.txt
-
       - name: Send to Telegram
-        if: steps.state.outputs.paused == 'false'
-        run: python pipeline/notify.py content/${{ steps.state.outputs.date }}
-
+        run: python pipeline/notify.py content/${{ needs.prepare.outputs.date }}
       - name: Commit story, posts and learnings
         if: always()
         run: |
           git config user.name "jointrip-bot"
           git config user.email "actions@users.noreply.github.com"
           git add content analytics
-          git reset -q -- 'content/*/reel.mp4' || true
-          git diff --cached --quiet || git commit -qm "reel ${{ steps.state.outputs.date }}"
+          git diff --cached --quiet || git commit -qm "reel ${{ needs.prepare.outputs.date }}"
           git pull -q --rebase && git push -q
 
-      - name: Tell Telegram if something broke
-        if: failure()
-        run: python -c "import sys; sys.path.insert(0,'pipeline'); from common import tg_message; tg_message('❌ Daily reel FAILED. Open: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}')"
+  notify-failure:
+    needs: [prepare, render, publish]
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -c "import sys; sys.path.insert(0,'pipeline'); from common import tg_message; tg_message('❌ Daily reel FAILED. Open ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}')"

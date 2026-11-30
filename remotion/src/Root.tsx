@@ -1,22 +1,24 @@
 import React from 'react';
 import { Composition } from 'remotion';
-import { Reel } from './Reel';
-import type { ReelProps } from './types';
-import sample from './sample-props.json';
+import { CastSheet } from './v2/CastSheet';
+import { ReelV2 } from './v2/ReelV2';
+import type { ReelV2Props } from './v2/types';
+import sampleV2 from './v2/sample-v2.json';
 
 const FPS = 30;
 
 export const RemotionRoot: React.FC = () => (
-  <Composition
-    id="Reel"
-    component={Reel}
-    fps={FPS}
-    width={1080}
-    height={1920}
-    durationInFrames={FPS * 30}
-    defaultProps={sample as unknown as ReelProps}
-    calculateMetadata={({ props }) => ({
-      durationInFrames: Math.ceil((props as ReelProps).timeline.duration * FPS),
-    })}
-  />
+  <>
+    <Composition
+      id="ReelV2"
+      component={ReelV2}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      durationInFrames={FPS * 30}
+      defaultProps={sampleV2 as unknown as ReelV2Props}
+      calculateMetadata={({ props }) => ({ durationInFrames: Math.ceil((props as ReelV2Props).timeline.duration * FPS) })}
+    />
+    <Composition id="CastSheet" component={CastSheet} fps={FPS} width={1080} height={1080} durationInFrames={60} />
+  </>
 );
