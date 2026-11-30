@@ -1,0 +1,541 @@
+{
+  "version": 2,
+  "date": "2026-11-30",
+  "format": "story",
+  "topic": "A son carries a giant jackfruit on a packed Colombo bus for his mother's birthday; it bursts, the whole bus ends up eating it, and the seeds become the best gift",
+  "hook_type": "contradiction",
+  "title_si": "බස් එකට කොස් ගෙඩියක් 😳 | අම්මගේ Birthday Gift එක",
+  "title_en": "A jackfruit on the bus – Amma's birthday gift",
+  "description": "අම්මට කොස් ගෙඩියක් ගෙනියන්න ගිය රුවන්ගේ gift එක මුළු බස් එකම කෑවා 😂 ඒත් අන්තිමට අම්මා ඇඬුවේ සතුටින්. ඔයා නම් ඒ වෙලාවේ කොස් ගෙඩිය බස් එකට බෙදනවද, නැත්නම් අම්මට ඉතුරු කරනවද?",
+  "series": null,
+  "next_hint": "",
+  "summary": "Ruwan carries a 15 kg ripe jackfruit on a crowded Colombo bus for his mother's birthday and even buys it a seat. A sudden brake splits it open and covers the bus in sticky sap, until Kamala Nanda cleans everyone with coconut oil and the whole bus feasts on it. He arrives with an empty sack, but the seeds Kamala saved for him turn out to be his mother's favourite.",
+  "themes": [
+    "jackfruit",
+    "bus journey",
+    "mother's birthday gift",
+    "strangers sharing food",
+    "coconut oil trick"
+  ],
+  "hashtags": [
+    "#SriLanka",
+    "#සිංහල",
+    "#storytime",
+    "#jackfruit",
+    "#කොස්",
+    "#bus",
+    "#funny",
+    "#shorts"
+  ],
+  "cast": {
+    "ruwan": {
+      "name": "Ruwan",
+      "name_si": "රුවන්",
+      "voice": "male",
+      "role": "village son working in Colombo",
+      "personality": "soft-hearted, stubborn about doing things for his amma, deadpan even in chaos",
+      "catchphrase": "මේක අම්මට.",
+      "relationships": "Amma's only son",
+      "look": {
+        "shirt": "#00b894",
+        "pants": "#636e72",
+        "bottom": "pants",
+        "hair": "short",
+        "hairColor": "#2d3436",
+        "facial": "stubble",
+        "height": 1.05,
+        "build": 0.95
+      }
+    },
+    "kamala": {
+      "name": "Kamala Nanda",
+      "name_si": "කමලා නැන්දා",
+      "voice": "old_female",
+      "role": "bus passenger with a bag full of solutions",
+      "personality": "calm, practical village aunty who always carries exactly what is needed",
+      "catchphrase": "කලබල වෙන්න එපා, මගේ bag එකේ තියෙනවා.",
+      "relationships": "a stranger on the bus",
+      "look": {
+        "shirt": "#6c5ce7",
+        "pants": "#2d3436",
+        "bottom": "dress",
+        "hair": "bun",
+        "hairColor": "#b2bec3",
+        "glasses": true,
+        "pattern": "floral",
+        "pattern2": "#ffeaa7",
+        "build": 1.1,
+        "height": 0.9
+      }
+    },
+    "kasun": {
+      "name": "Kasun",
+      "name_si": "කසුන්",
+      "look": {
+        "shirt": "#2e86de",
+        "pants": "#34495e",
+        "hat": "cap",
+        "hatColor": "#e74c3c",
+        "hair": "short"
+      },
+      "voice": "male",
+      "personality": "loud, hot-headed young guy, dramatic overreactions, always hungry",
+      "catchphrase": "අඩෝ, මේක නම් පට්ට!",
+      "role": "traveller"
+    },
+    "amma": {
+      "name": "Amma",
+      "name_si": "අම්මා",
+      "voice": "old_female",
+      "role": "Ruwan's mother",
+      "personality": "warm, emotional, loves simple village food more than anything",
+      "catchphrase": "අනේ මගේ පුතා!",
+      "relationships": "Ruwan's mother",
+      "look": {
+        "shirt": "#fdcb6e",
+        "pants": "#2d3436",
+        "bottom": "dress",
+        "hair": "bun",
+        "hairColor": "#636e72",
+        "pattern": "dots",
+        "pattern2": "#e17055",
+        "build": 1.05,
+        "height": 0.9
+      }
+    }
+  },
+  "beats": [
+    {
+      "arc": "hook",
+      "location": "village",
+      "time": "day",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "රුවන් අම්මට කොස් ගෙඩියක් ගෙනිච්චා. ගෙදර ගියේ කොස් ඇට විතරයි."
+        }
+      ],
+      "actors": [
+        {
+          "id": "ruwan",
+          "x": 0.0,
+          "z": 0.0,
+          "pose": "carry",
+          "expr": "neutral",
+          "face": "camera"
+        }
+      ],
+      "props": [],
+      "camera": {
+        "shot": "medium",
+        "target": "ruwan",
+        "move": "push_in",
+        "dutch": false
+      },
+      "fx": [
+        "question"
+      ],
+      "fx_target": "ruwan",
+      "sfx": [
+        "scratch"
+      ]
+    },
+    {
+      "arc": "rising",
+      "location": "village",
+      "time": "golden",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "අම්මගේ birthday එකට කිලෝ පහළොවක වරකා ගෙඩියක්. සෙනඟ පිරුණු කොළඹ බස් එකක්."
+        }
+      ],
+      "actors": [
+        {
+          "id": "ruwan",
+          "x": -2.0,
+          "z": 0.0,
+          "pose": "carry",
+          "expr": "determined",
+          "face": "right",
+          "to_x": 1.5
+        }
+      ],
+      "props": [],
+      "camera": {
+        "shot": "wide",
+        "target": "ruwan",
+        "move": "follow",
+        "dutch": false
+      },
+      "fx": [
+        "sweat"
+      ],
+      "fx_target": "ruwan"
+    },
+    {
+      "arc": "rising",
+      "location": "town_street",
+      "time": "day",
+      "lines": [
+        {
+          "speaker": "kasun",
+          "text": "අයියේ, කොස් ගෙඩියටත් ticket එකක්!",
+          "mood": "shouting, annoyed conductor"
+        },
+        {
+          "speaker": "ruwan",
+          "text": "හරි, එහෙනම් seat එකකුත්.",
+          "mood": "calm, stubborn deadpan"
+        }
+      ],
+      "actors": [
+        {
+          "id": "kasun",
+          "x": 1.0,
+          "z": 0.0,
+          "pose": "point",
+          "expr": "angry",
+          "face": "left"
+        },
+        {
+          "id": "ruwan",
+          "x": -1.0,
+          "z": 0.0,
+          "pose": "carry",
+          "expr": "neutral",
+          "face": "right"
+        }
+      ],
+      "props": [],
+      "camera": {
+        "shot": "over_shoulder",
+        "target": "kasun",
+        "move": "push_in",
+        "dutch": false
+      },
+      "fx": [
+        "anger"
+      ],
+      "fx_target": "kasun"
+    },
+    {
+      "arc": "conflict",
+      "location": "town_street",
+      "time": "day",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "එක පාරටම brake එකක්! කොස් ගෙඩිය පෙරළිලා ගිහින් දොර ළඟ දෙකට පැළුණා!"
+        }
+      ],
+      "actors": [
+        {
+          "id": "ruwan",
+          "x": 0.0,
+          "z": 0.0,
+          "pose": "scared",
+          "expr": "shock",
+          "face": "camera"
+        },
+        {
+          "id": "kasun",
+          "x": 2.0,
+          "z": -1.0,
+          "pose": "fall",
+          "expr": "shock",
+          "face": "left"
+        }
+      ],
+      "props": [
+        {
+          "model": "car",
+          "x": -1.5,
+          "motion": "drive_left"
+        }
+      ],
+      "camera": {
+        "shot": "closeup",
+        "target": "ruwan",
+        "move": "dolly_zoom",
+        "dutch": true
+      },
+      "fx": [
+        "impact",
+        "speed_lines"
+      ],
+      "fx_target": "ruwan",
+      "sfx": [
+        "boom"
+      ]
+    },
+    {
+      "arc": "conflict",
+      "location": "town_street",
+      "time": "overcast",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "මුළු බස් එකම කොස් කිරි. හැමෝම තරහින්."
+        },
+        {
+          "speaker": "kasun",
+          "text": "බහිනවා! දැන්ම බහිනවා!",
+          "mood": "furious, shouting"
+        }
+      ],
+      "actors": [
+        {
+          "id": "kasun",
+          "x": 1.0,
+          "z": 0.0,
+          "pose": "point",
+          "expr": "furious",
+          "face": "left"
+        },
+        {
+          "id": "ruwan",
+          "x": -1.0,
+          "z": 0.0,
+          "pose": "facepalm",
+          "expr": "worried",
+          "face": "right"
+        },
+        {
+          "id": "kamala",
+          "x": -2.5,
+          "z": -1.0,
+          "pose": "sit",
+          "expr": "neutral",
+          "face": "camera"
+        }
+      ],
+      "props": [],
+      "camera": {
+        "shot": "two_shot",
+        "target": "kasun",
+        "move": "whip",
+        "dutch": true
+      },
+      "fx": [
+        "anger"
+      ],
+      "fx_target": "kasun"
+    },
+    {
+      "arc": "comeback",
+      "location": "town_street",
+      "time": "overcast",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "හැබැයි කමලා නැන්දා bag එකෙන් පොල්තෙල් බෝතලයක් ගත්තා."
+        },
+        {
+          "speaker": "kamala",
+          "text": "කොස් කිරියට පොල්තෙල් තමයි බෙහෙත!",
+          "mood": "calm, wise and a little smug"
+        }
+      ],
+      "actors": [
+        {
+          "id": "kamala",
+          "x": 0.0,
+          "z": 0.0,
+          "pose": "hands_hips",
+          "expr": "smug",
+          "face": "camera"
+        }
+      ],
+      "props": [],
+      "camera": {
+        "shot": "low",
+        "target": "kamala",
+        "move": "push_in",
+        "dutch": false
+      },
+      "fx": [
+        "idea",
+        "sparkle"
+      ],
+      "fx_target": "kamala",
+      "sfx": [
+        "slide_up"
+      ]
+    },
+    {
+      "arc": "comeback",
+      "location": "town_street",
+      "time": "day",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "ඊට පස්සේ? මුළු බස් එකම කොස් කෑවා. වැඩියෙන්ම කෑවේ කන්ඩක්ටර්."
+        }
+      ],
+      "actors": [
+        {
+          "id": "kasun",
+          "x": 0.0,
+          "z": 0.0,
+          "pose": "celebrate",
+          "expr": "laugh",
+          "face": "camera"
+        },
+        {
+          "id": "kamala",
+          "x": -2.0,
+          "z": -1.0,
+          "pose": "sit",
+          "expr": "happy",
+          "face": "right"
+        },
+        {
+          "id": "ruwan",
+          "x": 2.0,
+          "z": -1.0,
+          "pose": "shrug",
+          "expr": "neutral",
+          "face": "left"
+        }
+      ],
+      "props": [],
+      "camera": {
+        "shot": "wide",
+        "target": "kasun",
+        "move": "orbit",
+        "dutch": false
+      },
+      "fx": [
+        "hearts"
+      ],
+      "fx_target": "kasun",
+      "sfx": [
+        "pop"
+      ]
+    },
+    {
+      "arc": "conflict",
+      "location": "town_street",
+      "time": "golden",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "ඒත් කොළඹදී බහිද්දී රුවන්ගේ අතේ තිබ්බේ හිස් ගෝනියක් විතරයි."
+        }
+      ],
+      "actors": [
+        {
+          "id": "ruwan",
+          "x": 0.0,
+          "z": 0.0,
+          "pose": "stand",
+          "expr": "sad",
+          "face": "camera"
+        }
+      ],
+      "props": [],
+      "camera": {
+        "shot": "closeup",
+        "target": "ruwan",
+        "move": "pull_out",
+        "dutch": false
+      },
+      "fx": [
+        "sweat"
+      ],
+      "fx_target": "ruwan",
+      "sfx": [
+        "slide_down"
+      ]
+    },
+    {
+      "arc": "comeback",
+      "location": "living_room",
+      "time": "night",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "හැබැයි ගෝනියේ පතුලේ කොස් ඇට තිහක්. කමලා නැන්දා එකතු කරලා."
+        },
+        {
+          "speaker": "amma",
+          "text": "අනේ පුතේ, මම ආසම කොස් ඇටවලට!",
+          "mood": "emotional, happy tears"
+        }
+      ],
+      "actors": [
+        {
+          "id": "amma",
+          "x": 1.0,
+          "z": 0.0,
+          "pose": "arms_up",
+          "expr": "cry",
+          "face": "left"
+        },
+        {
+          "id": "ruwan",
+          "x": -1.0,
+          "z": 0.0,
+          "pose": "stand",
+          "expr": "happy",
+          "face": "right"
+        }
+      ],
+      "props": [],
+      "camera": {
+        "shot": "two_shot",
+        "target": "amma",
+        "move": "push_in",
+        "dutch": false
+      },
+      "fx": [
+        "hearts"
+      ],
+      "fx_target": "amma",
+      "sfx": [
+        "sparkle"
+      ]
+    },
+    {
+      "arc": "payoff",
+      "location": "living_room",
+      "time": "night",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "ලබන අවුරුද්දේ රුවන් ගෙනිච්චේ කොස් ගෙඩි දෙකක්. එකක් අම්මට. අනික බස් එකට."
+        }
+      ],
+      "actors": [
+        {
+          "id": "ruwan",
+          "x": 0.0,
+          "z": 0.0,
+          "pose": "carry",
+          "expr": "neutral",
+          "face": "camera"
+        },
+        {
+          "id": "amma",
+          "x": 1.8,
+          "z": -1.0,
+          "pose": "celebrate",
+          "expr": "laugh",
+          "face": "left"
+        }
+      ],
+      "props": [],
+      "camera": {
+        "shot": "wide",
+        "target": "ruwan",
+        "move": "crane_down",
+        "dutch": false
+      },
+      "fx": [
+        "sparkle"
+      ],
+      "fx_target": "ruwan"
+    }
+  ]
+}

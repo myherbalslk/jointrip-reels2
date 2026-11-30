@@ -78,5 +78,77 @@
       "2026-11-30"
     ],
     "name_si": "සීයා"
+  },
+  "ruwan": {
+    "name": "Ruwan",
+    "name_si": "රුවන්",
+    "look": {
+      "shirt": "#00b894",
+      "pants": "#636e72",
+      "bottom": "pants",
+      "hair": "short",
+      "hairColor": "#2d3436",
+      "facial": "stubble",
+      "height": 1.05,
+      "build": 0.95
+    },
+    "voice": "male",
+    "personality": "soft-hearted, stubborn about doing things for his amma, deadpan even in chaos",
+    "catchphrase": "මේක අම්මට.",
+    "role": "village son working in Colombo",
+    "relationships": "Amma's only son",
+    "first_episode": "2026-11-30",
+    "appearances": [
+      "2026-11-30"
+    ]
+  },
+  "kamala": {
+    "name": "Kamala Nanda",
+    "name_si": "කමලා නැන්දා",
+    "look": {
+      "shirt": "#6c5ce7",
+      "pants": "#2d3436",
+      "bottom": "dress",
+      "hair": "bun",
+      "hairColor": "#b2bec3",
+      "glasses": true,
+      "pattern": "floral",
+      "pattern2": "#ffeaa7",
+      "build": 1.1,
+      "height": 0.9
+    },
+    "voice": "old_female",
+    "personality": "calm, practical village aunty who always carries exactly what is needed",
+    "catchphrase": "කලබල වෙන්න එපා, මගේ bag එකේ තියෙනවා.",
+    "role": "bus passenger with a bag full of solutions",
+    "relationships": "a stranger on the bus",
+    "first_episode": "2026-11-30",
+    "appearances": [
+      "2026-11-30"
+    ]
+  },
+  "amma": {
+    "name": "Amma",
+    "name_si": "අම්මා",
+    "look": {
+      "shirt": "#fdcb6e",
+      "pants": "#2d3436",
+      "bottom": "dress",
+      "hair": "bun",
+      "hairColor": "#636e72",
+      "pattern": "dots",
+      "pattern2": "#e17055",
+      "build": 1.05,
+      "height": 0.9
+    },
+    "voice": "old_female",
+    "personality": "warm, emotional, loves simple village food more than anything",
+    "catchphrase": "අනේ මගේ පුතා!",
+    "role": "Ruwan's mother",
+    "relationships": "Ruwan's mother",
+    "first_episode": "2026-11-30",
+    "appearances": [
+      "2026-11-30"
+    ]
   }
 }
