@@ -45,6 +45,8 @@ def clamp(v, lo, hi, default):
 def fix(story: dict) -> list[str]:
     probs: list[str] = []
     story["version"] = 2
+    if story.get("captions") not in ("word", "line", "off"):
+        story["captions"] = "word"
     for k in ("title_si", "description"):
         story.setdefault(k, "")
     # long-term memory: known characters keep their saved design, new ones are registered
@@ -77,8 +79,9 @@ def fix(story: dict) -> list[str]:
             b["location"] = "country_road"
         if b.get("time") not in TIMES:
             b["time"] = "night" if b["location"] == "campfire" else "day"
-        if b.get("arc") not in ARCS:
-            b["arc"] = "rising"
+        if b.get("arc") not in ARCS:  # optional for hand-written scripts: first = hook, last = payoff
+            n_beats = len(story.get("beats") or [])
+            b["arc"] = "hook" if i == 0 else "payoff" if i == n_beats - 1 else "rising"
         actors, seen = [], set()
         for a in b.get("actors") or []:
             if a.get("id") not in cast or a["id"] in seen:
@@ -110,6 +113,8 @@ def fix(story: dict) -> list[str]:
             item = {"speaker": sp, "text": text}
             if ln.get("mood"):
                 item["mood"] = str(ln["mood"])[:60]
+            if ln.get("caption"):
+                item["caption"] = str(ln["caption"])[:140]
             lines.append(item)
         if not lines:
             probs.append(f"beat {i}: no lines – dropped")
@@ -136,6 +141,8 @@ def fix(story: dict) -> list[str]:
             cam.pop("target", None)
         b["camera"] = cam
         b["fx"] = [f for f in (b.get("fx") or []) if f in FX][:3]
+        if b.get("text_overlay"):
+            b["text_overlay"] = str(b["text_overlay"])[:80]
         if b.get("fx_target") not in seen:
             b.pop("fx_target", None)
         beats.append(b)

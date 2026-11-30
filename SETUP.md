@@ -1,28 +1,19 @@
 # JoinTrip Reels – setup guide (about 1–2 hours, one time)
 
-Everything runs free on **GitHub Actions**.
-
-**Daily flow with your approval:**
-```
-8:31 AM  Claude (Opus) writes the Sinhala script → sent to Telegram with [✅ Approve] [🔄 New story]
-any time  you reply with feedback → Claude rewrites it and saves your taste as rules (prompts/learned_feedback.md)
-          you press ✅ → the video is generated and posted (~30 min)
-```
-Telegram is checked every 10 minutes (Approval watcher). Approved scripts are kept in `content/approved/` as examples.
-Everything you ever said is logged in `content/feedback_log.json`.
-
-Details of the video run:
+Everything runs free on **GitHub Actions**. **You write the scripts; the bot makes the reels.**
 
 ```
-5:15 PM SL ─► Telegram inbox (your ideas / commands)
-           ─► analytics from YouTube + Facebook + TikTok
-           ─► Claude (your Pro plan) writes a new conflict-arc story using what worked best
-           ─► Sinhala narrator + character voices (free), sound effects, music, -14 LUFS mix
-           ─► 3D render split over 4 parallel jobs (~8–15 min)
-           ─► upload: YouTube Shorts + Facebook Reels + TikTok (≈ 6 PM)
-           ─► video + links + caption sent to your Telegram
-8:30 AM SL  ─► daily analytics report to Telegram
+1. Write a reel script as JSON  → guide: docs/REEL_JSON_GUIDE.md · examples: templates/ (or send /template to the bot)
+2. Send it to your Telegram bot (.json file or pasted text)
+3. Bot checks it (within ~5 min)  → "✅ Script OK"  [🎬 Generate reel] [🗑 Cancel]
+4. 🎬 → ~25–35 min → the video arrives in Telegram  [📘 Upload to Facebook] [🌍 Upload everywhere] [🔁 Again] [🗑 Discard]
+5. 📘 → uploaded to your Facebook Page, links sent back to Telegram
 ```
+Bot commands: /template · /characters (saved characters) · /status (recent reels) · /help
+New characters you define are saved automatically – reuse them later with `"id": {}`.
+
+Workflows: **Telegram bot** (every 5 min), **Daily reel** (renders when you press 🎬), **Publish reel** (uploads when you press 📘/🌍),
+**Daily analytics report** (8:30 AM), **Voice lab** (manual).
 
 All keys go to: **GitHub repo → Settings → Secrets and variables → Actions → New repository secret**.
 Do the steps in this order. Each platform is optional: if its secrets are missing it is simply skipped.

@@ -43,7 +43,9 @@ export interface BeatProp {
 
 export interface Line {
   speaker: string; // 'narrator' or a cast id
-  text: string;
+  text: string; // what the voice says
+  caption?: string; // optional custom on-screen caption for this line (instead of the spoken words)
+  mood?: string;
 }
 
 export interface Beat {
@@ -56,6 +58,7 @@ export interface Beat {
   camera?: { shot?: ShotType; target?: string; move?: Move; dutch?: boolean };
   fx?: Fx[];
   fx_target?: string;
+  text_overlay?: string; // big text on top of the screen during this scene (e.g. "POV: ...")
   sfx?: string[];
 }
 
@@ -71,6 +74,7 @@ export interface StoryV2 {
   hashtags?: string[];
   cast: Record<string, CastMember>;
   beats: Beat[];
+  captions?: 'word' | 'line' | 'off'; // caption style (default word = one word at a time)
 }
 
 export interface Word {
@@ -87,6 +91,7 @@ export interface TimedLineV2 {
   start: number;
   end: number;
   words: Word[];
+  caption?: string;
 }
 
 export interface TimelineV2 {

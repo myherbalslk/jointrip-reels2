@@ -1,0 +1,20 @@
+{
+  "title_si": "මගේ පළවෙනි reel එක",
+  "cast": {
+    "kasun": {}
+  },
+  "beats": [
+    {
+      "location": "beach",
+      "lines": [{ "speaker": "narrator", "text": "කසුන් හිතුවේ මුහුදට පැනලා ලොකු photo එකක් ගන්න." }],
+      "actors": [{ "id": "kasun", "x": 0, "pose": "phone", "expr": "happy" }]
+    },
+    {
+      "location": "beach",
+      "lines": [{ "speaker": "kasun", "text": "අම්මෝ! රැල්ල!", "mood": "shocked" }],
+      "actors": [{ "id": "kasun", "x": 0, "pose": "scared", "expr": "shock" }],
+      "camera": { "shot": "closeup", "move": "dolly_zoom" },
+      "fx": ["exclaim"]
+    }
+  ]
+}

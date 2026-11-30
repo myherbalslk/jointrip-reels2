@@ -364,6 +364,9 @@ def main():
     args = ap.parse_args()
     sp = pathlib.Path(args.story)
     story = read_json(sp)
+    global NARRATOR_VOICE
+    if story.get("voice") in GEMINI_NAMES:  # per-reel narrator voice override
+        NARRATOR_VOICE = story["voice"]
     if RUN_PUBLIC.exists():
         shutil.rmtree(RUN_PUBLIC)
     work = RUN_PUBLIC / "clips"
@@ -461,7 +464,10 @@ def main():
                 ws = [{"text": w["text"], "start": round(t + w["start"], 3), "end": round(t + w["end"], 3)} for w in words]
             else:
                 ws = [{**w, "start": round(w["start"], 3), "end": round(w["end"], 3)} for w in split_words(line["text"], t + 0.08, t + d - 0.08)]
-            lines_t.append({"beat": bi, "line": li, "speaker": spk, "text": line["text"], "start": round(t, 3), "end": round(t + d, 3), "words": ws})
+            entry = {"beat": bi, "line": li, "speaker": spk, "text": line["text"], "start": round(t, 3), "end": round(t + d, 3), "words": ws}
+            if line.get("caption"):
+                entry["caption"] = line["caption"]
+            lines_t.append(entry)
             pieces.append(wav)
             t += d
             pieces.append(silence(GAP))
@@ -500,6 +506,8 @@ def main():
         idx += 1
     music = None
     mode = env("MUSIC", "generated")  # generated (arc-aware, unique per video) | library (assets/music) | none
+    if story.get("music") in ("none", "library", "generated"):
+        mode = story["music"]
     tracks = [p for p in (ROOT / "assets" / "music").glob("*") if p.suffix.lower() in {".mp3", ".m4a", ".wav", ".ogg"}]
     music_gain = 0.22
     if mode == "library" and tracks:

@@ -126,8 +126,34 @@ function glyphMat(g: string) {
 }
 
 // ------------------------------------------------------------------ captions (one word at a time)
-const Caption: React.FC<{ line: TimedLineV2 | undefined; t: number }> = ({ line, t }) => {
-  if (!line) return null;
+const BlockCaption: React.FC<{ text: string; t0: number; t: number }> = ({ text, t0, t }) => {
+  const s = interpolate((t - t0) * 30, [0, 4], [0.9, 1], { extrapolateRight: 'clamp' });
+  return (
+    <div style={{ position: 'absolute', left: 60, right: 60, top: '68%', textAlign: 'center' }}>
+      <span
+        style={{
+          fontFamily: FONT,
+          fontWeight: 700,
+          fontSize: 66,
+          color: '#ffffff',
+          WebkitTextStroke: '10px #000',
+          paintOrder: 'stroke fill',
+          display: 'inline-block',
+          transform: `scale(${s})`,
+          textShadow: '0 6px 12px rgba(0,0,0,0.35)',
+          lineHeight: 1.35,
+        }}
+      >
+        {text}
+      </span>
+    </div>
+  );
+};
+
+const Caption: React.FC<{ line: TimedLineV2 | undefined; t: number; mode?: string }> = ({ line, t, mode = 'word' }) => {
+  if (!line || mode === 'off') return null;
+  if (line.caption) return <BlockCaption text={line.caption} t0={line.start} t={t} />;
+  if (mode === 'line') return <BlockCaption text={line.text} t0={line.start} t={t} />;
   const w = line.words.find((x) => t >= x.start && t < x.end + 0.08) ?? null;
   if (!w) return null;
   const local = (t - w.start) * 30;
@@ -326,7 +352,27 @@ export const ReelV2: React.FC<ReelV2Props> = ({ story, timeline, watermark }) =>
       {fx.has('speed_lines') && <SpeedLines t={t} />}
       {impactOn && sinceImpact >= 0 && sinceImpact < 0.3 && <Impact k={sinceImpact / 0.3} />}
       <AbsoluteFill style={{ backgroundColor: '#fff', opacity: flash }} />
-      <Caption line={capLine} t={t} />
+      <Caption line={capLine} t={t} mode={story.captions} />
+      {beat.text_overlay ? (
+        <div style={{ position: 'absolute', top: 230, left: 50, right: 50, textAlign: 'center', opacity: interpolate(secs, [0, 0.2], [0, 1], { extrapolateRight: 'clamp' }) }}>
+          <span
+            style={{
+              fontFamily: FONT,
+              fontWeight: 700,
+              fontSize: 74,
+              lineHeight: 1.4,
+              background: '#ffdd00',
+              color: '#111',
+              padding: '10px 26px',
+              borderRadius: 18,
+              boxDecorationBreak: 'clone',
+              WebkitBoxDecorationBreak: 'clone',
+            }}
+          >
+            {beat.text_overlay}
+          </span>
+        </div>
+      ) : null}
       {watermark ? (
         <div style={{ position: 'absolute', bottom: 150, right: 44, fontFamily: FONT, fontWeight: 700, fontSize: 30, color: 'rgba(255,255,255,0.75)', textShadow: '0 2px 6px rgba(0,0,0,0.6)' }}>
           {watermark}

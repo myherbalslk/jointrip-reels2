@@ -1,0 +1,97 @@
+{
+  "title_si": "රුපියල් 500ට ඇල්ල ගිය නුවන් 😂",
+  "description": "පන්සීයේ deal එකෙන් නුවන්ට හම්බුණේ trip එකක් විතරක් නෙවෙයි! ඔයා නම් මේ ad එක විශ්වාස කරනවද?",
+  "hashtags": ["#SriLanka", "#සිංහල", "#Ella", "#storytime", "#funny"],
+  "captions": "word",
+  "music": "generated",
+  "voice": "Algenib",
+
+  "cast": {
+    "nuwan": {
+      "name": "Nuwan",
+      "name_si": "නුවන්",
+      "voice": "male",
+      "personality": "over-confident bargain hunter",
+      "look": { "shirt": "#27ae60", "pants": "#34495e", "hair": "short", "backpack": "#e67e22" }
+    },
+    "mama": {
+      "name": "Lorry Mama",
+      "name_si": "ලොරි මාමා",
+      "voice": "old_male",
+      "personality": "kind lorry driver",
+      "look": { "shirt": "#ffffff", "pants": "#6d4c41", "bottom": "sarong", "facial": "mustache", "hair": "short", "hairColor": "#555555", "build": 1.2 }
+    },
+    "kasun": {}
+  },
+
+  "beats": [
+    {
+      "arc": "hook",
+      "location": "town_street",
+      "time": "day",
+      "text_overlay": "රුපියල් 500ට ඇල්ල? 🤔",
+      "lines": [
+        { "speaker": "narrator", "text": "රුපියල් පන්සීයට ඇල්ල යන්න පුළුවන් කියලා ad එකක් දැකපු නුවන්, අන්තිමට ඇල්ල ගියේ ගොන් කරත්තයකින්." }
+      ],
+      "actors": [{ "id": "nuwan", "x": 0, "pose": "phone", "expr": "happy" }],
+      "camera": { "shot": "medium", "move": "push_in" },
+      "fx": ["money"],
+      "sfx": ["boom"]
+    },
+    {
+      "arc": "rising",
+      "location": "town_street",
+      "time": "day",
+      "lines": [
+        { "speaker": "narrator", "text": "යාළුවෝ නම් බඩ අල්ලගෙන හිනා වුණා." },
+        { "speaker": "kasun", "text": "මචං, පන්සීයට බස් එකේ සීට් එකක්වත් නෑ!", "mood": "laughing loudly" },
+        { "speaker": "nuwan", "text": "බලාගෙන ඉන්න.", "mood": "proud and smug", "caption": "බලාගෙන ඉන්න 😏" }
+      ],
+      "actors": [
+        { "id": "kasun", "x": -1.1, "pose": "point", "expr": "laugh", "face": "right" },
+        { "id": "nuwan", "x": 1.0, "pose": "hands_hips", "expr": "smug", "face": "left" }
+      ],
+      "camera": { "shot": "two_shot", "move": "push_in" }
+    },
+    {
+      "arc": "conflict",
+      "location": "country_road",
+      "time": "day",
+      "lines": [
+        { "speaker": "narrator", "text": "පාන්දර හතරට ආවේ van එකක් නෙවෙයි. ළූණු පටවපු ලොරියක්. පැය හයක් ළූණු ගෝනි මැද්දේ." }
+      ],
+      "actors": [{ "id": "nuwan", "x": -1.5, "pose": "facepalm", "expr": "cry" }],
+      "props": [{ "model": "truck", "x": 1.5, "motion": "drive_right" }],
+      "camera": { "shot": "wide", "move": "pan_right", "dutch": true },
+      "fx": ["sweat"],
+      "sfx": ["scratch"]
+    },
+    {
+      "arc": "comeback",
+      "location": "village",
+      "time": "golden",
+      "lines": [
+        { "speaker": "mama", "text": "පුතේ, අපේ ගෙදරින් බත් කටක් කාලා යමු.", "mood": "warm and kind" }
+      ],
+      "actors": [
+        { "id": "mama", "x": 0.9, "pose": "wave", "expr": "happy", "face": "left" },
+        { "id": "nuwan", "x": -0.9, "pose": "stand", "expr": "neutral", "face": "right" }
+      ],
+      "camera": { "shot": "closeup", "target": "mama", "move": "push_in" }
+    },
+    {
+      "arc": "payoff",
+      "location": "mountain_top",
+      "time": "golden",
+      "lines": [
+        { "speaker": "narrator", "text": "ඉතින් නුවන් ඇල්ල ගියා. ගොන් කරත්තයකින්. ඒත් ජීවිතේ ලස්සනම trip එක ඒක." }
+      ],
+      "actors": [
+        { "id": "nuwan", "x": -0.8, "pose": "arms_up", "expr": "happy" },
+        { "id": "mama", "x": 0.9, "pose": "hands_hips", "expr": "smug" }
+      ],
+      "camera": { "shot": "wide", "move": "crane_down" },
+      "fx": ["sparkle"]
+    }
+  ]
+}

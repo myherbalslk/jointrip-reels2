@@ -6,7 +6,7 @@ a fast Sinhala narrator, synthesized sound effects. Stories follow the conflict 
 (hook → rising action → conflict → comeback → payoff). Written by Claude, posted to YouTube Shorts /
 Facebook Reels / TikTok, daily analytics in Telegram, and each new video is planned from previous analytics.
 
-👉 **Start here: [SETUP.md](SETUP.md)**
+👉 **Start here: [SETUP.md](SETUP.md)** · Script format: **[docs/REEL_JSON_GUIDE.md](docs/REEL_JSON_GUIDE.md)**
 
 | Folder | What |
 |---|---|

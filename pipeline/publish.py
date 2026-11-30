@@ -203,7 +203,10 @@ def main(day: str) -> None:
         return
 
     results, errors = {}, {}
+    wanted = env("PLATFORMS", "all").lower()
     for name, fn in (("youtube", publish_youtube), ("facebook", publish_facebook), ("tiktok", publish_tiktok)):
+        if wanted != "all" and name not in wanted.split(","):
+            continue
         try:
             res = fn(video, story)
             if res:
