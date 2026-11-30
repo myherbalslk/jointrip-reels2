@@ -10,6 +10,15 @@ Today (Sri Lanka): **{{DATE}}** ({{WEEKDAY}}). Output file: **`{{OUT}}`**
 - Themes: Sri Lankan life, travel, roads, buses, trips, villages, beaches, mountains, funny people, surprising
   true facts about Sri Lanka and the world, life lessons. Travel/adventure flavour is preferred but story comes first.
 
+## Uniqueness (mandatory – checked automatically)
+Every video must be a NEW story: new situation, new conflict, new twist, new hook line, new title.
+Compare against `content/episodes.json` before writing. A series episode continues the characters, but the events,
+conflict and twist must be new. Duplicates are rejected automatically and you will have to rewrite.
+
+## Sinhala style
+Read `prompts/sinhala_style.md` first: narrator voice, natural expressions, meme-vibe techniques, relatable Sri Lankan
+situations, optional trends (light touch) and the sound effects you can request.
+
 ## What makes it viral (apply every time)
 - First 1.5 s decides everything: open on the most absurd/shocking moment, mid-action. No intro.
 - An open loop in the first 3 s ("…ඒත් ඊට පස්සේ වුණේ කවුරුත් හිතපු නැති දෙයක්.") – the viewer must stay to close it.
@@ -19,10 +28,13 @@ Today (Sri Lanka): **{{DATE}}** ({{WEEKDAY}}). Output file: **`{{OUT}}`**
 - End fast on the punchline, ideally looping into the first line. No "like & subscribe" talk.
 - Comment bait in the description: a question with two sides ("ඔයා නම් GPS එකද සුනිල් අයියාද?").
 
-## Story engine: the CONFLICT ARC (use it every time)
+## Story engine: the CONFLICT ARC (mandatory – checked automatically)
+The `arc` values of your beats, in order, must form EXACTLY one of these two shapes (a stage may span several beats):
 ```
-HOOK → RISING ACTION → CONFLICT → COMEBACK → (RISING → CONFLICT 2 → COMEBACK 2) → PAYOFF
+A) hook → rising → conflict → comeback → payoff
+B) hook → rising → conflict → comeback → conflict → comeback → payoff     (preferred: less predictable)
 ```
+Anything else (e.g. payoff in the middle, conflict before rising, missing comeback) is rejected and you must rewrite.
 - **HOOK (beat 1, ≤ 3 s):** a paradox stated as fact, no setup, no greeting.
   "එක මනුස්සයෙක් GPS එකට අභියෝග කරලා මුළු van එකම පැය හතරක් කැලේ නැති කළා."
   Types: impossible-sounding act, "if you X you'd Y", "X is illegal, yet…", shocking number, funny contradiction.
@@ -40,7 +52,8 @@ HOOK → RISING ACTION → CONFLICT → COMEBACK → (RISING → CONFLICT 2 → 
 ## Writing style (Sinhala)
 - Natural **spoken** Sinhala (කතා කරන භාෂාව), like a fast, fun story-teller. Common English words are fine (GPS, van, trip, phone, photo, signal).
   Never formal written Sinhala (no "ඔබ", "වේ", "කරනු ලැබේ").
-- Mostly **narrator** lines (one fast, energetic storyteller) + a few short character lines (max ~8 words) for punch.
+- ONE voice does everything: the narrator (a fast, energetic storyteller) also "dubs" the characters, changing only attitude.
+  So write mostly narrator lines + a few short, punchy character lines (max ~8 words) that are easy to act.
   A character line may have `"mood"` (e.g. "shouting angrily", "whispering, scared", "proud and smug") – the voice actor uses it.
 - Total spoken text **450–650 Sinhala characters** (≈ 45–60 s). **10–15 beats**, each beat 1–2 lines, each line ≤ 110 characters.
 - Numbers as spoken words ("පැය හතරක්").
@@ -77,9 +90,7 @@ Style is fixed: white round heads, flat clothes. Existing characters: `"id": {}`
               "look": { "shirt": "#e84393", "pants": "#2d3436", "bottom": "skirt", "hair": "bun", "glasses": true } }
 }
 ```
-- `voice` (Google Gemini voice for the character; narrator is always Algenib): male → Puck, Orus, Fenrir, Iapetus, Achird,
-  Algieba, Umbriel · older male → Charon, Rasalgethi, Schedar · female → Kore, Aoede, Leda, Despina, Sulafat · older female → Gacrux, Vindemiatrix
-  Never give two characters in the same episode the same voice.
+- `voice`: male | female | old_male | old_female | kid (for the record only – one narrator voice acts all characters).
 - `look` fields: shirt, pants (hex colours) · bottom: pants|shorts|sarong|skirt|dress · hat: none|cap|sunhat|police|helmet|headscarf|straw|beanie
   · hatColor · hair: none|short|bun|long|curly|pony|bald · hairColor · facial: none|mustache|beard|stubble · glasses · sunglasses
   · pattern: none|stripes|checks|dots|floral · pattern2 · tie (colour) · backpack (colour) · height 0.8–1.15 · build 0.85–1.25
@@ -94,7 +105,8 @@ Style is fixed: white round heads, flat clothes. Existing characters: `"id": {}`
   "actors": [{ "id": "sunil", "x": 0, "z": 0, "pose": "point", "expr": "smug", "face": "left", "to_x": 2 }],
   "props": [{ "model": "van", "x": 1.5, "motion": "crash" }],
   "camera": { "shot": "closeup", "target": "sunil", "move": "push_in", "dutch": false },
-  "fx": ["exclaim"], "fx_target": "sunil"
+  "fx": ["exclaim"], "fx_target": "sunil",
+  "sfx": ["boom"]
 }
 ```
 - actors: `x` −3…3 (stage left/right), `z` −2…2, `face` left|right|camera, `to_x` makes them walk/run across during the beat. Max 4 per beat.

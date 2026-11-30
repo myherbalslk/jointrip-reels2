@@ -10,7 +10,7 @@
       "facial": "mustache",
       "build": 1.2
     },
-    "voice": "Algieba",
+    "voice": "old_male",
     "personality": "proud van driver, 30 years on the road, refuses GPS, stubborn but lovable",
     "catchphrase": "පාරවල් මගේ ඔලුවේ!",
     "role": "driver",
@@ -28,7 +28,7 @@
       "backpack": "#e67e22",
       "glasses": true
     },
-    "voice": "Kore",
+    "voice": "female",
     "personality": "careful planner, always checks the phone, worried but brave",
     "catchphrase": "අයියා, GPS එක දාමුද?",
     "role": "traveller",
@@ -46,7 +46,7 @@
       "hatColor": "#e74c3c",
       "hair": "short"
     },
-    "voice": "Puck",
+    "voice": "male",
     "personality": "hot-headed young traveller, loud, funny overreactions",
     "catchphrase": "ඔලුවේ map එක දැන් කොහෙද?",
     "role": "traveller",
@@ -66,7 +66,7 @@
       "hairColor": "#dddddd",
       "build": 0.9
     },
-    "voice": "Charon",
+    "voice": "old_male",
     "personality": "wise old village grandpa, calm, knows secret shortcuts, has an old tractor",
     "catchphrase": "පුතේ, කලබල වෙන්න එපා",
     "role": "helper",

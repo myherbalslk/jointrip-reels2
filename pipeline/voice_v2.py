@@ -40,8 +40,11 @@ NARRATOR_STYLE = ("Read this Sinhala story aloud like an energetic, warm Sri Lan
 
 
 def character_style(name: str, personality: str, mood: str) -> str:
-    return (f"You are a Sri Lankan voice actor playing {name}" + (f" ({personality})" if personality else "") +
-            f". Say this short Sinhala line naturally in colloquial Sri Lankan Sinhala, {mood}, with real emotion:")
+    # ONE dubbing artist voices every character (same voice, different acting)
+    return ("You are the same energetic Sri Lankan storyteller, now dubbing a character in your own voice. "
+            f"Act as {name}" + (f" ({personality})" if personality else "") +
+            f": change your tone, energy and attitude to fit the character – {mood} – but keep your own voice. "
+            "Natural colloquial Sri Lankan Sinhala, real emotion, exactly these words:")
 
 
 def gemini_line(text: str, voice: str, style: str, wav: pathlib.Path) -> bool:
@@ -95,7 +98,7 @@ def gemini_line(text: str, voice: str, style: str, wav: pathlib.Path) -> bool:
 
 # Microsoft edge-tts voices (fallback if Gemini is unavailable)
 VOICE = {
-    "narrator": ("si-LK-SameeraNeural", "+0Hz", "+12%"),
+    "narrator": ("si-LK-SameeraNeural", "+0Hz", "+6%"),
     "male": ("si-LK-SameeraNeural", "+12Hz", "+10%"),
     "old_male": ("si-LK-SameeraNeural", "-14Hz", "+0%"),
     "female": ("si-LK-ThiliniNeural", "+6Hz", "+10%"),
@@ -117,6 +120,13 @@ SFX_RECIPES = {
     "tick": "sine=f=2400:d=0.03,afade=t=out:d=0.03,volume=0.5",
     "riser": "anoisesrc=d=1.2:c=white:a=0.4,highpass=f=1200,afade=t=in:d=1.1,afade=t=out:st=1.1:d=0.1,volume=0.5",
     "thud": "sine=f=90:d=0.25,afade=t=out:d=0.25,volume=1.6",
+    # meme-style
+    "boom": "aevalsrc='sin(2*PI*(38+60*exp(-6*t))*t)*exp(-2.2*t)':d=1.4:s=44100,volume=2.4,alimiter=limit=0.9",
+    "scratch": "anoisesrc=d=0.45:c=white:a=0.8,bandpass=f=1800:w=1400,vibrato=f=9:d=0.9,afade=t=out:st=0.25:d=0.2,volume=0.9",
+    "slide_down": "aevalsrc='sin(2*PI*(1400-1100*t/0.8)*t)':d=0.8:s=44100,afade=t=out:st=0.6:d=0.2,volume=0.35",
+    "slide_up": "aevalsrc='sin(2*PI*(300+900*t/0.6)*t)':d=0.6:s=44100,afade=t=out:st=0.45:d=0.15,volume=0.35",
+    "drumroll": "anoisesrc=d=1.0:c=pink:a=0.6,tremolo=f=22:d=0.9,lowpass=f=3000,afade=t=in:d=0.8,volume=0.6",
+    "sparkle": "aevalsrc='0.3*sin(2*PI*2093*t)*exp(-6*t)+0.3*sin(2*PI*2637*(t-0.08))*exp(-6*(t-0.08))*gt(t,0.08)+0.3*sin(2*PI*3136*(t-0.16))*exp(-6*(t-0.16))*gt(t,0.16)':d=0.9:s=44100",
 }
 FX_SFX = {"impact": "impact", "exclaim": "pop", "question": "boing", "idea": "ding", "sparkle": "ding", "anger": "pop", "money": "ding", "hearts": "pop", "speed_lines": "whoosh", "flash": "whoosh"}
 
@@ -211,17 +221,27 @@ def main():
         return f
 
     prev_loc = None
+    prev_arc = None
     for bi, beat in enumerate(story["beats"]):
         b_start = t
         if prev_loc is not None and beat["location"] != prev_loc:
             sfx_events.append({"name": "whoosh", "at": max(0, t - 0.15)})
         prev_loc = beat["location"]
+        arc = beat.get("arc", "rising")
+        if arc != prev_arc:  # sound design follows the story arc
+            if arc == "conflict":
+                sfx_events.append({"name": "scratch" if (bi % 2) else "boom", "at": t})
+            elif arc == "comeback":
+                sfx_events.append({"name": "slide_up", "at": t})
+            elif arc == "payoff":
+                sfx_events.append({"name": "sparkle", "at": t + 0.05})
+        prev_arc = arc
         for li, line in enumerate(beat["lines"]):
             spk = line["speaker"]
             vkey = "narrator" if spk == "narrator" else cast.get(spk, {}).get("voice", "male")
             if vkey in GEMINI_NAMES:  # cast member names a Gemini voice directly -> map to a Microsoft fallback
                 vkey = "female" if vkey in {"Kore", "Aoede", "Leda", "Zephyr", "Despina", "Erinome", "Laomedeia", "Achernar", "Pulcherrima", "Vindemiatrix", "Sulafat", "Callirrhoe", "Autonoe", "Gacrux"} else "male"
-            voice = VOICE.get(vkey, VOICE["male"])
+            voice = VOICE["narrator"] if env("SINGLE_VOICE", "true") == "true" else VOICE.get(vkey, VOICE["male"])
             raw = work / f"l{n:03d}.mp3"
             wav = work / f"l{n:03d}.wav"
             n += 1
@@ -229,9 +249,9 @@ def main():
             member = cast.get(spk, {})
             done = False
             if args.engine == "gemini":
-                gv = member.get("voice") if member.get("voice") in GEMINI_NAMES else GEMINI_VOICE.get(vkey, "Puck")
+                gv = NARRATOR_VOICE  # single voice for everything (owner's choice), characters are acted
                 if spk == "narrator":
-                    gv, style = NARRATOR_VOICE, NARRATOR_STYLE
+                    style = NARRATOR_STYLE
                 else:
                     style = character_style(member.get("name", spk), member.get("personality", ""), line.get("mood", "expressive"))
                 done = gemini_line(line["text"], gv, style, wav)
@@ -286,11 +306,20 @@ def main():
         labels.append(f"[s{idx}]")
         idx += 1
     music = None
+    mode = env("MUSIC", "generated")  # generated (arc-aware, unique per video) | library (assets/music) | none
     tracks = [p for p in (ROOT / "assets" / "music").glob("*") if p.suffix.lower() in {".mp3", ".m4a", ".wav", ".ogg"}]
-    if tracks:
+    music_gain = 0.22
+    if mode == "library" and tracks:
         music = random.choice(tracks)
+    elif mode != "none":
+        from music import build_music
+
+        arcs = [{"arc": story["beats"][b["index"]].get("arc", "rising"), "start": b["start"], "end": b["end"]} for b in beats_t]
+        music = build_music(arcs, story.get("date", "") + story.get("title_si", ""), work / "music.wav", t)
+        music_gain = float(env("MUSIC_GAIN", "0.55"))
+    if music:
         inputs += ["-stream_loop", "-1", "-i", str(music)]
-        filters.append(f"[{idx}:a]aformat=channel_layouts=mono,volume=0.22,atrim=0:{t:.3f}[m0]")
+        filters.append(f"[{idx}:a]aformat=channel_layouts=mono,volume={music_gain},atrim=0:{t:.3f}[m0]")
         filters.append("[v]asplit=2[v][vsc]")
         filters.append("[m0][vsc]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=300[m]")
         labels.append("[m]")
@@ -300,7 +329,7 @@ def main():
     sh("ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(filters), "-map", "[out]", "-t", f"{t:.3f}", "-ar", SR, "-c:a", "libmp3lame", "-b:a", "192k", mix)
     shutil.rmtree(work)
 
-    timeline = {"audio": "run/mix.mp3", "music": music.name if music else None, "sfx": sfx_events, "duration": round(t, 3), "beats": beats_t, "lines": lines_t}
+    timeline = {"audio": "run/mix.mp3", "music": (music.name if music else None), "sfx": sfx_events, "duration": round(t, 3), "beats": beats_t, "lines": lines_t}
     write_json(sp.parent / "timeline.json", timeline)
     write_json(OUT / "props.json", {"story": story, "timeline": timeline, "watermark": env("WATERMARK", "JoinTrip.lk")})
     log(f"[voice] engine={args.engine} narrator={NARRATOR_VOICE} model={GEMINI_MODEL}: {t:.1f}s, {len(lines_t)} lines, {len(sfx_events)} sfx, music={bool(music)}")
