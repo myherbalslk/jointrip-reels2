@@ -33,9 +33,10 @@ jobs:
       - name: Gemini voices + AI listening test
         run: python pipeline/voice_lab.py
       - name: Microsoft voices (optional)
-        if: inputs.quick
+        if: always() && inputs.quick
         run: python pipeline/voice_samples.py
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: voice-samples
           path: |

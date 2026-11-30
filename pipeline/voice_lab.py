@@ -55,10 +55,16 @@ VOICES = [
 ]
 
 
-def call(model: str, body: dict, timeout=240) -> dict | None:
+def call(model: str, body: dict, timeout=(20, 300)) -> dict | None:
     for attempt in range(5):
-        r = requests.post(f"{API}/models/{model}:generateContent", params={"key": KEY}, json=body, timeout=timeout)
-        if r.status_code in (429, 500, 503):
+        try:
+            r = requests.post(f"{API}/models/{model}:generateContent", params={"key": KEY}, json=body, timeout=timeout)
+        except requests.RequestException as e:  # timeouts / dropped connections -> retry
+            wait = 10 + attempt * 15
+            log(f"[{model}] network error ({type(e).__name__}), retry in {wait}s")
+            time.sleep(wait)
+            continue
+        if r.status_code in (429, 500, 502, 503, 504):
             wait = 15 + attempt * 20
             log(f"[{model}] {r.status_code}, retry in {wait}s")
             time.sleep(wait)
@@ -166,10 +172,13 @@ def send_audio(path: pathlib.Path, caption: str):
     token, chat = env("TELEGRAM_BOT_TOKEN"), env("TELEGRAM_CHAT_ID")
     if not (token and chat):
         return
-    with open(path, "rb") as f:
+    try:
+      with open(path, "rb") as f:
         requests.post(f"https://api.telegram.org/bot{token}/sendAudio",
                       data={"chat_id": chat, "caption": caption[:1000], "title": path.stem, "performer": "Voice lab"},
                       files={"audio": (path.name, f, "audio/mpeg")}, timeout=120)
+    except requests.RequestException as e:
+        log(f"[telegram] {path.name} not sent: {e}")
 
 
 def main():
@@ -182,15 +191,20 @@ def main():
     for voice, desc in VOICES:
         for vk, text in variants.items():
             mp3 = OUT / f"{voice}_{vk}.mp3"
-            if not tts(tts_model, voice, text, mp3):
+            try:
+                if not tts(tts_model, voice, text, mp3):
+                    continue
+                j = judge(judge_model, mp3, variants["si"])
+            except Exception as e:  # never lose the whole run for one sample
+                log(f"[lab] {voice}/{vk} skipped: {e}")
                 continue
-            j = judge(judge_model, mp3, variants["si"])
             acc = similarity(j.get("transcript", ""), variants["si"]) if j else 0
             score = acc * 10 * 0.4 + (j.get("pronunciation", 0) * 0.3 + j.get("naturalness", 0) * 0.2 + j.get("energy", 0) * 0.1)
             results.append({"voice": voice, "desc": desc, "variant": vk, "file": str(mp3), "accuracy": round(acc * 100, 1),
                             "pron": j.get("pronunciation"), "nat": j.get("naturalness"), "energy": j.get("energy"),
                             "issues": j.get("issues", [])[:6], "transcript": j.get("transcript", ""), "score": round(score, 2)})
             log(f"{voice}/{vk}: acc {acc:.2%} pron {j.get('pronunciation')} nat {j.get('naturalness')}")
+            pathlib.Path("voice_samples/report.json").write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
             time.sleep(3)
 
     results.sort(key=lambda r: r["score"], reverse=True)
@@ -202,7 +216,9 @@ def main():
     for i, r in enumerate(results, 1):
         lines.append(f"{i}. {r['voice']} [{r['variant']}] ({r['desc']}) – accuracy {r['accuracy']}% · pron {r['pron']}/10 · natural {r['nat']}/10 · energy {r['energy']}/10")
     if results:
-        lines += ["", "⚠️ Problems heard in the top sample:"] + [f" • {x}" for x in results[0]["issues"]] or [" none"]
+        lines += ["", "⚠️ Problems heard in the top sample:"] + ([f" • {x}" for x in results[0]["issues"]] or [" none"])
+    else:
+        lines.append("No samples could be generated – check the workflow log.")
     tg_message("\n".join(lines))
     for r in results[:6]:
         cap = (f"#{results.index(r) + 1} {r['voice']} [{r['variant']}] – {r['desc']}\n"
