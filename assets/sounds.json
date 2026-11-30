@@ -1,38 +1,251 @@
 {
   "_about": "Meme sound library. Each entry: a myinstants search query (resolved automatically) or a direct url. Use the name in a reel JSON: \"sfx\": [\"vine_boom\"] or on a line: \"sfx\": \"bruh\". Add more from Telegram: /addsound <name> <myinstants link or search words>",
-  "vine_boom": { "query": "vine boom", "tags": ["dramatic", "reveal"] },
-  "bruh": { "query": "bruh", "tags": ["fail", "reaction"] },
-  "emotional_damage": { "query": "emotional damage", "tags": ["roast"] },
-  "oh_no": { "query": "oh no no no no laugh", "tags": ["fail"] },
-  "sad_violin": { "query": "sad violin", "tags": ["sad"] },
-  "airhorn": { "query": "mlg airhorn", "tags": ["hype"] },
-  "anime_wow": { "query": "anime wow", "tags": ["surprise"] },
-  "wow": { "query": "owen wilson wow", "tags": ["surprise"] },
-  "dun_dun": { "query": "dun dun dun", "tags": ["dramatic"] },
-  "fbi_open_up": { "query": "fbi open up", "tags": ["busted"] },
-  "what_the_hell": { "query": "what the hell", "tags": ["reaction"] },
-  "nope": { "query": "nope", "tags": ["refuse"] },
-  "bonk": { "query": "bonk", "tags": ["hit"] },
-  "taco_bell": { "query": "taco bell bong", "tags": ["impact"] },
-  "metal_pipe": { "query": "metal pipe", "tags": ["impact", "fail"] },
-  "huh": { "query": "huh cat", "tags": ["confused"] },
-  "role_reveal": { "query": "among us role reveal", "tags": ["reveal"] },
-  "windows_error": { "query": "windows xp error", "tags": ["mistake"] },
-  "sad_trombone": { "query": "sad trombone", "tags": ["fail"] },
-  "crickets": { "query": "crickets", "tags": ["awkward"] },
-  "wrong_buzzer": { "query": "wrong buzzer", "tags": ["wrong"] },
-  "correct": { "query": "correct answer", "tags": ["right"] },
-  "gasp": { "query": "gasp", "tags": ["shock"] },
-  "laugh_track": { "query": "sitcom laugh", "tags": ["funny"] },
-  "applause": { "query": "applause", "tags": ["win"] },
-  "few_moments_later": { "query": "a few moments later", "tags": ["time skip"] },
-  "rizz": { "query": "rizz", "tags": ["smooth"] },
-  "censor_beep": { "query": "censor beep", "tags": ["censor"] },
-  "knock": { "query": "door knock", "tags": ["door"] },
-  "notification": { "query": "discord notification", "tags": ["phone"] },
-  "cash_register": { "query": "cash register", "tags": ["money"] },
-  "suspense": { "query": "suspense", "tags": ["tension"] },
-  "slip": { "query": "cartoon slip", "tags": ["fall"] },
-  "punch": { "query": "punch sound effect", "tags": ["hit"] },
-  "camera_shutter": { "query": "camera shutter", "tags": ["photo"] }
+  "vine_boom": {
+    "query": "vine boom",
+    "tags": [
+      "dramatic",
+      "reveal"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/vine-boom.mp3"
+  },
+  "bruh": {
+    "query": "bruh",
+    "tags": [
+      "fail",
+      "reaction"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/movie_1.mp3"
+  },
+  "emotional_damage": {
+    "query": "emotional damage",
+    "tags": [
+      "roast"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/emotional-damage-meme.mp3"
+  },
+  "oh_no": {
+    "query": "oh no no no no laugh",
+    "tags": [
+      "fail"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/oh-no-no-no-no-laugh.mp3"
+  },
+  "sad_violin": {
+    "query": "sad violin",
+    "tags": [
+      "sad"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/meme-violin-sad-violin.mp3"
+  },
+  "airhorn": {
+    "query": "mlg airhorn",
+    "tags": [
+      "hype"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/mlg-horns-sound-effect.mp3"
+  },
+  "anime_wow": {
+    "query": "anime wow",
+    "tags": [
+      "surprise"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/anime-wow-sound-effect.mp3"
+  },
+  "wow": {
+    "query": "owen wilson wow",
+    "tags": [
+      "surprise"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/6_1Njp68r.mp3"
+  },
+  "dun_dun": {
+    "query": "dun dun dun",
+    "tags": [
+      "dramatic"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/dun-dun-dun-sound-effect-brass_8nFBccR.mp3"
+  },
+  "fbi_open_up": {
+    "query": "fbi open up",
+    "tags": [
+      "busted"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/discord-nofications.mp3"
+  },
+  "what_the_hell": {
+    "query": "what the hell",
+    "tags": [
+      "reaction"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/what-the-hell-meme-sound-effect.mp3"
+  },
+  "nope": {
+    "query": "nope",
+    "tags": [
+      "refuse"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/engineer_no01_1.mp3"
+  },
+  "bonk": {
+    "query": "bonk",
+    "tags": [
+      "hit"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/bonk_7zPAD7C.mp3"
+  },
+  "taco_bell": {
+    "query": "taco bell bong",
+    "tags": [
+      "impact"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/death-bong.mp3"
+  },
+  "metal_pipe": {
+    "query": "metal pipe",
+    "tags": [
+      "impact",
+      "fail"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/metal-pipe-clang.mp3"
+  },
+  "huh": {
+    "query": "huh cat",
+    "tags": [
+      "confused"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/huh-cat-meme.mp3"
+  },
+  "role_reveal": {
+    "query": "among us role reveal",
+    "tags": [
+      "reveal"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/among-us-role-reveal-sound.mp3"
+  },
+  "windows_error": {
+    "query": "windows xp error",
+    "tags": [
+      "mistake"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/windows-xp-critical-error-full-version.mp3"
+  },
+  "sad_trombone": {
+    "query": "sad trombone",
+    "tags": [
+      "fail"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/sadtrombone.swf.mp3"
+  },
+  "crickets": {
+    "query": "crickets",
+    "tags": [
+      "awkward"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/awkward-silence-crickets-chirping-meme.mp3"
+  },
+  "wrong_buzzer": {
+    "query": "wrong buzzer",
+    "tags": [
+      "wrong"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/wrong-answer-buzzer.mp3"
+  },
+  "correct": {
+    "query": "correct answer",
+    "tags": [
+      "right"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/correct.mp3"
+  },
+  "gasp": {
+    "query": "gasp",
+    "tags": [
+      "shock"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/gasp_SJHmiqB.mp3"
+  },
+  "laugh_track": {
+    "query": "sitcom laugh",
+    "tags": [
+      "funny"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/sitcom-laughing-1.mp3"
+  },
+  "applause": {
+    "query": "applause",
+    "tags": [
+      "win"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/crowd-cheering-applause.mp3"
+  },
+  "few_moments_later": {
+    "query": "a few moments later",
+    "tags": [
+      "time skip"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/a-few-moments-later-sponge-bob-sfx-fun.mp3"
+  },
+  "rizz": {
+    "query": "rizz",
+    "tags": [
+      "smooth"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/rizz-sound-effect.mp3"
+  },
+  "censor_beep": {
+    "query": "censor beep",
+    "tags": [
+      "censor"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/censor-beep-1.mp3"
+  },
+  "knock": {
+    "query": "door knock",
+    "tags": [
+      "door"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/crazy-realistic-knocking-sound-troll-twitch-streamers_small.mp3"
+  },
+  "notification": {
+    "query": "discord notification",
+    "tags": [
+      "phone"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/discord-notification.mp3"
+  },
+  "cash_register": {
+    "query": "cash register",
+    "tags": [
+      "money"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/cash-register-sound-effect-meme-mp3.mp3"
+  },
+  "suspense": {
+    "query": "suspense",
+    "tags": [
+      "tension"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/sudden-suspense-sound-effect.mp3"
+  },
+  "slip": {
+    "query": "cartoon slip",
+    "tags": [
+      "fall"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/cartoonslip.mp3"
+  },
+  "punch": {
+    "query": "punch sound effect",
+    "tags": [
+      "hit"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/punch_u4LmMsr.mp3"
+  },
+  "camera_shutter": {
+    "query": "camera shutter",
+    "tags": [
+      "photo"
+    ],
+    "url": "https://www.myinstants.com/media/sounds/camera_zLdd1zp.mp3"
+  }
 }
