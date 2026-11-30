@@ -150,5 +150,30 @@
     "appearances": [
       "2026-11-30"
     ]
+  },
+  "conductor": {
+    "name": "Conductor",
+    "name_si": "කොන්දොස්තර",
+    "look": {
+      "shirt": "#2e86de",
+      "pants": "#34495e",
+      "bottom": "pants",
+      "hat": "cap",
+      "hatColor": "#e74c3c",
+      "hair": "short",
+      "hairColor": "#2d3436",
+      "facial": "mustache",
+      "build": 1.1,
+      "height": 1.0
+    },
+    "voice": "male",
+    "personality": "loud, short-tempered, always shouting at passengers, secretly always hungry",
+    "catchphrase": "පිටිපස්සට යන්න! පිටිපස්සට!",
+    "role": "bus conductor",
+    "relationships": "works on the bus",
+    "first_episode": "2026-11-30",
+    "appearances": [
+      "2026-11-30"
+    ]
   }
 }

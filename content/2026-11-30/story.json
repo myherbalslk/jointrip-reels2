@@ -2,14 +2,14 @@
   "version": 2,
   "date": "2026-11-30",
   "format": "story",
-  "topic": "A son carries a giant jackfruit on a packed Colombo bus for his mother's birthday; it bursts, the whole bus ends up eating it, and the seeds become the best gift",
+  "topic": "A son carries a giant jackfruit on a packed bus for his mother's birthday; it bursts, the whole bus ends up eating it, and he arrives home with only the seeds",
   "hook_type": "contradiction",
-  "title_si": "බස් එකට කොස් ගෙඩියක් 😳 | අම්මගේ Birthday Gift එක",
-  "title_en": "A jackfruit on the bus – Amma's birthday gift",
-  "description": "අම්මට කොස් ගෙඩියක් ගෙනියන්න ගිය රුවන්ගේ gift එක මුළු බස් එකම කෑවා 😂 ඒත් අන්තිමට අම්මා ඇඬුවේ සතුටින්. ඔයා නම් ඒ වෙලාවේ කොස් ගෙඩිය බස් එකට බෙදනවද, නැත්නම් අම්මට ඉතුරු කරනවද?",
+  "title_si": "බස් එකට කොස් ගෙඩියක්! 😂 | අම්මගේ Birthday Gift එක",
+  "title_en": "A jackfruit on the bus! – Amma's birthday gift",
+  "description": "අම්මගේ උපන්දිනයට රුවන් ගෙනිච්ච වරකා ගෙඩිය මුළු බස් එකම කෑවා 😂 අම්මට ලැබුණේ කොස් ඇට තිහක් විතරයි. ඔයා නම් ඒ වෙලාවේ වරකා ටික බස් එකට බෙදනවද, නැත්නම් අම්මට ඉතුරු කරනවද?",
   "series": null,
   "next_hint": "",
-  "summary": "Ruwan carries a 15 kg ripe jackfruit on a crowded Colombo bus for his mother's birthday and even buys it a seat. A sudden brake splits it open and covers the bus in sticky sap, until Kamala Nanda cleans everyone with coconut oil and the whole bus feasts on it. He arrives with an empty sack, but the seeds Kamala saved for him turn out to be his mother's favourite.",
+  "summary": "Ruwan takes a 15 kg ripe jackfruit on a crowded bus home for his mother's birthday and even jokes about buying it a seat. When the driver brakes hard it splits open and covers the bus in sticky sap, until Kamala Nanda cleans it up with coconut oil and shares the fruit with everyone – the angry conductor eats the most. Ruwan arrives with only the thirty seeds Kamala collected, tells Amma the jackfruit 'went to a little party on the bus', and next year brings two jackfruits: one for Amma, one for the bus.",
   "themes": [
     "jackfruit",
     "bus journey",
@@ -19,13 +19,11 @@
   ],
   "hashtags": [
     "#SriLanka",
+    "#SinhalaComedy",
+    "#MemeComedy",
     "#සිංහල",
-    "#storytime",
-    "#jackfruit",
-    "#කොස්",
-    "#bus",
-    "#funny",
-    "#shorts"
+    "#FunnyStory",
+    "#කොස්"
   ],
   "cast": {
     "ruwan": {
@@ -68,20 +66,26 @@
         "height": 0.9
       }
     },
-    "kasun": {
-      "name": "Kasun",
-      "name_si": "කසුන්",
+    "conductor": {
+      "name": "Conductor",
+      "name_si": "කොන්දොස්තර",
+      "voice": "male",
+      "role": "bus conductor",
+      "personality": "loud, short-tempered, always shouting at passengers, secretly always hungry",
+      "catchphrase": "පිටිපස්සට යන්න! පිටිපස්සට!",
+      "relationships": "works on the bus",
       "look": {
         "shirt": "#2e86de",
         "pants": "#34495e",
+        "bottom": "pants",
         "hat": "cap",
         "hatColor": "#e74c3c",
-        "hair": "short"
-      },
-      "voice": "male",
-      "personality": "loud, hot-headed young guy, dramatic overreactions, always hungry",
-      "catchphrase": "අඩෝ, මේක නම් පට්ට!",
-      "role": "traveller"
+        "hair": "short",
+        "hairColor": "#2d3436",
+        "facial": "mustache",
+        "build": 1.1,
+        "height": 1.0
+      }
     },
     "amma": {
       "name": "Amma",
@@ -112,7 +116,7 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "රුවන් අම්මට කොස් ගෙඩියක් ගෙනිච්චා. ගෙදර ගියේ කොස් ඇට විතරයි."
+          "text": "රුවන් අම්මට වරකා ගෙඩියක් ගෙනිච්චා. අම්මට ලැබුණේ ඇට ටික විතරයි!"
         }
       ],
       "actors": [
@@ -142,12 +146,12 @@
     },
     {
       "arc": "rising",
-      "location": "village",
+      "location": "town_street",
       "time": "golden",
       "lines": [
         {
           "speaker": "narrator",
-          "text": "අම්මගේ birthday එකට කිලෝ පහළොවක වරකා ගෙඩියක්. සෙනඟ පිරුණු කොළඹ බස් එකක්."
+          "text": "අම්මගේ උපන්දිනයට රුවන් වරකා ගෙඩියක් අරගෙන බස් එකකට නැග්ගා."
         }
       ],
       "actors": [
@@ -176,22 +180,22 @@
     {
       "arc": "rising",
       "location": "town_street",
-      "time": "day",
+      "time": "golden",
       "lines": [
         {
-          "speaker": "kasun",
-          "text": "අයියේ, කොස් ගෙඩියටත් ticket එකක්!",
+          "speaker": "conductor",
+          "text": "අයියේ! කොස් ගෙඩියටත් ටිකට් එකක් ගන්න!",
           "mood": "shouting, annoyed conductor"
         },
         {
           "speaker": "ruwan",
-          "text": "හරි, එහෙනම් seat එකකුත්.",
+          "text": "හරි අයියේ, එහෙනම් ඒකට සීට් එකකුත් දෙන්න!",
           "mood": "calm, stubborn deadpan"
         }
       ],
       "actors": [
         {
-          "id": "kasun",
+          "id": "conductor",
           "x": 1.0,
           "z": 0.0,
           "pose": "point",
@@ -210,14 +214,14 @@
       "props": [],
       "camera": {
         "shot": "over_shoulder",
-        "target": "kasun",
+        "target": "conductor",
         "move": "push_in",
         "dutch": false
       },
       "fx": [
         "anger"
       ],
-      "fx_target": "kasun"
+      "fx_target": "conductor"
     },
     {
       "arc": "conflict",
@@ -226,7 +230,7 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "එක පාරටම brake එකක්! කොස් ගෙඩිය පෙරළිලා ගිහින් දොර ළඟ දෙකට පැළුණා!"
+          "text": "ඩ්‍රයිවර් තදින් බ්‍රේක් ගැහුවා! කොස් ගෙඩිය වැටිලා පැළුණා!"
         }
       ],
       "actors": [
@@ -239,7 +243,7 @@
           "face": "camera"
         },
         {
-          "id": "kasun",
+          "id": "conductor",
           "x": 2.0,
           "z": -1.0,
           "pose": "fall",
@@ -276,17 +280,17 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "මුළු බස් එකම කොස් කිරි. හැමෝම තරහින්."
+          "text": "මුළු බස් එකම කොස් කිරි වුණා."
         },
         {
-          "speaker": "kasun",
-          "text": "බහිනවා! දැන්ම බහිනවා!",
+          "speaker": "conductor",
+          "text": "බහිනවා! මේක බස් එකක්, කොස් ලෑල්ලක් නෙවෙයි!",
           "mood": "furious, shouting"
         }
       ],
       "actors": [
         {
-          "id": "kasun",
+          "id": "conductor",
           "x": 1.0,
           "z": 0.0,
           "pose": "point",
@@ -313,14 +317,14 @@
       "props": [],
       "camera": {
         "shot": "two_shot",
-        "target": "kasun",
+        "target": "conductor",
         "move": "whip",
         "dutch": true
       },
       "fx": [
         "anger"
       ],
-      "fx_target": "kasun"
+      "fx_target": "conductor"
     },
     {
       "arc": "comeback",
@@ -328,12 +332,8 @@
       "time": "overcast",
       "lines": [
         {
-          "speaker": "narrator",
-          "text": "හැබැයි කමලා නැන්දා bag එකෙන් පොල්තෙල් බෝතලයක් ගත්තා."
-        },
-        {
           "speaker": "kamala",
-          "text": "කොස් කිරියට පොල්තෙල් තමයි බෙහෙත!",
+          "text": "කලබල වෙන්න එපා පුතේ! කොස් කිරිවලට පොල්තෙල් බෙහෙත!",
           "mood": "calm, wise and a little smug"
         }
       ],
@@ -370,12 +370,16 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "ඊට පස්සේ? මුළු බස් එකම කොස් කෑවා. වැඩියෙන්ම කෑවේ කන්ඩක්ටර්."
+          "text": "නැන්දා අතේ පොල්තෙල් ගාලා වරකා ටික බස් එකටම බෙදුවා."
+        },
+        {
+          "speaker": "narrator",
+          "text": "වැඩියෙන්ම කෑවේ බස්සන්න හදපු කොන්දොස්තර!"
         }
       ],
       "actors": [
         {
-          "id": "kasun",
+          "id": "conductor",
           "x": 0.0,
           "z": 0.0,
           "pose": "celebrate",
@@ -402,26 +406,27 @@
       "props": [],
       "camera": {
         "shot": "wide",
-        "target": "kasun",
+        "target": "conductor",
         "move": "orbit",
         "dutch": false
       },
       "fx": [
         "hearts"
       ],
-      "fx_target": "kasun",
-      "sfx": [
-        "pop"
-      ]
+      "fx_target": "conductor"
     },
     {
       "arc": "conflict",
-      "location": "town_street",
+      "location": "village",
       "time": "golden",
       "lines": [
         {
           "speaker": "narrator",
-          "text": "ඒත් කොළඹදී බහිද්දී රුවන්ගේ අතේ තිබ්බේ හිස් ගෝනියක් විතරයි."
+          "text": "බහිනකොට රුවන්ගේ අතේ හිස් ගෝනියක් විතරයි."
+        },
+        {
+          "speaker": "narrator",
+          "text": "අම්මට දෙන්න වරකා කෑල්ලක්වත් නෑ!"
         }
       ],
       "actors": [
@@ -451,26 +456,22 @@
     },
     {
       "arc": "comeback",
-      "location": "living_room",
-      "time": "night",
+      "location": "village",
+      "time": "golden",
       "lines": [
         {
-          "speaker": "narrator",
-          "text": "හැබැයි ගෝනියේ පතුලේ කොස් ඇට තිහක්. කමලා නැන්දා එකතු කරලා."
-        },
-        {
-          "speaker": "amma",
-          "text": "අනේ පුතේ, මම ආසම කොස් ඇටවලට!",
-          "mood": "emotional, happy tears"
+          "speaker": "kamala",
+          "text": "පුතේ, අපි කාපු කොස්වල ඇට අම්මට දීපන්!",
+          "mood": "warm, motherly, a little proud"
         }
       ],
       "actors": [
         {
-          "id": "amma",
+          "id": "kamala",
           "x": 1.0,
           "z": 0.0,
-          "pose": "arms_up",
-          "expr": "cry",
+          "pose": "stand",
+          "expr": "happy",
           "face": "left"
         },
         {
@@ -478,24 +479,21 @@
           "x": -1.0,
           "z": 0.0,
           "pose": "stand",
-          "expr": "happy",
+          "expr": "shock",
           "face": "right"
         }
       ],
       "props": [],
       "camera": {
         "shot": "two_shot",
-        "target": "amma",
+        "target": "kamala",
         "move": "push_in",
         "dutch": false
       },
       "fx": [
-        "hearts"
-      ],
-      "fx_target": "amma",
-      "sfx": [
         "sparkle"
-      ]
+      ],
+      "fx_target": "kamala"
     },
     {
       "arc": "payoff",
@@ -503,8 +501,85 @@
       "time": "night",
       "lines": [
         {
+          "speaker": "amma",
+          "text": "පුතේ, වරකා ගෙඩිය කෝ?",
+          "mood": "suspicious, eyebrows raised"
+        }
+      ],
+      "actors": [
+        {
+          "id": "amma",
+          "x": 1.0,
+          "z": 0.0,
+          "pose": "hands_hips",
+          "expr": "confused",
+          "face": "left"
+        },
+        {
+          "id": "ruwan",
+          "x": -1.0,
+          "z": 0.0,
+          "pose": "stand",
+          "expr": "worried",
+          "face": "right"
+        }
+      ],
+      "props": [],
+      "camera": {
+        "shot": "medium",
+        "target": "amma",
+        "move": "push_in",
+        "dutch": false
+      },
+      "fx": [
+        "question"
+      ],
+      "fx_target": "amma"
+    },
+    {
+      "arc": "payoff",
+      "location": "living_room",
+      "time": "night",
+      "lines": [
+        {
+          "speaker": "ruwan",
+          "text": "අම්මේ... ඒක බස් එකේ පොඩි සාදයකට ගියා!",
+          "mood": "nervous, then cheeky deadpan"
+        }
+      ],
+      "actors": [
+        {
+          "id": "ruwan",
+          "x": 0.0,
+          "z": 0.0,
+          "pose": "shrug",
+          "expr": "neutral",
+          "face": "camera"
+        }
+      ],
+      "props": [],
+      "camera": {
+        "shot": "closeup",
+        "target": "ruwan",
+        "move": "static",
+        "dutch": false
+      },
+      "fx": [
+        "sweat"
+      ],
+      "fx_target": "ruwan",
+      "sfx": [
+        "ding"
+      ]
+    },
+    {
+      "arc": "payoff",
+      "location": "living_room",
+      "time": "day",
+      "lines": [
+        {
           "speaker": "narrator",
-          "text": "ලබන අවුරුද්දේ රුවන් ගෙනිච්චේ කොස් ගෙඩි දෙකක්. එකක් අම්මට. අනික බස් එකට."
+          "text": "ඊළඟ අවුරුද්දේ රුවන් කොස් ගෙඩි දෙකක් ගෙනිච්චා. එකක් අම්මට... අනික බස් එකට!"
         }
       ],
       "actors": [
@@ -520,7 +595,7 @@
           "id": "amma",
           "x": 1.8,
           "z": -1.0,
-          "pose": "celebrate",
+          "pose": "facepalm",
           "expr": "laugh",
           "face": "left"
         }
