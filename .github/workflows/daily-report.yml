@@ -31,7 +31,6 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -q -r requirements.txt
-      - run: python pipeline/telegram_inbox.py
       - run: python pipeline/analytics.py
       - name: Commit analytics
         run: |

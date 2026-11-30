@@ -59,6 +59,8 @@ Anything else (e.g. payoff in the middle, conflict before rising, missing comeba
 - Numbers as spoken words ("පැය හතරක්").
 
 ## Step 1 — learn and remember before writing (read if they exist)
+0. **`prompts/learned_feedback.md` – the owner's rules learned from feedback. HIGHEST PRIORITY, always follow.**
+0b. `content/approved/` – the most recent scripts the owner APPROVED (read the last 3). Match or beat their quality and style.
 1. `content/characters.json` – **the channel's permanent cast** (look, voice, personality, catchphrase, past appearances).
 2. `content/episodes.json` – **memory of every past episode** (summary, characters, cliffhanger). Continue from it.
 3. `analytics/report.md` – which formats, hooks, characters and topics got the most views / watch-time. **Copy what works.**

@@ -1,17 +1,21 @@
 name: Daily reel
 
+# Started automatically when you approve a script in Telegram (approval-watch.yml).
+# You can also start it by hand for tests.
 on:
-  schedule:
-    # 11:45 UTC = 5:15 PM Sri Lanka -> video is online around 6 PM (evening peak)
-    - cron: "45 11 * * *"
   workflow_dispatch:
     inputs:
+      mode:
+        description: "approved = render the approved script · claude = write + render without approval (test) · example = demo story (test)"
+        type: choice
+        options: [approved, claude, example]
+        default: approved
+      date:
+        description: "Script date (YYYY-MM-DD) for mode=approved. Empty = today"
+        required: false
+        default: ""
       dry_run:
         description: "Only render + send to Telegram (no uploads)"
-        type: boolean
-        default: false
-      skip_claude:
-        description: "Use content/_example_v2/story.json instead of asking Claude (test)"
         type: boolean
         default: false
 
@@ -67,47 +71,30 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           pip install -q -r requirements.txt
 
-      - name: Telegram inbox (ideas, /pause, /dryrun)
-        run: python pipeline/telegram_inbox.py
-
       - name: State
         id: state
         run: |
-          echo "date=$(TZ=Asia/Colombo date +%F)" >> "$GITHUB_OUTPUT"
+          D="${{ inputs.date }}"; [ -z "$D" ] && D=$(TZ=Asia/Colombo date +%F)
+          echo "date=$D" >> "$GITHUB_OUTPUT"
           if [ -f content/PAUSED ]; then echo "paused=true" >> "$GITHUB_OUTPUT"; else echo "paused=false" >> "$GITHUB_OUTPUT"; fi
+          if [ "${{ inputs.mode }}" = "approved" ] && [ ! -s content/$D/story.json ]; then echo "::error::No script for $D – approve one in Telegram first"; exit 1; fi
           if [ -f content/DRYRUN ] || [ "${{ inputs.dry_run }}" = "true" ]; then echo "dry=true" >> "$GITHUB_OUTPUT"; else echo "dry=false" >> "$GITHUB_OUTPUT"; fi
 
       - name: Analytics (learn from previous videos)
-        if: steps.state.outputs.paused == 'false'
+        if: steps.state.outputs.paused == 'false' && inputs.mode == 'claude'
         continue-on-error: true
         run: python pipeline/analytics.py --no-telegram
 
-      - name: Claude writes today's story
-        if: steps.state.outputs.paused == 'false' && inputs.skip_claude != true
+      - name: Claude writes today's story (test mode, no approval)
+        if: steps.state.outputs.paused == 'false' && inputs.mode == 'claude'
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-        run: |
-          D=${{ steps.state.outputs.date }}
-          mkdir -p content/$D
-          npm install -g @anthropic-ai/claude-code --silent
-          python pipeline/make_prompt.py $D > /tmp/prompt.md
-          TOOLS="Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
-          M="--model ${{ vars.CLAUDE_MODEL || 'claude-opus-5-5' }} --effort ${{ vars.CLAUDE_EFFORT || 'medium' }}"
-          claude -p "$(cat /tmp/prompt.md)" $M --allowedTools "$TOOLS" --permission-mode acceptEdits \
-            --max-turns 50 > /tmp/claude.log 2>&1 || (cat /tmp/claude.log; exit 1)
-          tail -20 /tmp/claude.log
-          test -s content/$D/story.json
-          # quality gate: arc shape + uniqueness + length. Up to 2 rewrites with feedback.
-          for try in 1 2; do
-            if python pipeline/story_check.py content/$D/story.json > /tmp/check.txt; then cat /tmp/check.txt; break; fi
-            cat /tmp/check.txt
-            claude -p "You wrote content/$D/story.json following prompts/daily_story.md. An automatic check found problems. $(cat /tmp/check.txt) Rewrite content/$D/story.json completely so it passes (same JSON format). Also update analytics/strategy.md if your choice changed." \
-              $M --allowedTools "$TOOLS" --permission-mode acceptEdits --max-turns 30 > /tmp/claude2.log 2>&1 || cat /tmp/claude2.log
-          done
-          python pipeline/story_check.py content/$D/story.json || echo "::warning::story still has issues after rewrites – continuing"
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL || 'claude-opus-5-5' }}
+          CLAUDE_EFFORT: ${{ vars.CLAUDE_EFFORT || 'medium' }}
+        run: bash tools/write_story.sh ${{ steps.state.outputs.date }} new
 
       - name: Use example story (test mode)
-        if: steps.state.outputs.paused == 'false' && inputs.skip_claude == true
+        if: steps.state.outputs.paused == 'false' && inputs.mode == 'example'
         run: |
           D=${{ steps.state.outputs.date }}
           mkdir -p content/$D

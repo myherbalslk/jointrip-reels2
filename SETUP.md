@@ -1,6 +1,17 @@
 # JoinTrip Reels – setup guide (about 1–2 hours, one time)
 
-Everything runs free on **GitHub Actions**. Every day:
+Everything runs free on **GitHub Actions**.
+
+**Daily flow with your approval:**
+```
+8:31 AM  Claude (Opus) writes the Sinhala script → sent to Telegram with [✅ Approve] [🔄 New story]
+any time  you reply with feedback → Claude rewrites it and saves your taste as rules (prompts/learned_feedback.md)
+          you press ✅ → the video is generated and posted (~30 min)
+```
+Telegram is checked every 10 minutes (Approval watcher). Approved scripts are kept in `content/approved/` as examples.
+Everything you ever said is logged in `content/feedback_log.json`.
+
+Details of the video run:
 
 ```
 5:15 PM SL ─► Telegram inbox (your ideas / commands)
