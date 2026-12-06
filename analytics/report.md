@@ -1,4 +1,4 @@
-📊 JoinTrip Reels report – 2026-12-05
+📊 JoinTrip Reels report – 2026-12-06
 
 👥 Followers
   YouTube: not connected
